@@ -1,0 +1,1581 @@
+{
+  "date_iso": "2026-12-07",
+  "date_display": "Mon, 07 Dec 2026",
+  "run_time_cst": "2026-12-08 09:35:09",
+  "mode": "antigravity",
+  "total_scraped": 756,
+  "total_prefiltered": 107,
+  "total_unseen": 107,
+  "tags": [
+    "Robot-Agent",
+    "Robot-RL",
+    "VLA",
+    "WAM"
+  ],
+  "category_stats": [
+    {
+      "category": "cs.RO",
+      "raw_count": 74,
+      "kept_count": 74,
+      "total_announced": "74",
+      "error": null
+    },
+    {
+      "category": "cs.CV",
+      "raw_count": 227,
+      "kept_count": 41,
+      "total_announced": "227",
+      "error": null
+    },
+    {
+      "category": "cs.LG",
+      "raw_count": 236,
+      "kept_count": 18,
+      "total_announced": "236",
+      "error": null
+    },
+    {
+      "category": "cs.AI",
+      "raw_count": 219,
+      "kept_count": 15,
+      "total_announced": "219",
+      "error": null
+    }
+  ],
+  "deep_dives": [
+    {
+      "id": "2612.07098",
+      "title_en": "Isaac 0.5: Percepts Scale Control",
+      "title_zh": "Isaac 0.5：以百万小时无动作视频“感知”撬动控制缩放的 36B 具身基础模型",
+      "abstract": "We introduce Isaac 0.5, a 36B-parameter open-weight embodied foundation model that unifies video perception, embodied visual reasoning, and robot control in one sparse backbone. Every output reads from one shared representation. The model emits language and grounding outputs, discrete FAST action tokens, and continuous actions through a dedicated Flow expert conditioned on backbone states. We also introduce null-expert routing, which lets each token use 0 to 8 of the model's 256 routed experts as needed. Teleoperation provides direct control supervision. Video is cheaper and more abundant but lacks robot actions and proprioception. Isaac 0.5 uses a proprietary self-supervised video objective that predicts the semantic content of future observations from preceding frames. We call the predicted task-relevant visible states and changes percepts. We construct targets automatically from video, without human annotation or action labels. The target construction and loss implementation remain proprietary. Video and autoregressive action supervision update the shared representation, while continuous actions train a Flow expert conditioned on its states. To our knowledge, this is the first study to scale general action-free video to one million hours alongside egocentric, handheld-gripper (UMI), and robot data. Increasing general video from 1,000 to one million hours at a fixed 80:30:30 ",
+      "authors": [
+        "Perceptron Team"
+      ],
+      "subjects": "Computer Vision and Pattern Recognition (cs.CV)",
+      "comments": "55 pages, 22 figures, 19 tables",
+      "categories": [
+        "cs.CV"
+      ],
+      "code_urls": [
+        "https://github.com/allenai/molmoact2",
+        "https://github.com/huggingface/lerobot",
+        "https://huggingface.co/lerobot/Cosmos3-Edge-Policy-LIBERO",
+        "https://huggingface.co/lerobot/Cosmos3-Nano-Policy-LIBERO",
+        "https://huggingface.co/nvidia/Cosmos-Reason2-32B",
+        "https://github.com/NVIDIA/Isaac-GR00T",
+        "https://github.com/openai/harmony",
+        "https://huggingface.co/PerceptronAI/Isaac-0.5-SO100_101",
+        "https://huggingface.co/PerceptronAI/Isaac-0.5-YAM",
+        "https://github.com/Physical-Intelligence/openpi",
+        "https://huggingface.co/Qwen/Qwen3.5-27B",
+        "https://huggingface.co/Qwen/Qwen3.5-35B-A3B",
+        "https://huggingface.co/Qwen/Qwen3.5-4B",
+        "https://huggingface.co/Qwen/Qwen3.6-35B-A3B",
+        "https://huggingface.co/Qwen/Qwen3.6-27B"
+      ],
+      "abs_url": "https://arxiv.org/abs/2612.07098",
+      "pdf_url": "https://arxiv.org/pdf/2612.07098.pdf",
+      "html_url": "https://arxiv.org/html/2612.07098",
+      "score": 10,
+      "tags": [
+        "VLA",
+        "WAM"
+      ],
+      "reason": "首次将无动作通用视频联合训练扩展至 100 万小时量级并验证 83–300 倍遥操作数据效率提升，36B-A2.5B 稀疏 MoE 同时统一具身推理、FAST 离散动作与 Flow 连续动作，LIBERO 达 98.5% 并开源多具身权重与部署配置。",
+      "affiliation": "Perceptron Team（原文截断片段未提及具体机构名称）",
+      "one_liner": "36B 总参（2.5B 激活）稀疏 MoE 开源权重具身基础模型，借助预测未来可见语义变化的自监督“Percepts”目标将无动作视频规模推至 100 万小时，在固定配比下将达到同等动作损失所需的遥操作数据量压缩 210.3 倍，并在 LIBERO 上取得 98.5% 平均成功率。",
+      "markdown_body": "**0. 论文标题**\n\n- **英文标题**: Isaac 0.5: Percepts Scale Control\n- **中文标题**: Isaac 0.5：以百万小时无动作视频“感知”撬动控制缩放的 36B 具身基础模型\n- **研究机构**: Perceptron Team（原文截断片段未提及具体机构名称）\n- **一句话总结**: 提出 36B 总参、期望 2.5B 激活的稀疏 MoE 开源权重具身基础模型，通过专有的未来“Percepts”预测目标将无动作通用视频扩展至 100 万小时，显著替代稀缺遥操作数据并在感知、推理与闭环控制上全面领先。\n\n**1. 整体逻辑**\n\n- **背景与痛点**: 遥操作示范能提供直接控制监督，但采集成本高昂（占用真机与操作员）；海量互联网与第一视角视频虽廉价却缺少动作与本体状态标签，传统 VLA 难以直接将其转化为控制增益。\n- **核心切入点**: 在同一稀疏主干网络中联合训练未来视频语义状态/变化（Percepts）预测、视频感知、具身视觉推理与机器人控制，使动作表征随无动作视频规模呈幂律级增强。\n- **方法脉络**: 统一稀疏 MoE 主干（支持 0–8 专家动态空专家路由） → 联合输入通用/第一视角/UMI 视频与真机遥操作数据 → 共享表征同时驱动文本与定位输出、离散 FAST 动作词元及连续 Flow/DiT 动作专家。\n\n**2. 技术拆解**\n\n- **稀疏 MoE 主干与空专家路由**: 总参数 36B，单 token 期望激活参数 2.5B（36B-A2.5B）；引入 **null-expert routing**，允许每个 token 在 256 个路由专家中按需激活 0 至 8 个专家。\n- **统一多模态输出与 Flow/DiT 动作专家**: 共享主干表征同时监督语言/空间定位、离散 FAST 动作与连续 Flow 专家。在 LIBERO 适配配置中，36 层 DiT 动作专家第 $i$ 层交叉注意力读取主干第 $4+i$ 层归一化特征（$i=0,\\dots,35$），每视角输入 196 个视觉 token，预测 10 步动作块（10 步欧拉积分，8 次噪声采样平均，执行前 8 步）。\n- **Percepts 规模化联合训练**: 按 $80:30:30$ 固定比例混合通用视频、第一视角视频与手持夹爪（UMI）视频，将通用无动作视频从 1,000 小时扩展至 **100 万小时**；“Percepts”目标构造与损失函数具体实现原文声明保持专有（其余前文架构细节因篇幅截断原文未提及）。\n- **单权重双模式闭环编排**: 同一 checkpoint 兼具“具身推理模式”与“VLA 控制模式”，例如在真机国际象棋演示中，先由推理模式读盘并决策（闭卷自选或调用 Stockfish 工具）输出精确自然语言指令，再由同一权重的控制模式落地执行。\n\n**3. 实验结果**\n\n- **百万小时视频数据缩放定律**: 在固定 $80:30:30$ 视频配比下，通用视频从 1,000 小时增至 100 万小时，使达到标定离线动作损失阈值所需的遥操作数据量从 **5,884 小时降至 28 小时**（降幅 **$210.3\\times$**，邻近实测梯级界定为 $83\\text{–}300\\times$）。\n- **物理 AI 感知与具身推理（2.5B 激活量级）**: 在统一非思考贪婪解码协议下，在 7 项物理感知榜单中 6 项领跑（HallusionBench 77.4 vs Qwen3.6-35B-A3B 69.8、VideoPhy2 64.8 vs 60.8、CausalVQA 83.0 vs 81.0、MVPBench 76.6 vs 71.0、BLINK Spatial 92.3 vs 90.9、BLINK Depth 92.7）；7 项空间/具身推理榜单中 5 项居首（VSI-Bench 64.99 vs 61.7、RefSpatialBench 65.00 vs 64.3），仅在 ERQA（52.5 vs 66.1）与 Where2Place（65.1 vs 71.0）落后。\n- **LIBERO 四套件联合适配（2,000 回合）**: 单一联合微调权重取得 **98.5%** 平均成功率（Spatial 96.4%、Object 100.0%、Goal 98.2%、Long **99.4%**），超越 Cosmos3-Edge（98.0%）、Cosmos3-Nano（97.9%）、MolmoAct2（97.2%）、GR00T N1.7（97.0%）与 $\\pi_{0.5}$（96.9%）。\n- **YAM 仿真与真机表现**: MolmoSpaces 双臂 YAM 放块入盒任务中，125k 权重在 $K=1/8$ 下达 **42%/72%**，200k 发布权重达 32%/36%（MolmoAct2-BimanualYAM 为 20%/8%）；在 H100 SXM 80GB 上（3 路 $1024\\times 1024$ 图像、10 步 Flow、FP8 权重 36.0 GB）估算单次请求延迟 **70 ms（14.3 Hz）**；真机 YAM 端到端下棋演示完成 6 分 13 秒多轮闭环，而经 500 条人工轨迹训练的对比基线成功率为 0%。",
+      "fulltext_source": "html",
+      "error": null
+    },
+    {
+      "id": "2612.06623",
+      "title_en": "FAR-1: a robotics-native omni-model",
+      "title_zh": "FAR-1：原生面向机器人的全能任意模态（Any-to-Any）基础模型",
+      "abstract": "We introduce FAR-1, a state-of-the-art foundation model for robotics and physical intelligence. FAR-1 is an autoregressive any-to-any model that natively supports text, images, depth maps, segmentation masks, and robot actions. It achieves state-of-the-art performance across many perception and understanding capabilities critical to robotics, and across a range of compute settings, from real-time to multimodal reasoning. Among perception tasks, FAR-1 outperforms specialist models like SAM 3 and DepthAnything3, and is competitive with frontier models like GPT-6 Astra, Gemini 4 Carbon, and Claude Fable 5.2 at a lower compute budget. On visual understanding, embodied reasoning and visual grounding, FAR-1 significantly outperforms the VLM backbones of popular robot manipulation and navigation policies, and also outperforms open-weight VLMs with similar per-token compute. We also demonstrate that FAR-1 can perform visual generation for world modeling applications without hurting its perception or understanding capabilities. We motivate FAR-1's design and showcase it as a powerful base model for a wide range of robotic capabilities, to be explored in future work.",
+      "authors": [
+        "FAR Technical Staff"
+      ],
+      "subjects": "Computer Vision and Pattern Recognition (cs.CV) ; Computation and Language (cs.CL); Robotics (cs.RO)",
+      "comments": "",
+      "categories": [
+        "cs.RO",
+        "cs.CV"
+      ],
+      "code_urls": [
+        "https://github.com/amazon-far/far-1-cleaned-benchmarks",
+        "https://github.com/nvidia-cosmos/cosmos-reason2",
+        "https://github.com/QwenLM/Qwen3-VL"
+      ],
+      "abs_url": "https://arxiv.org/abs/2612.06623",
+      "pdf_url": "https://arxiv.org/pdf/2612.06623.pdf",
+      "html_url": "https://arxiv.org/html/2612.06623",
+      "score": 9,
+      "tags": [
+        "VLA",
+        "WAM"
+      ],
+      "reason": "Amazon FAR 推出的 62B 机器人原生全能模型，用高比特率 BSQ 离散码本与 MBM 头打通高保真感知与世界建模生成，兼顾边缘实时解码与 MoE 复杂工具推理。",
+      "affiliation": "Amazon FAR",
+      "one_liner": "62B 参数全离散自回归原生多模态机器人基础模型，将文本、RGB 图像/视频、度量深度图、分割掩码、相机位姿与机器人动作统一到切分码本空间，同时配备可独立运行或作为工具调用的视觉解码器。",
+      "markdown_body": "**0. 论文标题**\n\n- **英文标题**: FAR-1: a robotics-native omni-model\n- **中文标题**: FAR-1：原生面向机器人的全能任意模态（Any-to-Any）基础模型\n- **研究机构**: Amazon FAR\n- **一句话总结**: 构建 62B 参数全离散任意模态自回归机器人基础模型（60B MoE + 1.1B 视觉编码器 + ~1B 视觉解码器群），统一空间几何感知、开放词汇分割跟踪、多模态推理、世界模型视频生成与动作预测。\n\n**1. 整体逻辑**\n\n- **背景与痛点**: 现有机器人视觉模型高度碎片化（SAM 3 仅做分割、FoundationStereo 专攻校正双目、VLM 缺少密集几何理解），而多任务通才模型常因容量竞争在单项指标上落后专家模型。\n- **核心切入点**: 不采用连续-离散混合的 Transfusion 方案，而是坚持**全离散任意模态自回归**，并通过高比特率离散编码克服离散表征的信息瓶颈；同时设计“可独立部署、也可被大模型作为工具调用”的多任务视觉解码器。\n- **方法脉络**: 连续视觉编码器与多任务解码器预训练（Stage 1） → 冻结编码器训练语义-几何保持的离散码本（Stage 2） → 10T token 全模态 MoE 预训练（Stage 3） → 100B 中期指令/推理开关训练与 RL（Stage 4–5）。\n\n**2. 技术拆解**\n\n- **任意分辨率时空视觉编码器（1.1B ViT-g）**: 交替使用单帧注意力与多帧注意力，每帧前置相同可学习 register token（仅靠注意力模式区分帧），配合 2D 轴向正弦位置编码与 FlashAttention 变长打包；推理时可无权重改动切换全局、帧因果或单帧模式。\n- **全离散 MoE 主干与高比特率码本（60B）**: 词表按模态切分以支持结构化解码与 RL；RGB 使用 Binary Spherical Quantization（BSQ）扩展至最高 **$2^{64}$ 词表** 并以 Masked Bit Modeling（MBM）头预测，分割掩码与深度图分别采用 14-bit 和 15-bit VQ 码本；Stage 2 要求冻结解码器从量化 token 中恢复分割与深度，迫使离散 token 保留物体与几何信息。\n- **双模式视觉解码器群（~1B）**: （1）**Image Decoder**（ViT-B 共享参数+模态线性头）解码任意分辨率 RGB/深度/掩码及参考帧条件长视频；（2）**Segmentation Decoder** 两阶段实例解码支持单次前向并行处理多文本/图像/轨迹提示（以实例输出嵌入 $\\mu_s$ 充当下一帧轨迹提示，消除 SAM 3 逐提示/独立记忆库开销）；（3）**Geometry Decoder** 交替帧间注意力 + 3D-RoPE 射线位置编码 + AlphaFold 3 式 Pairformer 位姿头，统一预测**度量尺度（metric-scale）**深度、法线、置信度及相机内外参，无需针对单目/双目/多视角/动态场景硬编码归纳偏置。\n\n**3. 实验结果**\n\n- **分割与跟踪（摘要及引言报告，具体实验表格位于全文截断后原文未提及）**: 在开放词汇实例分割上刷新 SOTA 并超越 SAM 3 与前沿 VLM；视频分割跟踪与 SAM 3 持平且远超常规前沿 VLM，同时在需要推理的分割任务上保持与前沿推理模型同等竞争力。\n- **度量几何感知**: 单一架构统一单目、校正双目、多视角与动态场景深度估计，刷新任意视角（any-view）深度估计 SOTA，显著领先其他几何基础模型并在双目场景与 FoundationStereo / Fast-FoundationStereo 接近，全面超越前沿 VLM；在动态场景与度量尺度相机位姿重建上表现突出。\n- **具身理解、世界生成与算力权衡**: 在通用视觉理解、具身推理与视觉定位上显著超越现有主流机器人操作/导航策略所用的 VLM 主干及同单 token 计算量开源 VLM，在部分感知基准上以更低计算预算逼近或超越 GPT-6 Astra、Gemini 4 Carbon 与 Claude Fable 5.2；借助高比特率离散 token 实现面向世界模型的视觉生成，且未损伤感知与理解能力（各基准具体分值因 PDF 在第 9 页处达到字符预算截断，原文未提及）。",
+      "fulltext_source": "pdf",
+      "error": null
+    },
+    {
+      "id": "2612.06391",
+      "title_en": "DOLA: Latent Action Representation Learning from Delta Observations",
+      "title_zh": "DOLA：基于帧间观测差分的紧凑潜动作表征学习",
+      "abstract": "Latent action models aim to learn action representations from video, enabling visuomotor learning beyond action-labeled demonstrations. Since actions cause state changes, their representations should reflect the visual changes they produce. We present DOLA (Delta-Observation Latent Actions), which builds this prior into a jointly learned visual encoder and inverse dynamics model: latent actions are constructed from differences between consecutive observation embeddings, with autoregressive forward prediction and action grounding shaping the representation. We then evaluate latent action models as action representation learners using two standard measures: linear probing of frozen representations, and downstream task performance of policies trained in latent action space. On simulated benchmarks, DOLA achieves the lowest linear probe error on three manipulation benchmarks, and strong downstream policy performance across all four environments, using less than 7% of the parameters of the strongest baseline. Trained on unpaired demonstrations from two robot embodiments, DOLA learns shared action structure that supports cross-embodiment transfer. On a real Franka arm, a single model trained on random task-agnostic calibration data enables zero-shot execution of generated video plans across diverse manipulation tasks, including language-conditioned object pickup in clutter. Videos ar",
+      "authors": [
+        "Zichen Jeff Cui",
+        "Gaoyue Zhou",
+        "Pierrick Rugery",
+        "Hengkai Pan",
+        "Bowen Tan",
+        "Yann LeCun"
+      ],
+      "subjects": "Robotics (cs.RO) ; Computer Vision and Pattern Recognition (cs.CV); Machine Learning (cs.LG)",
+      "comments": "",
+      "categories": [
+        "cs.RO",
+        "cs.CV",
+        "cs.LG"
+      ],
+      "code_urls": [
+        "https://dola-ssl.github.io",
+        "https://github.com/LatentActionPretraining/LAPA",
+        "https://github.com/Little-Podi/AdaWorld",
+        "https://github.com/NVIDIA/DreamDojo"
+      ],
+      "abs_url": "https://arxiv.org/abs/2612.06391",
+      "pdf_url": "https://arxiv.org/pdf/2612.06391.pdf",
+      "html_url": "https://arxiv.org/html/2612.06391",
+      "score": 9,
+      "tags": [
+        "WAM",
+        "VLA"
+      ],
+      "reason": "Yann LeCun 与 Lerrel Pinto 团队提出，用“动作即观测差分”这一简洁物理先验大幅压缩潜动作模型参数至 47M，实证无动作监督下 LAM 的重参数化不可解码性，并打通跨构型协同训练与真机零样本视频规划执行。",
+      "affiliation": "纽约大学 (NYU), 普林斯顿大学, AMI Labs",
+      "one_liner": "将连续观测嵌入的帧间差分作为核心归纳偏置注入逆动力学模型与联合训练的视觉编码器，以不到最强基线 7% 的参数量（47M vs 710M）实现最优潜动作线性探针与策略迁移，并在真机 Franka 上凭任务无关标定数据零样本执行生成视频规划（84% 成功率）。",
+      "markdown_body": "**0. 论文标题**\n\n- **英文标题**: DOLA: Latent Action Representation Learning from Delta Observations\n- **中文标题**: DOLA：基于帧间观测差分的紧凑潜动作表征学习\n- **研究机构**: 纽约大学 (NYU), 普林斯顿大学, AMI Labs\n- **一句话总结**: 将连续观测嵌入之差（Delta Observations）直接作为潜动作建模先验，联合学习视觉编码器与双向逆动力学模型，在 47M 参数量下超越 710M 的 DreamDojo 并实现真机零样本视频规划执行。\n\n**1. 整体逻辑**\n\n- **背景与痛点**: 潜动作模型（LAM）旨在从无动作标签视频中提取控制表征，但现有模型要么参数庞大（如 DreamDojo 710M），要么用离散 VQ 或冻结编码器导致细粒度控制信息丢失；同时领域内对“无任何动作标注能否学出可线性解码动作”缺乏严格检验。\n- **核心切入点**: 动作的物理本质是引发状态转移，因此潜动作应直接编码相邻帧视觉嵌入的变化量；作者先实证 **0% 动作监督下所有 LAM 的线性探针均失效**（接近均值基线，因存在可逆重参数化对称性），随后证明仅需少量（5%）动作锚定 + Delta 观测先验即可学出跨构型共享的物理动作空间。\n- **方法脉络**: 联合训练视觉编码器与双向 IDM → 从相邻观测嵌入差分构造 128 维潜动作 → 结合自回归前向 rollout 预测与少量真实动作线性头监督塑形表征（具体网络层细节因 HTML 预算截断部分章节原文未提及）。\n\n**2. 技术拆解**\n\n- **Delta-Observation 归纳偏置与双向 IDM**: 以连续观测嵌入差值构建潜动作 $z_t$，在 Push-T 消融中去除该差值设计会使平均线性探针 MSE 恶化 $+0.25$（Push-T 由 $0.01$ 暴跌至 $0.62$）；采用双向注意力 IDM（改为因果掩码会使 LIBERO 90/10 误差翻倍至 $0.20$）、8 帧上下文窗口（缩至 $h=2$ 平均 MSE 增加 $+0.08$）及推理期时序聚合。\n- **联合视觉编码器与自回归滚动训练**: 拒绝冻结 ImageNet/DINOv2 编码器（冻结 ResNet-34 平均 MSE $+0.31$），并在训练中引入自回归前向 rollout（取消仅用 teacher forcing 会使 VizDoom MSE 从 $0.39$ 升至 $0.56$）与无标签视频协同（仅用 5% 有标签数据训练平均 MSE $+0.08$）。\n- **跨构型共享结构与背景增强标定**: 多构型无配对训练时共享视觉编码器与 IDM，仅各挂一个轻量线性动作头（如 $g^{\\mathrm{ur5}}$ 与 $g^{\\mathrm{panda}}$）；真机采用任务无关的随机运动绿幕/蓝幕采集 + SDXL 修复生成 196 张桌面背景库做掩码合成增强，使模型零样本适配真实场景视频规划。\n\n**3. 实验结果**\n\n- **线性探针 MSE（统一 128 维潜空间，5% 动作标签）**: Push-T **0.01±0.01**（DreamDojo 0.05、DiLA 0.04、villa-X 0.09、AdaWorld 0.35、LAPA 1.11）；LIBERO 90/10 **0.10±0.01**（DreamDojo 0.13）；MimicGen Stack **0.17±0.01**（DreamDojo 0.24）；VizDoom 0.39（DiLA 0.31、DreamDojo 0.42）。模型参数仅 **47M**（不足 DreamDojo 710M 的 7%）。\n- **下游潜策略行为克隆（DynaMo 特征 VQ-BeT）**: Push-T 覆盖率 **0.56±0.02**（Oracle 0.64）；LIBERO 90/10 未见任务迁移 **0.84±0.01**（DreamDojo 0.71、Oracle 0.90）；MimicGen Stack **0.90±0.01**（DreamDojo 0.82、Oracle 0.92）；VizDoom **0.98±0.02**。换用 WebSSL CLS 特征趋势一致（LIBERO 90/10 达 **0.90**）。\n- **跨构型迁移（Panda 7-DoF ↔ UR5e 6-DoF）**: 无 UR5e Stack 动作标签时，引入 Panda 协同训练将 UR5e Stack 闭环成功率从 **50% 提升至 72%**（DreamDojo 为 31%→64%）；单步跨构型解码末端误差仅 1.29 mm（Panda→UR5e）和 1.56 mm（UR5e→Panda）；CCA 分析发现潜空间自动涌现末端 $\\Delta x, \\Delta y, \\Delta z, \\Delta r_z$ 与夹爪线性方向（$r=0.87\\text{–}0.97$）。\n- **真机 Franka 零样本视频规划执行**: 仅用任务无关随机标定数据训练，由 Claude Opus 5.5 筛选 Seedance 2.5 生成的视频规划并开环执行：5 类物体推物任务总成功率 **84%（21/25）**（白盒/泰迪熊 5/5、绿碗/玻璃蜡烛 4/5、黑盖 3/5），并展示叠杯、按键、踢球、擦白板与杂乱场景语言抓取；作者同时指出视频生成物理失真（327 次生成仅采纳 25 个）与开环 IDM 累计误差仍是主要瓶颈。",
+      "fulltext_source": "html",
+      "error": null
+    },
+    {
+      "id": "2612.06431",
+      "title_en": "$Ψ_{0.1}$: A Steerable Humanoid VLA Model for Long-Horizon Loco-Manipulation",
+      "title_zh": "$\\Psi_{0.1}$：面向长程全身移动操作的可引导人形机器人 VLA 模型",
+      "abstract": "Vision-language-action models predict action chunks efficiently but tend to blindly follow training trajectories when facing out-of-domain tasks. While world models generalize more robustly, their longer inference times hinder humanoid loco-manipulation, which demands real-time execution. Combining the best of both, we present $\\Psi_{0.1}$, a hybrid humanoid foundation model with unprecedented steerability that enables up to five minutes of autonomous execution on long-horizon, whole-body loco-manipulation tasks. Specifically, we first train a predictor: a time-conditioned image world model that predicts a future image to steer task execution. We then re-purpose an existing VLA model, which predicts actions from only the current observation, to also condition on a future image. It acts as a planner in action space, steering the humanoid from the current observation toward the future image. Finally, we implement a real-time execution pipeline that streams actions to a whole-body controller, enabling more diverse motions, such as kicking and bending, that are challenging for a decoupled controller. To obtain steerability, we draw on priors from the existing image generation model and further condition it on the time horizon and language instruction. In addition, we pretrain the VLA model with variable-length action chunk prediction, allowing it to better understand the dynamics b",
+      "authors": [
+        "Hongyi Jing",
+        "Jionghao Wang",
+        "Songlin Wei",
+        "Weiduo Yuan",
+        "Liang Heng",
+        "Haoyi Lin"
+      ],
+      "subjects": "Robotics (cs.RO)",
+      "comments": "",
+      "categories": [
+        "cs.RO"
+      ],
+      "code_urls": [
+        "https://huggingface.co/collections/unitreerobotics"
+      ],
+      "abs_url": "https://arxiv.org/abs/2612.06431",
+      "pdf_url": "https://arxiv.org/pdf/2612.06431.pdf",
+      "html_url": "https://arxiv.org/html/2612.06431",
+      "score": 9,
+      "tags": [
+        "VLA",
+        "WAM"
+      ],
+      "reason": "用“单帧未来图像引导”兼顾世界模型的强泛化与 VLA 的高频实时性，针对性提出变长动作块预训练解决 VLA 忽略未来图像条件的问题，并在 Unitree G1 上跑通 5 分钟五任务长程全流程与单样本任务早跳。",
+      "affiliation": "USC Physical Superintelligence Lab, 德克萨斯农工大学 (Texas A&M), WorldEngine AI",
+      "one_liner": "将时间条件图像世界模型预测的未来单帧图像 $\\hat{I}_{t+\\Delta t}$ 作为显式视觉目标输入变长动作块预训练的 VLA 规划器，在双 RTX 5090 上异步驱动 Unitree G1 完成长达 5 分钟的长程全身移动操作，并在未见物体与任务顺序切换上大幅领先主流人形 VLA 与 WAM。",
+      "markdown_body": "**0. 论文标题**\n\n- **英文标题**: $\\Psi_{0.1}$: A Steerable Humanoid VLA Model for Long-Horizon Loco-Manipulation\n- **中文标题**: $\\Psi_{0.1}$：面向长程全身移动操作的可引导人形机器人 VLA 模型\n- **研究机构**: USC Physical Superintelligence Lab, 德克萨斯农工大学 (Texas A&M), WorldEngine AI\n- **一句话总结**: 构建“异步预测器（子任务预测 + $\\Delta t$ 条件单帧图像世界模型）+ 未来图像引导 VLA 规划器 + 全身控制器”混合架构，依托变长动作块预训练赋予人形机器人长程可控性与跨任务切换能力。\n\n**1. 整体逻辑**\n\n- **背景与痛点**: 标准 VLA 直接从当前观测与指令映射动作块，在 OOD 物体/布局下易机械复现训练轨迹；而视频生成式 WAM 推理耗时过长，难以满足人形机器人高频全身平衡控制，且共生成视频对动作仅是隐式引导。\n- **核心切入点**: 不生成稠密视频片段，而是由异步世界模型每 0.8s 预测一帧 $\\Delta t=2.4$ s 后的目标图像 $\\hat{I}_{t+\\Delta t}$，显式告知 VLA 规划器“接下来要抓哪个物体、去向何处、执行多少进度”。\n- **方法脉络**: 子任务 VLM 切分当前子目标 $\\ell_k$ → 单潜在帧世界模型渲染 $\\hat{I}_{t+\\Delta t}$ → 经变长动作块预训练的 VLA 将 $(I_t, L, \\hat{I}_{t+\\Delta t})$ 转为全身动作块 → SONIC 结合 RTC 实时下发至 29-DoF Unitree G1。\n\n**2. 技术拆解**\n\n- **双层预测器（Predictor）**: （1）子任务预测器 $\\mathcal{H}_\\phi$（Qwen3-VL-4B，在 70 小时 / 3.7 万子任务标注上训练，1 Hz 查询、中位延迟 0.56 s）根据历史子任务序列决定 `continue` 或 `switch` 并给出 $\\ell_{k+1}$；（2）图像世界模型 $\\mathcal{W}_\\theta$ 基于 Cosmos3-Nano 生成塔在 1.75k 小时人手/人形数据上训练，仅生成单潜在帧（2 潜在帧含当前帧），通过文本提示与 RoPE 帧率档位（0.8 / 1.6 / 3.2 s）双重注入 $\\Delta t$，在 RTX 5090 上单次生成仅需 **298 ms**（对比 97 帧视频需 4.25 s，提速 $14\\times$）。\n- **未来图像条件规划器与变长动作块预训练**: 基于 $\\Psi_0$ 架构（Qwen3-VL-2B + ~670M Flow MM-DiT），VLM 按 `[当前图, 指令, 未来图]` 因果排列。关键创新在于**变长动作块预训练**：采样 $\\Delta t\\in[1,4]$ s 对应的 10–40 步（10 Hz）48D 相对双腕/指尖轨迹并用 FAST 离散化（~300 token），迫使 VLM 必须读取未来图像才能判断动作内容与持续时长（实测预测时长与 2.4 s 偏差仅 ~0.3 s）；同时以 0.5 概率混入世界模型生成帧、0.25 概率混入子任务结束帧增强鲁棒性。\n- **三阶段训练与双卡部署**: VLM 经 32×H100 预训练 20 天后冻结，670M 动作专家在约 100 小时 SONIC 全身人形数据上后训练，再微调 40k 步（任务微调仅需真值未来帧即可避免生成器偏差）。真机 Unitree G1（29 DoF + 双 Dex3-1 灵巧手 + 2-DoF 主动颈部 ZED Mini）在两张 RTX 5090 上本地异步闭环运行。\n\n**3. 实验结果**\n\n- **未见物体与布局泛化（桌面与全身 PnP）**: 在新物体、新容器与新场景布局设置下，$\\Psi_{0.1}$ 在全部设定取得最高或并列最高成功率，新场景整体成功率领先最强基线 **+25%**；对比基线 $\\Psi_0$ 在新桌面物体与新布局下完全失效（0%），而 Cosmos3 与 DiT4DiT 亦未能稳定遵循跨布局新指令。\n- **5 分钟五任务长程组合与任务早跳**: 将 5 项独立演示任务串联为约 5 分钟的家庭长程流程，10 次评估中 $\\Psi_{0.1}$ 取得 **30% 全程零人工干预通关率**（Cosmos3、DiT4DiT、$\\Psi_0$、GR00T N1.7 均为 **0%**）；跨任务转换进度领先最强基线 **+43%**，且仅凭 1 条演示微调 2,000 步即可实现训练集中未见过的 Task 2 → Task 5 直接早跳。\n- **核心消融（20 次试验/任务）**: 仅加未来图像使 $\\Psi_0$ 桌面/全身 PnP 从 3/20、4/20 升至 11/20、9/20；固定长度未来图预训练反降至 10/20、9/20（VLM 退化忽略未来图）；改用**变长动作块预训练**跃升至 14/20、13/20；叠加人形全身数据后训练达 **15/20、16/20**。子任务预测器在 200 条验证集上进度达 **0.81**（Gemini Robotics-ER 2 为 0.34、GPT-6 Astra 为 0.37、Claude Fable 5.1 为 0.25）。",
+      "fulltext_source": "html",
+      "error": null
+    },
+    {
+      "id": "2612.06802",
+      "title_en": "GRACE-VLA: Geometry-Guided Rapid and Adaptive Contact-Aware Execution for Flow-Matching Vision-Language-Action Models",
+      "title_zh": "GRACE-VLA：面向 Flow-Matching VLA 的几何锚定快速自适应接触感知执行",
+      "abstract": "Flow-matching Vision-Language-Action (VLA) models largely address 3D grounding, fast denoising, and execution cadence in isolation: external 3D modules add latency and complicate short post-training, while few-step denoising hits a Vision-Language Model (VLM) prefill bottleneck under fixed horizons. We propose GRACE-VLA, a unified geometric guidance framework in which a single observation-only 20-step forward-kinematics anchor--learned in 3,000 frozen-VLM steps without depth encoders or flow distillation--jointly guides high-precision contact manipulation, few-step flow generation, and adaptive execution. Injected via a zero-initialized additive residual, this 3D anchor sharpens contact precision and guides few-step denoising from the first Euler step; at inference, a lightweight CPU HorizonRouterMLP reuses the same anchor with the step-1 Euler draft to shorten horizons near contact and lengthen them in free space. Across SmolVLA and $\\pi_{0.5}$, GRACE-VLA ranks first in overall success among five baselines on $\\pi_{0.5}$ RoboMimic with negligible head overhead and improves four-seed Square success by +5.25 pp. On ToolHang's 1.25 mm per-side clearance, zero-shot LIBERO-calibrated HorizonRouterMLP sustains +13.50 pp over fixed $h=10$ across four SmolVLA seeds while cutting VLM calls by over a third, and on default-seed Clean LIBERO $\\pi_{0.5}$ reaches 5.52x speedup and 211.1 Hz ",
+      "authors": [
+        "Zhuolun Zhong",
+        "Yaolin Wang",
+        "Fengyuan Zuo",
+        "Minquan Zhang",
+        "Runchen Lin",
+        "Qixiang Jiang"
+      ],
+      "subjects": "Robotics (cs.RO) ; Artificial Intelligence (cs.AI); Machine Learning (cs.LG)",
+      "comments": "17 pages, 7 figures, 12 tables",
+      "categories": [
+        "cs.RO",
+        "cs.LG",
+        "cs.AI"
+      ],
+      "code_urls": [],
+      "abs_url": "https://arxiv.org/abs/2612.06802",
+      "pdf_url": "https://arxiv.org/pdf/2612.06802.pdf",
+      "html_url": "https://arxiv.org/html/2612.06802",
+      "score": 9,
+      "tags": [
+        "VLA"
+      ],
+      "reason": "用 <0.31% 的极小额外参数（+1.38M/+1.85M）一举同时解决 Flow VLA 的 3D 几何接地、低 NFE 漂移与固定步长瓶颈，4 种子严格验证统计显著，且在 1.25mm 间隙 ToolHang 上零样本路由反超 10 步参考基线。",
+      "affiliation": "厦门大学",
+      "one_liner": "无需外部深度编码器或流蒸馏，仅用 3,000 步冻结 VLM 学出一个 20 步正运动学 3D 锚点并以零初始化加性残差注入动作专家，同时由轻量 CPU 路由器联合 step-1 欧拉草稿在接触附近缩步、自由空间延步，在 $\\pi_{0.5}$ Clean LIBERO 上达到 211.1 Hz 吞吐（5.52x 加速）与 98.25% 成功率。",
+      "markdown_body": "**0. 论文标题**\n\n- **英文标题**: GRACE-VLA: Geometry-Guided Rapid and Adaptive Contact-Aware Execution for Flow-Matching Vision-Language-Action Models\n- **中文标题**: GRACE-VLA：面向 Flow-Matching VLA 的几何锚定快速自适应接触感知执行\n- **研究机构**: 厦门大学\n- **一句话总结**: 在冻结 VLM 情况下用 3,000 步学得单次观测 20 步正运动学 3D 锚点，通过 ZeroLinear 残差同时增强精细接触精度与低步数去噪稳定性，并借助 CPU 轻量路由器实现零样本自适应执行步长。\n\n**1. 整体逻辑**\n\n- **背景与痛点**: Flow-Matching VLA 往往孤立处理三个瓶颈：（1）外接 3D 编码器增加延迟且破坏短周期后训练对齐；（2）减少去噪步数（低 NFE）在固定执行步长 $h$ 下很快撞上 VLM prefill 延迟上限；（3）低 NFE 下长步长易发生接触漂移，短步长又撕裂平滑轨迹。\n- **核心切入点**: 从冻结 VLM 特征池化出噪声无关的 20 步前向运动学 3D 目标锚点 $\\widehat{\\Delta p}_{20}$，在速度头之前以零初始化加性残差（ZeroLinear）注入，使首步欧拉草稿（$\\tau=1$）即具备度量化 3D 方向感；推理期再用锚点与 step-1 草稿的几何一致性残差 $r_1$ 指导步长自适应路由。\n- **方法脉络**: 观测端 3D 锚点读出与对齐目标 $H=20$ 监督 → ZeroLinear 无损注入动作专家 → LIBERO 清洁+合成 OOD 离线标定 CPU HorizonRouterMLP → 零样本自适应变步长与低 NFE 乘性加速。\n\n**2. 技术拆解**\n\n- **观测端 Horizon-20 3D FK 锚点与 ZeroLinear 注入**: 离线由关节状态算得 20 步末端位移 $\\Delta p_{20}^{\\mathrm{FK}}/0.15$。SmolVLA（0.45B）用 2 个独立 KV 查询 + 2 层残差 MLP（+1.38M，+0.305%）；$\\pi_{0.5}$（4.15B）用 4 头掩码前缀池化（+1.85M，+0.045%，仅增 0.50 ms）。注入端采用精确零初始化线性层 $W_{\\mathrm{inj}}^{(0)}=\\mathbf{0}, b_{\\mathrm{inj}}^{(0)}=\\mathbf{0}$ 加性并入动作专家（$\\lambda_{\\mathrm{aux}}=0.1$），从第 0 步起不破坏原有 VLM-动作对齐，显著优于会放大低步数截断误差的 FiLM/AdaLN 调制。\n- **相对 3D 几何描述子与 CPU HorizonRouterMLP**: 提取 26 维（25 个独立物理量）相对描述子 $\\phi_t$，涵盖 3D 边界锚点 $\\widehat{\\Delta p}_{20}$、step-1 草稿 $A^{(1)}$ 与锚点的几何残差（如法平面触发、错失距离与末端一致残差 $r_1$）、速度谷值、曲率与夹爪翻转。极轻量 CPU MLP（$d_{\\mathrm{in}}\\to 64\\to 64\\to 5$，耗时 0.10–0.16 ms）在 $\\mathcal{H}=\\{4,8,12,16,20\\}$ 中动态选步：接触插入 $r_1$ 飙升时立即收缩至 $h\\in\\{8,12\\}$，自由空间巡航延展至 $h=16$。\n- **OOD 稳健路由器标定**: 在 LIBERO 帧上按 1:1 配对亮度/模糊/高斯噪声合成 OOD 扰动训练路由器，避免过拟合清洁视觉特征（消融显示仅用清洁数据训练会使 SmolVLA OOD 路由收益下降 1.81 pp）。\n\n**3. 实验结果**\n\n- **RoboMimic PH 精细操作（100 回合/任务，3,000 步微调）**: 在 $N=10, h=10$ 下，$\\pi_{0.5}$ 总均值 **60.75%** 位居五种基线之首（Vanilla FT 58.00%、ELAN4D 60.00%、SpatialVLA-Ego3D 57.75%、CorridorVLA 56.25%），块延迟几乎无损（278.8 vs 279.6 ms）；4 种子验证中 $\\pi_{0.5}$ 在 Square 上由 34.75% 升至 **40.00%**（+5.25 pp，$p=0.0036$，4/4 种子全胜），Hard-2 提升 +3.12 pp（$p=0.0200$）。\n- **ToolHang（1.25 mm 间隙）零样本路由帕累托前沿**: LIBERO 标定的 HorizonRouterMLP 零样本迁移至 SmolVLA，4 种子均值在 $N=2$ 时由固定 $h=10$ 的 14.75% 跃升至 **28.25%**（+13.50 pp，$p=0.0020$，VLM 调用减少 **36.1%**）；在 $N=4$ 时达 **32.50%**（vs 23.50%，减少 35.5% 调用），单种子最高达 **42.0%**，超越 $N=10$ 满步参考基线（34.0%）且提速 $2.88\\times$（103.0 Hz）。\n- **$\\pi_{0.5}$ Clean LIBERO $2\\times 2$ 联合加速（单张 RTX 4090，400 回合）**: 仅降步至 $N=1$ 获 $3.84\\times$，仅路由延步获 $1.44\\times$，二者叠加实现近严格乘性加速 **$5.52\\times$**（0.75 s vs 4.15 s，摊销吞吐 **211.1 Hz**），总成功率反升至 **98.25%**（LIBERO-Long 100%）；4 种子下 $N=1$ 联合方案在 LIBERO-Long 上达 **98.25±1.50%**，显著超越 1-NFE Vanilla（95.50%，$p=0.0351$）并减少 23.5% VLM 调用。",
+      "fulltext_source": "html",
+      "error": null
+    },
+    {
+      "id": "2612.07090",
+      "title_en": "MaD-WAM: Unified Masked Discrete World-Action Modeling",
+      "title_zh": "MaD-WAM：基于统一掩码离散序列补全的世界-动作模型",
+      "abstract": "Jointly modeling visual dynamics and robot actions offers a unified foundation for prediction and control. A central challenge is to accommodate different conditioning directions and execution commitments within a common generative mechanism. We introduce MaD-WAM, a Unified Masked Discrete World-Action Model that formulates these uses as conditional completion of a shared video--action sequence. A single Transformer learns to reconstruct discrete video and action tokens with a shared categorical predictor. Joint completion permits bidirectional video--action interaction, while modality-conditioned completion supports forward and inverse dynamics. During execution, committed action tokens remain fixed while the model completes the remaining trajectory, enabling asynchronous control without RTC-specific training. Evaluations on LIBERO and randomized-goal Push-T demonstrate competitive policy performance, effective forward prediction for planning and policy evaluation, and lower inverse-dynamics replay errors. Physical bimanual experiments further demonstrate the framework's effectiveness in real-world control. Controlled-delay experiments further show that video-first completion improves success over joint decoding at larger delays under matched decoding budgets, highlighting the value of visual prediction for action continuation under execution commitments.",
+      "authors": [
+        "Heng Yu",
+        "Alan Zhang",
+        "David D. Yuan",
+        "Juze Zhang",
+        "Ehsan Adeli"
+      ],
+      "subjects": "Robotics (cs.RO) ; Computer Vision and Pattern Recognition (cs.CV)",
+      "comments": "",
+      "categories": [
+        "cs.RO",
+        "cs.CV"
+      ],
+      "code_urls": [],
+      "abs_url": "https://arxiv.org/abs/2612.07090",
+      "pdf_url": "https://arxiv.org/pdf/2612.07090.pdf",
+      "html_url": "https://arxiv.org/html/2612.07090",
+      "score": 9,
+      "tags": [
+        "WAM",
+        "VLA"
+      ],
+      "reason": "斯坦福大学提出极具统一性的离散掩码 WAM 框架：单模型单损失同时打通策略生成、前向规划/策略评估、逆动力学复现与免微调异步 RTC，且定量证明高延迟下“先视频后动作”解码顺序显著优于联合解码。",
+      "affiliation": "斯坦福大学 (Stanford University)",
+      "one_liner": "将联合视频-动作生成、前向动力学、逆向动力学以及异步 Real-Time Chunking（RTC）统一为同一离散视频-动作序列的条件掩码补全任务，无需针对 RTC 进行任何专门训练即可通过前缀固定实现高稳健异步控制。",
+      "markdown_body": "**0. 论文标题**\n\n- **英文标题**: MaD-WAM: Unified Masked Discrete World-Action Modeling\n- **中文标题**: MaD-WAM：基于统一掩码离散序列补全的世界-动作模型\n- **研究机构**: 斯坦福大学 (Stanford University)\n- **一句话总结**: 将多视角未来视频与动作块统一建模为共享离散序列的条件掩码补全问题，单 Transformer 支持双向共生成、正/逆动力学推理，并原生免训练支持异步 RTC 前缀补全。\n\n**1. 整体逻辑**\n\n- **背景与痛点**: 现有世界-动作模型往往为策略执行、前向动力学与逆向动力学设计不同分支或独立模型，且异步控制（RTC）通常需要额外的扩散引导或专用微调。\n- **核心切入点**: 利用单一掩码生成 Transformer 与模态隔离词表的统一序列结构 $X=[C, \\mathcal{V}^+, \\mathcal{A}]$，将联合生成（CoGen）、前向预测（FD）、逆动力学（ID）乃至带已承诺动作前缀的异步控制全部表达为“给定不同可见掩码与固定条件，补全其余 `[MASK]` 词元”。\n- **方法脉络**: 离散化多视角视频与动作序列 → 单 Transformer 与共享分类头按模态分别归一化交叉熵损失联合训练 → 推理期按余弦置信度调度迭代补全，并通过调整前缀锁定与解码顺序支持零训练异步 RTC。\n\n**2. 技术拆解**\n\n- **统一离散序列化**: 上下文 $C=[\\mathcal{I}, \\mathcal{P}, \\mathcal{V}^-]$ 包含文本指令、当前本体状态与历史视觉；多视角视频由冻结 Cosmos tokenizer 编码为离散时空码，动作与本体状态按控制维度归一化并均匀量化为 $B$ 个桶（先按时间再按维度展平），各模态在词表中占据互不相交区间。\n- **模态注意力可见性与共享预测器**: 由 Lumos-1 初始化单一主干与输出矩阵，Softmax 限制在目标模态词表内，损失按视频与动作的被掩码 token 数分别归一化求和 $\\mathcal{L}(\\theta)=-\\sum_{m\\in\\{v,a\\}}\\frac{\\sum \\log p_\\theta}{|\\mathcal{M}_m|}$ 以避免像素 token 数量主导梯度。上下文不关注未来目标，未来视频与动作内部双向自注意，CoGen 允许跨模态双向交互，FD/ID 则按条件方向单向阻塞。\n- **免训练前缀补全异步控制（RTC）与视频优先解码**: 设控制步 $t$ 发起重规划且接管延迟为 $d$，将上一周期已承诺执行的动作前缀 $u_{t:t+d-1}$ 量化为 $\\mathcal{A}_t^{\\mathrm{com}}$ 保持未掩码固定，仅对未来视频与剩余动作槽位 $(\\mathcal{V}_t^+, \\mathcal{A}_{t,d:H-1})$ 执行条件补全；进一步可切换为 **Video-first 解码**（先用一半预算补全视频并固定，再用另一半预算补全动作后缀），无需重新训练权重。\n\n**3. 实验结果**\n\n- **策略控制（LIBERO & 随机目标 Push-T）**: LIBERO 四套件均分 **98.1±0.5%**（Spatial 97.8%、Object 99.2%、Goal **98.2%**、Long **97.0%**），超越 $\\pi_{0.5}$（96.9%）、dVLA（96.4%）、SUAVE（95.9%）与 MMaDA-VLA（98.0%）；Push-T 目标覆盖率达 **0.846**，相对最强基线 UVA（0.760）提升 11.3%，且仅 2 步解码即达 95.6%（LIBERO-Long）与 0.835（Push-T）。\n- **正/逆向动力学验证**: Push-T 前向动力学辅助规划将覆盖率由无世界模型 0.621 提至 **0.720**（UVA 0.641），跨 10 个策略检查点的想象评估 MAE 仅 **0.0176**（DriftWorld 0.0196，UVA 0.1350）；逆向动力学开环回放中，LIBERO-Long 混合轨迹末端位置误差降至 **1.091 cm**（较 UVA 降低 **41.2%**），Push-T T 块角点误差降至 **1.53**（较 UWM 5.48 降低 **72.1%**）。\n- **双臂真机（Dual-Franka FR3，100 条示范，每任务 30 次测试）**: 配合前缀补全 RTC 部署，Cube-in-Cup 达 **93.3%**（$\\pi_{0.5}$ 为 83.3%），Pen-on-Plate（含移盖放笔盖回）达 **83.3%**（$\\pi_{0.5}$ 为 76.7%）。\n- **异步延迟对照（LIBERO-Long, 20 Hz, $H=32$）**: 相同解码预算下，联合前缀补全在延迟 $d=8,12,16$ 均优于朴素异步与时间集成；而在大延迟 $d=12,16$（600–800 ms）下，**Video-first 解码**在各预算下均超越联合解码，在 $d=16$ 时胜出 **8.4–13.4 个百分点**，印证了强延迟下先用视觉世界模型对齐环境演化再续写动作的必要性。",
+      "fulltext_source": "html",
+      "error": null
+    },
+    {
+      "id": "2612.07087",
+      "title_en": "Beyond Generative Modeling: Harnessing Visual Latent Dynamics for Action Learning",
+      "title_zh": "超越生成式建模：利用前馈视觉潜空间动力学赋能动作学习（VLD-WAM）",
+      "abstract": "World-action models (WAMs) seek to improve robot policies by generating future observations, but visual generative modeling is computationally costly and targets flow velocities along denoising trajectories rather than environmental changes relevant to robot actions. We therefore argue for directly learning visual latent dynamics (VLD), defined as feature differences across video frames in visual latent space. In this work, we propose VLD-WAM, featuring a feedforward visual stream that predicts VLD without denoising and guides robot action learning. A frozen visual teacher supplies the visual stream with current-frame features as inputs and cross-frame feature differences as prediction targets. VLD-WAM achieves strong performance across four manipulation benchmarks, including 82.2% success on RoboCasa-GR1 and 85.7% on LIBERO-Plus. Our analyses show that VLD outperforms current or future features as a prediction target, while feedforward prediction outperforms visual denoising as a modeling strategy. We also find that non-generative visual teachers rival generative VAEs and that, using the same VAE latents, our policy outperforms a large pretrained generative backbone. These results highlight VLD as a promising alternative to visual generative modeling for robot action learning.",
+      "authors": [
+        "Jiangyong Huang",
+        "Yubin Hu",
+        "Mengya Liu",
+        "Song-Chun Zhu",
+        "Baoxiong Jia",
+        "Siyuan Huang"
+      ],
+      "subjects": "Computer Vision and Pattern Recognition (cs.CV) ; Robotics (cs.RO)",
+      "comments": "",
+      "categories": [
+        "cs.RO",
+        "cs.CV"
+      ],
+      "code_urls": [
+        "https://robbyant-research.github.io/VLD-WAM"
+      ],
+      "abs_url": "https://arxiv.org/abs/2612.07087",
+      "pdf_url": "https://arxiv.org/pdf/2612.07087.pdf",
+      "html_url": "https://arxiv.org/html/2612.07087",
+      "score": 9,
+      "tags": [
+        "WAM",
+        "VLA"
+      ],
+      "reason": "由朱松纯、黄思远团队与 Robbyant 合作，在严格控制变量下系统论证了“前馈潜差分 > 前馈未来帧 > 生成式去噪”与“自监督视觉教师可比肩甚至反超生成式 VAE/预训练大 DiT”，为 WAM 架构选型提供了极其扎实的实验结论。",
+      "affiliation": "Robbyant, 北京大学, 北京通用人工智能研究院 (BIGAI)",
+      "one_liner": "直指现有生成式 WAM 在“噪声时间”去噪而非预测“物理时间”演化的问题，提出单次前馈直接预测跨帧视觉潜特征差分（VLD）的 VLD-WAM，在推理延迟降至 54.8 ms 的同时取得 RoboCasa-GR1 82.2%、Simpler-Env WidowX 74.0% 与 LIBERO-Plus 85.7% 的领先成绩。",
+      "markdown_body": "**0. 论文标题**\n\n- **英文标题**: Beyond Generative Modeling: Harnessing Visual Latent Dynamics for Action Learning\n- **中文标题**: 超越生成式建模：利用前馈视觉潜空间动力学赋能动作学习（VLD-WAM）\n- **研究机构**: Robbyant, 北京大学, 北京通用人工智能研究院 (BIGAI)\n- **一句话总结**: 摒弃高开销视觉去噪，采用冻结视觉教师提供跨物理时间步的潜特征差分 $z_{t+\\delta}-z_t$ 作为前馈预测监督，耦合 Flow-Matching 动作流实现高效高精度操作控制。\n\n**1. 整体逻辑**\n\n- **背景与痛点**: 生成式 WAM 通过对未来图像或潜特征做扩散/流匹配去噪来辅助策略，但视觉去噪拟合的是固定物理时刻 $t$ 沿噪声时间 $\\tau$ 的传输速度 $\\partial_\\tau z_t^\\tau$，而非与动作直接相关的物理时间演化 $\\partial_t z_t^1$，且算力开销高。\n- **核心切入点**: 将视觉预测目标重新定义为**视觉潜空间动力学（VLD）**即物理时间差分 $z_{t+\\delta}^1 - z_t^1$，并采用单次前馈预测消除视觉去噪采样。\n- **方法脉络**: Qwen3-VL-2B 编码语义上下文 + 冻结视觉教师提取当前特征与未来差分目标 → MoT 架构内视觉流前馈回归 VLD、动作流经掩码联合注意读取动力学表征做 4 步 Flow-Matching 动作生成。\n\n**2. 技术拆解**\n\n- **视觉潜空间动力学（VLD）前馈预测**: 冻结视觉教师 $E$（默认 LingBot-Vision，每视角池化为 $8\\times 8=64$ token）提取当前特征 $z_t=E(o_t)$ 与未来差分目标 $d_t=\\operatorname{sg}[E(o_{t+\\delta})-E(o_t)]$。该差分天然抑制静态背景、突出手部/夹爪与交互区域变化，无需像素重建或运动标注。视觉流隐藏表征 $h_t^{\\mathrm{dyn}}$ 经投影头单步前馈输出 $\\hat{d}_t$，采用 Smooth-L1 幅值约束 + 余弦方向对齐混合损失（权重 $\\lambda_{\\mathrm{dyn}}=0.5$）。\n- **双流 MoT 交互与动作空间**: Qwen3-VL-2B 提供语义上下文；GR00T 风格 DiT（DiT-B 180M / DiT-L 670M，整模 2.61B / 3.11B）中视觉与动作流通过掩码联合注意力交互（交叉注意先于自注意）。RoboCasa-GR1 上采用 29D 关节动作增广 18D 双腕末端位姿联合监督，执行时仅取 29D 关节控制。\n- **关键控制变量发现**: （1）相同架构与目标下，前馈（FF）全面优于训练期去噪（DN）；（2）自监督视觉教师（LingBot-Vision 68.2%、V-JEPA 2.1 68.2%）与生成式 VAE（FLUX.2 VAE 68.7%）相当且显著优于语义/几何教师（SigLIP 64.3%、VGGT-$\\Omega$ 62.7%）；（3）即便用相同 FLUX.2 VAE 潜空间，2.6B 从头训练的 VLD-WAM FF（68.7%）仍超越 4B 预训练 FLUX.2 DiT 的 FF（66.0%）与 DN（56.0%）。\n\n**3. 实验结果**\n\n- **RoboCasa-GR1（24 任务）**: 100-demo 设置下 DiT-B/DiT-L 达 **68.2% / 72.3%**（超越 NowWAM 64.9%、DIAL 58.3%、Fast-WAM 56.0%）；1000-demo 设置下达 **80.4% / 82.2%**（超越 DIAL 70.2% 达 +12.0 pp，PnP 任务达 85.4% vs DIAL 68.9%）。\n- **Simpler-Env 与 LIBERO 系列**: Simpler-Env Google Robot 上 DiT-B 达 **82.5%**（CogACT 75.2%、VideoVLA 73.1%），WidowX 上 DiT-L 达 **74.0%**（villa-X 62.5%、VLA-JEPA 57.3%）。LIBERO 均值 **98.4%**；LIBERO-Plus 鲁棒性评测中 DiT-L 达 **85.7%**（超越 ImageWAM 83.1%、$\\pi_{0.5}$ 84.4%，仅次于 NowWAM 87.7%）；无额外具身预训练的 RoboTwin 2.0 50 任务中，DiT-L 取得 **83.3% C2C / 27.9% C2R / 55.6% 均值**（OpenWAM 均值 50.8%）。\n- **消融与推理效率（RoboCasa-GR1 100-demo）**: 在基线（64.8%）上，前馈当前帧降为 63.8%，前馈未来帧升至 66.9%，**前馈差分达 68.2%**（去噪未来帧 64.8%、去噪差分 62.7%）；Smooth-L1 单项（64.3%）与余弦单项（65.3%）均不如混合损失（68.2%）。DiT-B / DiT-L 推理延迟仅 **54.8 / 57.6 ms**（4.92 / 5.82 GiB，0.73 / 0.80 TFLOPs），显著快于 LingBot-VA（769.5 ms）与 Fast-WAM（234.0 ms）。",
+      "fulltext_source": "html",
+      "error": null
+    },
+    {
+      "id": "2612.07941",
+      "title_en": "Denoising Predictive Coding: End-to-End Generative World Models",
+      "title_zh": "去噪预测编码（DPC）：将视频生成模型转化为端到端随机 JEPA 世界模型",
+      "abstract": "World models predict how an environment evolves from past observations and actions, a basis for policy learning and planning. Real-world observations are partial and bury high-level structure in perceptual detail, calling for a stochastic world model whose representation is learned end to end with the dynamics. However, existing stochastic world models predict in pixels or in reconstruction-oriented VAE features fixed before the dynamics are learned. To address this, we propose Denoising Predictive Coding (DPC), which turns a video generative model into a Joint-Embedding Predictive Architecture (JEPA): its high-level representation is learned end to end by predictive coding with the denoising loss itself, the error in denoising future latents from past ones. On real-world driving and navigation, DPC improves over a frozen representation and deterministic prediction. DPC-WAM, our World-Action Model trained from scratch on 4,500 hours of robot data, is comparable to recent vision-language-action and world-action models with far fewer parameters.",
+      "authors": [
+        "Dongwon Kim",
+        "Yeho Gwon",
+        "Gawon Seo",
+        "Ying Wang",
+        "Gaoyue Zhou",
+        "Jeany Son"
+      ],
+      "subjects": "Computer Vision and Pattern Recognition (cs.CV) ; Artificial Intelligence (cs.AI); Robotics (cs.RO)",
+      "comments": "this https URL",
+      "categories": [
+        "cs.RO",
+        "cs.CV",
+        "cs.AI"
+      ],
+      "code_urls": [
+        "https://kdwonn.github.io/dpc/"
+      ],
+      "abs_url": "https://arxiv.org/abs/2612.07941",
+      "pdf_url": "https://arxiv.org/pdf/2612.07941.pdf",
+      "html_url": "https://arxiv.org/html/2612.07941",
+      "score": 9,
+      "tags": [
+        "WAM",
+        "VLA"
+      ],
+      "reason": "解决了随机生成式世界模型长期只能依赖“预训练后冻结 VAE/表征”的难题，从机理层面定位出端到端训练中“噪声帧自恢复坍缩”与“时间扁平化”两大故障并给出简洁解法，1.5B 模型硬刚 7B–14B 模型表现极佳。",
+      "affiliation": "KAIST, POSTECH, 纽约大学 (NYU)",
+      "one_liner": "提出去噪预测编码（DPC），通过切断噪声分支对编码器的梯度回传并引入慢速 EMA 目标编码器与跳跃预测头，首次稳定实现“编码器随动力学去噪损失端到端联合演化”，1.5B 从头预训练的 DPC-WAM 在多款具身榜单及 Franka 真机上（82.0% vs π0.5 64.0%）媲美甚至超越多倍参数基线。",
+      "markdown_body": "**0. 论文标题**\n\n- **英文标题**: Denoising Predictive Coding: End-to-End Generative World Models\n- **中文标题**: 去噪预测编码（DPC）：将视频生成模型转化为端到端随机 JEPA 世界模型\n- **研究机构**: KAIST, POSTECH, 纽约大学 (NYU)\n- **一句话总结**: 提出去噪预测编码（DPC），使 DINOv3 初始化编码器与随机流去噪器端到端联合学习动态敏感的潜表征，1.5B DPC-WAM 在仿真与 Franka 真机五任务上全面领先对比基线。\n\n**1. 整体逻辑**\n\n- **背景与痛点**: 真实世界观测部分可观且充满感知细节，既需要能表达多峰未来的随机世界模型，又需要编码器专注于物理动力学而非像素重建；但现有随机世界模型均冻结像素 VAE，而直接端到端解冻编码器去噪极易表征坍缩。\n- **核心切入点**: 将视频去噪模型重构为随机 JEPA（DPC），精确定位坍缩源自“噪声帧自身潜表征去噪支路”向编码器回传的捷径梯度，以及缺失慢速目标导致帧间表征静止（时间扁平化）。\n- **方法脉络**: 仅保留上下文路径向 DINOv3 编码器的预测编码梯度 + EMA 慢目标编码器 + 多尺度跳跃头 → 在 4,478 小时（约 4,500h）多机器人数据上从头联合预训练 1.5B DPC-WAM。\n\n**2. 技术拆解**\n\n- **防坍缩梯度隔离与慢速目标（PC）**: 作者消融证明，若对噪声帧分支开放编码器梯度，即使配合 SIGReg 方差正则（channel std 升至 1.00），成功率仍跌至 38.6%（开全梯度为 44.1%）；DPC 仅允许**上下文（context）分支梯度**更新编码器，同时以 EMA 慢目标编码器（$d=0.99999$）稳定未来目标，成功将时间距离（frame-to-frame cosine distance）维持在 0.09（无慢目标会塌至 0.01，即时间扁平化），通道标准差健康保持在 0.56。\n- **跳跃头（Skip Head）与统一 DPC-WAM 架构**: 增设辅助跳跃头预测未来远期帧块，避免模型只学近视局部动力学（取消跳跃头 RoboCasa 降为 68.1%，近视单步预测降为 64.7%）。DPC-WAM（1.5B）采用 DINOv3 ViT-B/16 编码 3 视角 $224\\times 224$ 图像（$2\\times 2$ token 合并）+ 1152/18/28 MoT 去噪器 + 交叉注意去噪头，在 80D 统一动作/本体空间（覆盖单臂、双臂、灵巧手与移动底座）上预测 16 步动作块，无需任何预训练多模态 LLM 或像素解码器。\n- **多源大规模预训练**: 在 6 个数据源筛选后的 **4,478 小时（62.6 万条轨迹）** 上训练 660k 步（AgiBot World 1,971h、RoboCOIN 959h、OXE 12 集 704h、RoboCasa-365 398h、DROID 329h、MimicGen 117h），切除静止超 1 秒帧。\n\n**3. 实验结果**\n\n- **自动驾驶预测与导航规划**: Waymo 12 帧预测上，DPC 将 $\\mathrm{AP}_L(16)$ 提至 **19.87**（超越 FlowWM 17.72 与冻结随机版 18.15），且编码器自身 Oracle $\\mathrm{AP}_L$ 从 56.91 升至 **57.98**；RECON 导航 CEM 规划 ATE 降至 **1.164**（NWM 为 1.247）。DROID 动作探针验证端到端训练后 16 步末端位置恢复误差由初始 DINOv3 的 3.59 cm 降至 **3.01 cm**。\n- **三大机器人操作基准（以 1.5B 全场最小参数对比）**: （1）RoboCasa-365 原子任务 **82.8%** 领先 Xiaomi-Robotics-1（80.2%），总分 **47.6%** 持平 4B PatchWAM（47.6%）与 5B ProWAM（48.1%）；（2）RoboTwin 全微调达 **92.9% Clean / 92.0% Rand**，持平 5.3B LingBot-VA（92.9%/91.6%）并逼近 7B OpenWAM（93.7%/93.5%）；（3）RoboLab 总分 24.7% 逼近 14B DreamZero（25.7%），高难度 **Complex 分割达 20.0%**，超越 $\\pi_{0.5}$（13.5%）、DreamZero（14.1%）与 Cosmos3-Edge（11.8%）。\n- **Franka FR3 真机验证（DROID 三视角，5 任务各 20 条示范 / 10 次评测）**: DPC-WAM 总成功率 **82.0% / 平均分 88.9**，显著超越 Cosmos3-Edge（**72.0% / 81.0**）与 $\\pi_{0.5}$（**64.0% / 76.9**），在装香蕉（100%）、叠方块（100%）、倒箱（90%）、插螺丝刀入杯（50% vs $\\pi_{0.5}$ 10%）与挂胶带（70% vs 60%）上全部领先或并列第一。",
+      "fulltext_source": "html",
+      "error": null
+    },
+    {
+      "id": "2612.07456",
+      "title_en": "Robot morphology bridges task intent and robot-native action for embodied intelligence",
+      "title_zh": "EmbodiX：以大规模机器人构型表征预训练桥接任务意图与跨具身零样本控制",
+      "abstract": "A policy trained on one robot often needs new demonstrations when the arm or gripper changes. We introduce EmbodiX, to our knowledge the first framework enabling zero-shot control of unseen robot embodiments through large-scale morphology-representation pretraining. We also develop EmbodiVerse-110K, the first large-scale robot-morphology dataset purpose-built for cross-embodiment generalization, comprising 110,602 traceable configurations. EmbodiX converts standard robot descriptions into reusable representations, translating shared task intent into body-feasible, robot-native actions without target-body demonstrations or parameter updates. Across 16 backbone-action-head combinations, performance improves across data regimes, with larger gains when target-body data are scarce or absent. Zero-shot success rises from 8.1% to 44.8% in six-to-seven-degree-of-freedom end-effector-space transfer and from 11.6% to 38.5% across 36 unseen arm-gripper combinations. These results show that a policy can use a description of the target robot to adapt its actions to a different arm or gripper.",
+      "authors": [
+        "Yunpeng Wang",
+        "Yichao Cao",
+        "Zhongze Wu",
+        "Yi Chen",
+        "Ming Zeng",
+        "Keke Huang"
+      ],
+      "subjects": "Artificial Intelligence (cs.AI)",
+      "comments": "24 pages, 6 figures",
+      "categories": [
+        "cs.AI"
+      ],
+      "code_urls": [
+        "https://github.com/nvidia-cosmos/cosmos-predict2",
+        "https://github.com/nvidia-cosmos/cosmos-reason2",
+        "https://github.com/Wan-Video/Wan2.2"
+      ],
+      "abs_url": "https://arxiv.org/abs/2612.07456",
+      "pdf_url": "https://arxiv.org/pdf/2612.07456.pdf",
+      "html_url": "https://arxiv.org/html/2612.07456",
+      "score": 9,
+      "tags": [
+        "VLA"
+      ],
+      "reason": "直接攻克具身智能“换臂/换爪即需重采数据”的根本痛点，首创十万级运动链拓扑几何构型库与显式构型路由-能力掩码-解析映射三段式范式，跨越 16 种主干与动作头组合均取得显著零样本与少样本增益。",
+      "affiliation": "原文未提及（作者标注机构编号 1-7，HTML 头部摘要未列出具体单位名称）",
+      "one_liner": "构建包含 110,602 种可追溯构型的 EmbodiVerse-110K 数据集与结构编码器 StrucENC，将 VLA/WAM 任务意图通过“任务-运动链路由”、能力边界掩码与解析 FK/IK 重定向为原生机器人指令，使未见 6-to-7 DoF 与 36 种新臂爪组合的零样本成功率分别跃升至 44.8% 与 38.5%。",
+      "markdown_body": "**0. 论文标题**\n\n- **英文标题**: Robot morphology bridges task intent and robot-native action for embodied intelligence\n- **中文标题**: EmbodiX：以大规模机器人构型表征预训练桥接任务意图与跨具身零样本控制\n- **研究机构**: 原文未提及（作者标注机构编号 1-7，HTML 头部摘要未列出具体单位名称）\n- **一句话总结**: 构造 110,602 种机器人构型库 EmbodiVerse-110K 并预训练构型图编码器 StrucENC，将通用任务意图经运动链路由、能力边界掩码与解析运动学映射为未见构型原生动作，实现零样本跨构型控制。\n\n**1. 整体逻辑**\n\n- **背景与痛点**: 现有具身基础模型虽能跨场景理解语言指令，但动作生成层与训练机器人的自由度、连杆长度及末端类型强耦合，一旦更换机械臂或夹爪往往退化至接近随机失败。\n- **核心切入点**: 将具身控制解耦为“任务空间 → 构型空间 → 原生动作空间”，从标准 URDF/USD/MJCF 描述文件解析出包含相邻关节轴几何关系的拓扑图，用结构知识约束并路由同一任务意图。\n- **方法脉络**: 构建 EmbodiVerse-110K 构型库 → 预训练多粒度结构编码器 StrucENC → 冻结编码器训练任务-链交叉注意路由与 30D 统一意图动作头 → 解析能力掩码 + FK/IK 重定向至目标硬件指令。\n\n**2. 技术拆解**\n\n- **EmbodiVerse-110K 构型库与图编码**: 基于 602 个真实机器人原型组合出 10,000 种复合构型，再对关节限位、速度/力矩上限、连杆几何等物理可行属性扰动生成 100,000 个变体（共 **110,602** 构型）。每个节点含 34D 特征，每条边含 18D 特征并显式刻画相邻关节螺旋轴的**相交、平行、共线、异面（skew）**几何关系，汇总 7D 全局描述。GraphGPS 架构 `StrucENC` 经掩码节点可达性、边轴关系、端点接触与移动类别四项自监督预训练，输出节点表征 $\\mathbf{H}_r$、根到端点路径链表征 $\\mathbf{Z}_r^c$ 与全局向量 $z_r^g$。\n- **任务-链构型路由（Task-to-Chain Routing）**: VLA/WAM 主干仅编码视觉历史与指令得到 $h_t$（本体状态 $s_t^{(r)}$ 不入语义主干而直接约束下游动作头）；以 $[h_t; e_m; z_r^g]$ 为 Query 交叉注意候选运动链 $\\mathbf{Z}_r^c$，将不同动作子空间路由至对应运动链。\n- **统一意图空间、能力边界掩码与解析落地**: 预测 30D 具身无关意图动作 $a_t^{\\mathrm{int}}=[a^{\\mathrm{nav}}(4), a_1^{\\mathrm{ee}}(6), a_1^{\\mathrm{grasp}}(7), a_2^{\\mathrm{ee}}(6), a_2^{\\mathrm{grasp}}(7)]$；由 $\\mathcal{G}_r$ 确定性生成二值掩码 $M_r$ 屏蔽不存在的底盘、第二臂或多余手指自由度，再经解析函数 $\\Gamma_r$（FK、IK、微分 IK、关节限位投影与夹爪/灵巧手协同映射）转为原生指令 $u_t$。\n\n**3. 实验结果**\n\n- **16 种主干×动作头与少/零样本迁移**: 覆盖 Qwen3-VL、Cosmos-Reason2、Cosmos-Predict2、Wan2.2 搭配 FAST、OFT、$\\pi$、GR00T 动作头。目标数据越少增益越大：零样本（0-shot）四动作头成功率由 3.6–4.2% 提至 **15.1–17.9%**，10-shot 平均提升 **+19.9 pp**（$\\pi$ 头由 14.2% 升至 **36.5%**），20-shot 平均 **+18.9 pp**；Cosmos-Predict2+$\\pi$ 十任务 20-shot 由 22.5% 升至 **39.1%**、零样本由 4.8% 升至 **18.0%**；Wan2.2+GR00T 20-shot 由 22.8% 升至 **43.6%**、零样本由 5.5% 升至 **21.6%**。\n- **硬核跨构型零样本（远超 RobotID 与 MorphStats）**: 见族未见型号（JAKA/UR/RealMan）均值由 7.9% 升至 **28.2%**（MorphStats 10.7%）；整族未见机械臂由 4.7% 升至 **17.8%**；**6-to-7 DoF 末端空间迁移由 8.1% 跃升至 44.8%**（7-to-6 DoF 5.2%→20.1%）；**36 种未见臂-爪组合由 11.6% 升至 38.5%**。将预训练构型规模从 10k 扩至 100k，Piper、Go2+Piper、RM65+DexHand021 与 AgiBot G1 四类未见构型 30 次零样本成功数单调翻倍至 16、14、9、21。\n- **描述文件扰动因果验证与鲁棒性**: 推理时若对构型描述施以 $\\pm 5\\%, \\pm 15\\%, \\pm 30\\%$ 数值扰动，成功率单调由 17.5% 跌至 15.4%、10.8%、6.7%，替换为错误运动链或身体类别则跌至 3.8%、2.6%（低于无条件基线 4.0%），证实策略真正依赖物理构型约束而非被动 ID；在 LIBERO-Plus（+5.3/+5.4 pp）、VLABench（最高 +9.5 pp）及真机跨单臂/灵巧手迁移上亦获验证。",
+      "fulltext_source": "html",
+      "error": null
+    },
+    {
+      "id": "2612.07033",
+      "title_en": "Sight-RLT: Control-Oriented RL Tokens from Vision-Language-Action Models",
+      "title_zh": "Sight-RLT：面向 VLA 轻量在线强化学习的控制导向表征提取",
+      "abstract": "Vision-language-action (VLA) models provide a foundation for lightweight online reinforcement learning in fine manipulation. However, reconstructing their hidden features does not guarantee that control-relevant information is preserved, and a lightweight controller must also learn to use the resulting readouts effectively. To address these challenges, we propose Sight-RLT, a framework for extracting and aggregating control-relevant readouts from frozen VLA features. Hidden pooling serves as our primary readout, exposing the mean response of each original VLA feature channel without additional readout training. We complement hidden pooling with Action-Q, which uses demonstration actions to learn scoped token-wise attention and emphasize local cues that global averaging can dilute. To enable effective joint use of these readouts, we develop context-conditioned late fusion in the actor and critics. Each branch processes its readout with the same control context before fusion. To support controlled comparisons, we introduce ManiSkill-Fine, a simulation suite for evaluating online policy improvement in visual fine manipulation. Sight-RLT achieves state-of-the-art performance on ManiSkill tasks and ManiSkill-Fine, where relative improvements over RLT reach 22.3% on seen initializations and 26.7% on unseen initializations. Real-world experiments, ablation studies, and geometry probes",
+      "authors": [
+        "Zixuan Huang",
+        "Yanxiang Ma",
+        "Jianyuan Guo",
+        "Jiaqi Liu",
+        "Leyang Wang",
+        "Jiahang Bai"
+      ],
+      "subjects": "Robotics (cs.RO) ; Computer Vision and Pattern Recognition (cs.CV)",
+      "comments": "22 pages, 16 figures. Project page: this https URL",
+      "categories": [
+        "cs.RO",
+        "cs.CV"
+      ],
+      "code_urls": [
+        "https://thesleepypig.github.io/Sight-RLT-web/"
+      ],
+      "abs_url": "https://arxiv.org/abs/2612.07033",
+      "pdf_url": "https://arxiv.org/pdf/2612.07033.pdf",
+      "html_url": "https://arxiv.org/html/2612.07033",
+      "score": 8,
+      "tags": [
+        "Robot-RL",
+        "VLA"
+      ],
+      "reason": "精准诊断出“视觉重建目标 ≠ 控制相关特征”以及 VLM 末层注意力易漂向图像边缘的缺陷，提出的 Hidden Pooling + Action-Q + Late Fusion 简洁高效，在 1–3 mm 精细插拔仿真与真机三任务取得显著相对提升（+22.3% / +26.7% / +14.5 pp）。",
+      "affiliation": "香港城市大学 (CityUHK), 悉尼大学 (USyd), Dexmal",
+      "one_liner": "针对冻结 VLA 特征经重建式压缩（RLT）会丢失毫米级装配控制 cues 的痛点，提出免训练的全局通道隐藏池化（Hidden Pooling）与动作监督作用域查询（Action-Q）互补读出，经上下文条件晚融合驱动在线 TD3，在 ManiSkill-Fine 见/未见初始化与真机均大幅领先 RLT。",
+      "markdown_body": "**0. 论文标题**\n\n- **英文标题**: Sight-RLT: Control-Oriented RL Tokens from Vision-Language-Action Models\n- **中文标题**: Sight-RLT：面向 VLA 轻量在线强化学习的控制导向表征提取\n- **研究机构**: 香港城市大学 (CityUHK), 悉尼大学 (USyd), Dexmal\n- **一句话总结**: 用零额外训练的全局通道均值池化与动作监督局部查询聚集（Action-Q）从冻结 VLA 末层隐状态读出控制特征，配合上下文条件晚融合实现精细操作在线 RL 大幅提效。\n\n**1. 整体逻辑**\n\n- **背景与痛点**: 在冻结 VLA 特征之上训练轻量级在线 RL 策略（如 RLT）极具性价比，但作者从信息瓶颈视角指出：基于特征重建的压缩读出会忽略对重建贡献极小却决定左右纠偏的毫米级对齐特征，且易过拟合有限 SFT 示范。\n- **核心切入点**: 实验观察到 VLM 末层高注意力图块常落在图像边框或 letterbox 填充区，但各通道均值响应已充分编码位姿对齐变化；同时仅用少量动作监督的局部查询可聚焦夹爪与目标接触区的局部细节。\n- **方法脉络**: 提取冻结 VLA 末层完整前缀隐状态 $Z_t$ → 双路互补读出（全局 Hidden Pooling + 动作监督 Action-Q） → 各自与当前控制上下文独立经过首层隐藏层后再进行晚融合，驱动在线 TD3 学习。\n\n**2. 技术拆解**\n\n- **全局通道读出（Hidden Pooling）**: 直接对冻结 VLA 末层（优于动作专家特征或注意力残差分支）所有有效图像、文本提示与本体状态 token 做均值池化 $z_t^{\\mathrm{pool}}=\\operatorname{MeanPool}(Z_t)\\in\\mathbb{R}^d$，零训练成本保留对全局位姿偏移敏感的通道响应。\n- **作用域动作监督查询（Action-Q）**: 单层交叉注意力块设置 $N_q$ 个归一化学习查询，每个视角分配 1 个视图内掩码限定查询以防稀释局部线索，另设 1 个全前缀查询聚合多视角与文本/状态上下文；离线冻结 VLA 仅用 SFT 示范动作通过辅助 Flow-Matching 头训练 Action-Q，进入在线 RL 时丢弃 Flow 头。消融表明去除作用域限制或加入查询自注意均会显著掉点（53.08% → 47.60% / 44.69%）。\n- **上下文条件晚融合（Late Fusion）与 ManiSkill-Fine**: 将 $z_t^{\\mathrm{pool}}$ 与 $z_t^{\\mathrm{q}}$ 分别拼接当前控制上下文并独立经过各自的首层 MLP 投影后，再于第二隐藏层融合送入 TD3 Actor/Critic（61.84% 显著高于早期拼接 53.73% 及等宽早期投影 58.52%）。同步构建包含 1–3 mm 间隙的稀疏奖励精细评测套件 **ManiSkill-Fine**（PEG、KIT、LIFT、CHARGER）。\n\n**3. 实验结果**\n\n- **ManiSkill-Fine（基于 $\\pi_{0.5}$，500 回合在线 TD3，5 种子均值）**: 已见初始化均值达 **61.84%**（较 RLT 50.57% **相对提升 +22.3%**，超越 PLD 45.73%、PD 42.98%、$\\pi_{0.5}$ 41.33%），其中 PEG 达 50.90%（+17.28 pp）、KIT 达 53.95%（+16.23 pp）、CHARGER 达 74.30%；未见初始化均值达 **40.52%**（较 RLT 31.98% **相对提升 +26.7%**，四任务全第一）。\n- **经典 ManiSkill 五任务**: 均值 **69.80%** 居首（RLT 67.60%、PLD 67.13%），高难度插入任务 PegInsertionSide 达 **40.33%**（RLT 34.67%）、PlugCharger 达 **16.00%**（RLT 12.00%）。\n- **真机三任务（每任务 30 次试验）**: 总成功率 **67.8%**，大幅领先 RLT（53.3%）与基座 $\\pi_{0.5}$（33.3%），分项 Block **46.7%**（vs 30.0%）、Charger **73.3%**（vs 63.3%）、Cable **83.3%**（vs 66.7%）。\n- **几何探针与大偏移恢复机理**: 从冻结读出回归目标相对位姿时，位置/旋转误差由 RLT 的 8.69 mm / 5.70° 降至 **6.55 mm / 3.05°**；在 PEG 最大横向偏移交接初始状态下，Sight-RLT 纠偏插入成功率达 **62%（31/50）**，远高于 RLT 的 **28%（14/50）**。",
+      "fulltext_source": "html",
+      "error": null
+    }
+  ],
+  "quick_summaries": [
+    {
+      "id": "2612.07966",
+      "title_en": "A Simple World Action Model",
+      "title_zh": "FAR：基于冻结视觉特征直接 L1 回归的极简高速世界-动作模型",
+      "abstract": "World action models (WAMs) use visual world modeling to guide action prediction from current observations. In the setting of next-action-chunk prediction on tasks seen during training, existing WAMs often use downstream visual fine-tuning, future imagination, and iterative action denoising to turn pretrained vision models into robot policies. But are these mechanisms necessary? We show that good pretrained visual features suffice. We introduce FAR (feature-to-action regression), a simple and fast WAM recipe that regresses actions directly from frozen visual features using only an $L_1$ loss. It generates action chunks in one forward pass without future imagination and keeps the vision backbones fixed during training. We implement FAR with seven pretrained visual encoders and evaluate it on LIBERO, RoboTwin 2.0, and real-world conveyor grasping tasks. Our best configurations achieve 98.50% success on LIBERO and 93.00% on RoboTwin 2.0, comparable to leading WAMs. On real-world conveyor grasping tasks, FAR achieves 60% success at 6.0 cm/s, compared with 0% for FastWAM and $\\pi_{0.5}$. Thanks to FAR's algorithmic simplicity and hardware acceleration, our fastest configurations achieve median H100 latencies of 5.70 ms on LIBERO and 5.72 ms on RoboTwin 2.0 (I/O excluded). To our knowledge, in this setting, FAR is one of the simplest and fastest (when hardware accelerated) WAM recipes",
+      "authors": [
+        "Haodong Li",
+        "Shaoteng Liu",
+        "Wei Huang",
+        "Tianyu Wang",
+        "Chongjian Ge",
+        "Shuai Yang"
+      ],
+      "subjects": "Robotics (cs.RO) ; Computer Vision and Pattern Recognition (cs.CV)",
+      "comments": "Project page: this https URL",
+      "categories": [
+        "cs.RO",
+        "cs.CV"
+      ],
+      "code_urls": [],
+      "abs_url": "https://arxiv.org/abs/2612.07966",
+      "pdf_url": "https://arxiv.org/pdf/2612.07966.pdf",
+      "html_url": "https://arxiv.org/html/2612.07966",
+      "score": 8,
+      "tags": [
+        "WAM",
+        "VLA"
+      ],
+      "reason": "质疑见任务设定下视觉微调、未来想象与迭代去噪的必要性，直接从冻结视觉特征单步 L1 回归动作块，在 H100 上达 5.7 ms 延迟、LIBERO 98.50%、RoboTwin 2.0 93.00% 及真机传送带抓放 60%（vs FastWAM/π0.5 0%）。"
+    },
+    {
+      "id": "2612.06958",
+      "title_en": "Genie Master-Harness: An Embodied Continual Harness for Persistent Multi-Robot Work",
+      "title_zh": "Genie Master-Harness：面向持久多机器人作业的具身持续编排框架",
+      "abstract": "Persistent robot work requires general reasoning, responsive manipulation, and reliable recovery as tasks and environments change. We present Genie Master-Harness, an embodied continual harness for persistent multi-robot work. Its Embodied Execution Protocol (EEP) provides an extensible, bidirectional interface for capability invocation, policy guidance, physical feedback, and task continuity. We co-design the guidance interface, demonstration annotations, and policy training inputs so that policies can use agent-provided spatial cues, object references, and detailed language alongside current observations. Retained task state supports coordination and resumption, while asynchronous reflection and memory consolidate execution experience for later guidance, assessment, and recovery. In RoboDojo, the agent further uses execution evidence to revise task solutions, validate candidates through re-execution, and retain supported improvements. Across six real-world tasks, Genie Master-Harness achieves 78.67% macro-averaged success versus 38.83% for a VLM-based Dual-system baseline. Object-reference conditioning raises unseen-product retrieval success from 20% to 92% after fine-tuning on 1,000 SKUs, and the EEP-based workflow reaches 60.38% success on LIBERO-Pro. On RoboDojo, the complete Genie Master-Harness execution configuration achieves 56.42% mean success across five dimensions a",
+      "authors": [
+        "JianHeng Song",
+        "Mingjie Pan",
+        "Yue Zhou",
+        "Sukai Wang",
+        "Runkun Ju",
+        "Xiaowei Cai"
+      ],
+      "subjects": "Robotics (cs.RO)",
+      "comments": "",
+      "categories": [
+        "cs.RO"
+      ],
+      "code_urls": [],
+      "abs_url": "https://arxiv.org/abs/2612.06958",
+      "pdf_url": "https://arxiv.org/pdf/2612.06958.pdf",
+      "html_url": "https://arxiv.org/html/2612.06958",
+      "score": 8,
+      "tags": [
+        "Robot-Agent",
+        "VLA"
+      ],
+      "reason": "提出具身执行协议（EEP）与异步反思记忆闭环，协同设计空间线索/物体指代条件化策略接口，在六项真机任务取得 78.67% 宏平均成功率（基线 38.83%）、LIBERO-Pro 60.38% 与 RoboDojo 56.42%。"
+    },
+    {
+      "id": "2612.07080",
+      "title_en": "BennuFork: Scaling Agent Forks at Development Time for LLM-Free Robot Policies",
+      "title_zh": "BennuFork：开发期并行分叉 Agent 演进无大模型高速机器人策略",
+      "abstract": "The strongest entries on robot manipulation benchmarks spend their compute at inference, calling a large model at every step. We spend it at development time instead: coding agents write the robot controllers, and we scale per-task effort by forking parallel agent sessions. Under our protocol, Sprout-and-Graft, each task is owned by a long-running trunk session; when it stalls, fresh agents (sprouts) are forked from its frozen code with distinct briefs and told to treat the trunk's conclusions as testable hypotheses. Because simulator noise lets a lucky run masquerade as a better idea, a sprout is grafted back only if it clears a paired, interleaved gate pre-registered before the round begins. Over twelve rounds and about 17,000 simulator batches, 147 sprouts ran and 31 were grafted. The resulting frozen code forms BennuFork, a robot policy that makes no LLM or VLM calls at inference and reads only the official observation. In a self-test on the public seed-2 layouts under the official protocol across all 54 RoboDojo task variants, BennuFork reaches a score of 86.4 and a success rate of 81.0%, outperforming the best official entry (74.2 / 68.9%). The same loop transfers to a physical dual-arm robot: agents iterate in a simulator rebuilt from one demonstration of the real scene, and the frozen controllers execute directly on the real arms.",
+      "authors": [
+        "Zheng Sun",
+        "Ge Wang",
+        "Mingkai Jia",
+        "Ziyue Zhu",
+        "Rui Zhang",
+        "Qiang He"
+      ],
+      "subjects": "Robotics (cs.RO)",
+      "comments": "Roboscience Technical Report",
+      "categories": [
+        "cs.RO"
+      ],
+      "code_urls": [],
+      "abs_url": "https://arxiv.org/abs/2612.07080",
+      "pdf_url": "https://arxiv.org/pdf/2612.07080.pdf",
+      "html_url": "https://arxiv.org/html/2612.07080",
+      "score": 8,
+      "tags": [
+        "Robot-Agent"
+      ],
+      "reason": "提出 Sprout-and-Graft 协议在开发期并行分叉编码 Agent 编写并经成对门控筛选纯代码策略，在 RoboDojo 54 个变体上达 86.4 分 / 81.0% 成功率（超越官方最优 74.2 / 68.9%），并成功迁移至双臂真机。"
+    },
+    {
+      "id": "2612.07934",
+      "title_en": "Cléo: From Robot-Use To Robot-Dev Agents",
+      "title_zh": "Cléo：从推理时调用的 Robot-Use 走向开发期全栈迭代的 Robot-Dev 智能体",
+      "abstract": "Robots operating in the real world require high-frequency control to respond to their surroundings in real time. Yet existing robot-use agents rely on slow, deliberative System 2 reasoning, often at the expense of real-time responsiveness. We introduce robot-dev agents, which do full-stack robot development with zero task-specific human demos. The agent builds the environment, generates data in it, trains a policy, and autonomously iterates this process to develop a policy that deploys in the real world. The agent reasons during development, and the robot runs a fast policy in the real world. We build Cléo, a robot-dev agent whose policies are fast, agile, reactive, precise, and forceful across tasks from reactive control and precision manipulation to multi-arm coordination.",
+      "authors": [
+        "Junyi Zhang",
+        "Wenli Xiao",
+        "Zihan Wang",
+        "Jiaxin Ge",
+        "Chuyao Fu",
+        "Haozhe Jiang"
+      ],
+      "subjects": "Robotics (cs.RO)",
+      "comments": "",
+      "categories": [
+        "cs.RO"
+      ],
+      "code_urls": [],
+      "abs_url": "https://arxiv.org/abs/2612.07934",
+      "pdf_url": "https://arxiv.org/pdf/2612.07934.pdf",
+      "html_url": "https://arxiv.org/html/2612.07934",
+      "score": 8,
+      "tags": [
+        "Robot-Agent"
+      ],
+      "reason": "提出零任务示范的 Robot-Dev Agent 范式，由智能体自主搭建仿真环境、生成数据并训练高频反应式策略部署真机，兼顾研发期慢思考与真机高动态多臂协调控制。"
+    },
+    {
+      "id": "2612.06923",
+      "title_en": "CURRY: A Vision-Conditioned Residual Learning Framework for Agile Whole-Body Loco-Manipulation",
+      "title_zh": "CURRY：面向敏捷全身移动操作的视觉条件残差学习框架",
+      "abstract": "Agile whole-body loco-manipulation requires a humanoid robot to use egocentric perception to time contact with objects while maintaining balance. Existing approaches often learn complete pixel-to-action policies through computationally expensive visual reinforcement learning or policy distillation, or compress visual feedback into low-frequency motion commands that may respond slowly during dynamic interactions. To address these limitations, we present CURRY: a vision-Conditioned residUal leaRning fRamework for agile whole-bodY loco-manipulation. It preserves a stable proprioceptive base policy and learns only the vision-dependent action corrections required for interaction. Our framework follows three stages. First, an object-free base policy is trained to track reference whole-body motions. Second, an object-aware teacher policy learns interaction skills using privileged object states. Third, the two policies are queried at matched teacher-visited states, and their action discrepancy is used to supervise a residual policy through behavior-cloning. The residual policy predicts action corrections from proprioception and egocentric depth observations. The proposed framework is evaluated on pick-and-place, catch-and-throw, and single-hand dribbling tasks. We evaluate all three tasks in simulation and successfully deploy pick-and-place and catch-and-throw on a real Unitree G1 huma",
+      "authors": [
+        "Zhixing Zhang",
+        "Yinhuai Wang",
+        "Zixuan Zhuang",
+        "Yansong Zhang",
+        "Qihan Zhao",
+        "Jiayang He"
+      ],
+      "subjects": "Robotics (cs.RO)",
+      "comments": "9 pages,4 figures",
+      "categories": [
+        "cs.RO"
+      ],
+      "code_urls": [],
+      "abs_url": "https://arxiv.org/abs/2612.06923",
+      "pdf_url": "https://arxiv.org/pdf/2612.06923.pdf",
+      "html_url": "https://arxiv.org/html/2612.06923",
+      "score": 8,
+      "tags": [
+        "Robot-RL"
+      ],
+      "reason": "保留稳健本体全身跟踪基策略，利用特权物体状态教师与基策略的动作差监督基于第一视角深度的残差策略，并在真实 Unitree G1 人形机器人上成功部署抓放与接抛球。"
+    },
+    {
+      "id": "2612.06980",
+      "title_en": "AutoStageRL: From Human Video to Long-Horizon Loco-Manipulation Across Embodiments",
+      "title_zh": "AutoStageRL：单条人类视频驱动跨构型长程移动操作强化学习",
+      "abstract": "Training a reinforcement learning (RL) policy for loco-manipulation requires an expert to shape a reward, a slow process even for a single skill. Long-horizon tasks are even harder: the expert must either write a complicated reward or divide the task into sub-tasks, write a reward for each, and keep each new reward from undoing the skills learned before it, and must redo all of it for every new robot. We present AutoStageRL, which turns one human video and a robot description into a trained policy for any type of embodiment. A vision-language model (VLM) decomposes a long-horizon task into stages (sub-tasks), reads the task's intent from the human video, and writes a reward for each stage, and one policy learns the stages in sequence on top of the robot's pretrained whole-body controller. Because 95% of the VLM's first-attempt sub-task rewards give no learning signal, two mechanisms make the generated rewards usable: reward checks reject untrainable rewards before any training, and a skill-continuity constraint keeps skills acquired in earlier stages rewarded in later stages. We show it on three types of embodiment, a quadruped manipulator (B1Z1), a humanoid (G1), and a wheeled manipulator (CURI), with one human video per task shared by all three. AutoStageRL reaches a 68.1-98.6% success rate on pick-and-lift, drawer opening, and carry-and-place, whereas Eureka-style baselines ",
+      "authors": [
+        "Andrew Ting Yan Li",
+        "Zhelin Yang",
+        "Quentin Rouxel",
+        "Fei Chen"
+      ],
+      "subjects": "Robotics (cs.RO)",
+      "comments": "",
+      "categories": [
+        "cs.RO"
+      ],
+      "code_urls": [],
+      "abs_url": "https://arxiv.org/abs/2612.06980",
+      "pdf_url": "https://arxiv.org/pdf/2612.06980.pdf",
+      "html_url": "https://arxiv.org/html/2612.06980",
+      "score": 8,
+      "tags": [
+        "Robot-RL",
+        "Robot-Agent"
+      ],
+      "reason": "VLM 将单条人类视频拆解为子阶段并编写奖励函数，结合可训练性预检与技能连续性约束顺序训练全身策略，在四足机械臂 B1Z1、人形 G1 与轮式双臂 CURI 上均取得 68.1%–98.6% 成功率。"
+    },
+    {
+      "id": "2612.06836",
+      "title_en": "$Φ$-WAM: A Latent World Action Model Conditioned on Control-Relevant Transitions for Vision-Language Manipulation",
+      "title_zh": "Φ-WAM：基于控制相关转移规范的证据校准潜空间世界-动作模型",
+      "abstract": "World Action Models (WAMs) have demonstrated the effectiveness of future scene prediction for robotic manipulation. However, existing WAMs predict either pixel-level futures or generic latent representations, both of which may contain control-irrelevant information, such as background and illumination changes. Moreover, predicted futures may deviate from actual outcomes under occlusion, contact ambiguity, and distribution shifts, potentially misleading action generation. We argue that effective robotic foresight requires addressing both what to predict and how predicted futures should influence action generation. To this end, we propose $\\Phi$-WAM, a latent world action model that integrates control-relevant future prediction with evidence-calibrated action generation. Specifically, a vision-language model predicts control-relevant latent transition specifications from current observations and language instructions, guiding a latent world model to predict future representations aligned with the next action chunk without RGB reconstruction. An evidence-calibrated action module preserves current-observation representations as the primary control pathway while selectively incorporating predicted future evidence through a consistency-supervised residual gate. Experiments on LIBERO, LIBERO-Plus Long, and real-world manipulation tasks demonstrate strong in-distribution performance an",
+      "authors": [
+        "Shuaiyang Xie",
+        "Jingyi Zhang",
+        "Yuxi Wang",
+        "He Guan",
+        "Xiuze Xia",
+        "Mingren Jia"
+      ],
+      "subjects": "Robotics (cs.RO)",
+      "comments": "",
+      "categories": [
+        "cs.RO"
+      ],
+      "code_urls": [],
+      "abs_url": "https://arxiv.org/abs/2612.06836",
+      "pdf_url": "https://arxiv.org/pdf/2612.06836.pdf",
+      "html_url": "https://arxiv.org/html/2612.06836",
+      "score": 8,
+      "tags": [
+        "WAM",
+        "VLA"
+      ],
+      "reason": "由 VLM 预测控制相关潜转移规范以剔除背景光照冗余信息，并通过一致性监督残差门控保留当前观测主通路同时校准融合未来预测，在 LIBERO、LIBERO-Plus Long 与真机任务上表现稳健。"
+    },
+    {
+      "id": "2612.06850",
+      "title_en": "CoRGI: Collision-Aware VLA Replanning via Adaptive Guidance and Tail-to-Latent Initialization",
+      "title_zh": "CoRGI：融合自适应避障引导与块尾潜变量初始化的 VLA 重规划框架",
+      "abstract": "Vision-Language-Action (VLA) policies trained on task demonstrations generate action chunks from observations. After partial execution, the remaining actions form a tail reflecting planned future motion, and the VLA replans by generating a new chunk from updated observations. However, the generated actions can collide with obstacles introduced at inference time. Inference-time action correction modifies these actions to reduce collision risk, but excessive correction can disrupt task motion. Task continuation also depends on action generation at subsequent replanning steps. We present CoRGI, a framework for flow-based VLAs that connects adaptive collision correction during generation with tail-conditioned latent initialization at the next replanning step. Adaptive Collision Guidance (ACG) adjusts correction strength using predicted distances between robot and obstacle surfaces, limiting unnecessary changes to task motion. Tail-to-Latent Initialization (TLI) predicts the next chunk's initial latent from the tail and current features from the VLA's vision-language module. The frozen VLA generates actions from this initialization to support task continuation. CoRGI achieves the highest average Safe Success Rate among evaluated methods on SafeLIBERO and LIBERO-Safety, and demonstrates its feasibility on a real PiPER robot. Our project page is available at this https URL",
+      "authors": [
+        "Jumin Lee",
+        "Taeyeon Kim",
+        "Sebin Lee",
+        "Taegeun Yang",
+        "Youngju Na",
+        "Sung-eui Yoon"
+      ],
+      "subjects": "Robotics (cs.RO) ; Computer Vision and Pattern Recognition (cs.CV)",
+      "comments": "",
+      "categories": [
+        "cs.RO",
+        "cs.CV"
+      ],
+      "code_urls": [],
+      "abs_url": "https://arxiv.org/abs/2612.06850",
+      "pdf_url": "https://arxiv.org/pdf/2612.06850.pdf",
+      "html_url": "https://arxiv.org/html/2612.06850",
+      "score": 8,
+      "tags": [
+        "VLA"
+      ],
+      "reason": "针对流式 VLA 重规划时推理期新障碍物避障与任务连贯性冲突，提出基于表面距离的自适应碰撞引导（ACG）与利用残留块尾预测下一块初始潜变量的 TLI，在 SafeLIBERO 与真机 PiPER 机械臂取得最高安全成功率。"
+    },
+    {
+      "id": "2612.06941",
+      "title_en": "TRACE: Tracking Intra- and Inter-Chunk Evolution via Action-to-Action Attention for VLA Failure Detection",
+      "title_zh": "TRACE：追踪块内与块间动作自注意力演化的零额外采样 VLA 在线失败检测",
+      "abstract": "Vision-language-action (VLA) policies enable language-conditioned robotic manipulation, yet may still fail silently during closed-loop execution, where mis-grasps, stagnation, or collisions lead to unpredictable consequences and call for reliable online failure detection. Existing detectors commonly rely on external vision-language models, repeated action sampling, or compact policy-internal representations; the former two incur substantial overhead, while the latter discard the dependencies among future actions within each chunk. We show that these dependencies are directly exposed by action-to-action attention in the VLA action expert, and that their evolution provides a signal of execution health: successful rollouts exhibit regular, progress-tracking dynamics, whereas failures are often preceded by stalled, oscillatory, or dispersed patterns. Based on this observation, we propose TRACE (Tracking Intra- and Inter-Chunk Evolution), a lightweight online detector that extracts relational information within each action chunk and causally models its temporal evolution across successive replanning steps. TRACE reuses attention maps from a single policy forward pass, requiring neither external VLMs nor repeated sampling. Across $\\pi_0$, $\\pi_{0.5}$, and RhinoVLA on LIBERO and real-world tasks, TRACE achieves the strongest overall accuracy and timeliness among all compared detectors",
+      "authors": [
+        "Mingxiang Shen",
+        "Tianhao Lyu",
+        "Yutong Fu",
+        "Yuting Chen",
+        "Qingchen Li",
+        "Guanglei Ding"
+      ],
+      "subjects": "Robotics (cs.RO)",
+      "comments": "",
+      "categories": [
+        "cs.RO"
+      ],
+      "code_urls": [],
+      "abs_url": "https://arxiv.org/abs/2612.06941",
+      "pdf_url": "https://arxiv.org/pdf/2612.06941.pdf",
+      "html_url": "https://arxiv.org/html/2612.06941",
+      "score": 8,
+      "tags": [
+        "VLA"
+      ],
+      "reason": "复用 VLA 动作专家单次前向的 action-to-action 注意力图捕捉停滞、震荡与发散异常，无需外部 VLM 或重复采样即可在 π0、π0.5 与 RhinoVLA 的 LIBERO 及真机任务上实现最高精度与及时率。"
+    },
+    {
+      "id": "2612.07450",
+      "title_en": "AM-TEC: Action-Relevant Multimodal Token Routing via Expert Choice in Vision-Language-Action Models",
+      "title_zh": "AM-TEC：基于专家选择与时序运动显著性引导的 VLA 多模态词元路由（AAAI 2027）",
+      "abstract": "Vision-language-action (VLA) models provide general-purpose capabilities for robotic manipulation. However, adapting them to downstream sensory configurations does not always benefit from richer inputs: single-view observations can outperform multi-view fusion, while introducing modalities scarce or absent during pretraining, such as tactile sensing, can reduce performance. These results suggest that uniformly processing all sensory tokens may be suboptimal because their relevance to action generation varies across task stages. To address this issue, we propose \\ourmethod (\\textbf{A}ction-Relevant \\textbf{M}ultimodal \\textbf{T}oken Routing via \\textbf{E}xpert \\textbf{C}hoice), a mixture-of-experts framework in which an always-on Shared Expert processes the complete multimodal sequence and an \\emph{Expert-Choice Token Router} selects a subset of tokens for additional expert processing. We further introduce \\emph{Temporal Motion-Saliency Guidance}, which uses temporal motion information to guide ECTR toward motion-salient tokens. % experiments result Experiments on long-horizon and visuo-tactile simulation benchmarks, as well as real-world tasks with a humanoid robot, show that \\ourmethod improves manipulation performance over baseline methods and makes more effective use of tactile sensing in contact-rich manipulation.",
+      "authors": [
+        "Shichao Fan",
+        "Kun Wu",
+        "Zhuo Zhou",
+        "Wenxi Huang",
+        "Ensong Liu",
+        "Xinhua Wang"
+      ],
+      "subjects": "Robotics (cs.RO)",
+      "comments": "Accepted to AAAI 2027. Includes supplementary material",
+      "categories": [
+        "cs.RO"
+      ],
+      "code_urls": [],
+      "abs_url": "https://arxiv.org/abs/2612.07450",
+      "pdf_url": "https://arxiv.org/pdf/2612.07450.pdf",
+      "html_url": "https://arxiv.org/html/2612.07450",
+      "score": 8,
+      "tags": [
+        "VLA"
+      ],
+      "reason": "针对多视角与触觉等稀缺模态直接融合反而降点的现象，采用常驻共享专家 + 时序运动显著性引导的专家选择词元路由，显著提升长程视触觉仿真及人形真机接触操作性能。"
+    },
+    {
+      "id": "2612.07906",
+      "title_en": "TempoLAM: Stable Event Content and Adaptive Temporal Alignment for Long-Horizon Manipulation",
+      "title_zh": "TempoLAM：面向长程操作的稳定事件内容与自适应节奏对齐",
+      "abstract": "Long-horizon robotic manipulation requires consistent event intent across action chunks and control that responds to changes in execution tempo. Semantic events and action chunks operate at different timescales: one event can span multiple chunks, while the response to recent commands varies with interaction state. We introduce TempoLAM, an event-guided manipulation framework that combines stable event content with adaptive temporal conditioning. A causal Event Content Encoder (ECE) uses current observations, the instruction, and past-event memory to encode and hold the active event. A learned boundary head determines when to update this code and its memory. An Adaptive Temporal Mapper (ATM) summarizes timestamped visual changes and past commands to form an event-conditioned description of recent motion. The persistent event code and updated tempo context guide a pretrained vision-language-action policy through lightweight additive residuals. Experiments on RoboCasa365 and RoboDojo show improved task performance, event-semantic accuracy, and robustness to changes in execution tempo, while real-robot experiments further demonstrate gains over the baseline.",
+      "authors": [
+        "Ziheng Xu",
+        "Huaidong Zhang"
+      ],
+      "subjects": "Robotics (cs.RO)",
+      "comments": "14 pages, 5 figures. Includes supplementary material",
+      "categories": [
+        "cs.RO"
+      ],
+      "code_urls": [],
+      "abs_url": "https://arxiv.org/abs/2612.07906",
+      "pdf_url": "https://arxiv.org/pdf/2612.07906.pdf",
+      "html_url": "https://arxiv.org/html/2612.07906",
+      "score": 8,
+      "tags": [
+        "VLA"
+      ],
+      "reason": "解耦跨多动作块的稳定语义事件编码（ECE）与随交互状态动态变化的时间节奏映射（ATM），以轻量残差引导预训练 VLA，在 RoboCasa365、RoboDojo 及真机上提升执行节奏变化鲁棒性。"
+    },
+    {
+      "id": "2612.07435",
+      "title_en": "AgentHOI: A Promptable Agentic Framework for Robust Humanoid-Object Interaction",
+      "title_zh": "AgentHOI：结合行为基础模型与持久技能库的可提示人形人-物交互智能体",
+      "abstract": "Humanoid robots for general-purpose applications must handle interactions beyond their predefined skills, but acquiring new skills should not require retraining the controller. We present AgentHOI, an agentic framework for humanoid loco-manipulation that integrates an interaction behavior foundation model (BFM) with an agent for skill acquisition and reuse. The BFM exploits forward-backward representations and unsupervised reinforcement learning to embed body and object states in a shared latent space. Its policy follows reward, goal, and motion prompts using only proprioception and object pose. For multi-stage tasks, the agent combines measured latent behaviors with newly generated reward prompts to build state-feedback programs. It improves these programs based on trial outcomes and adds them to a persistent skill library when they pass designed completion criteria. In simulation, AgentHOI outperforms four recent interaction controllers on box pickup, carrying, pushing and kicking. Across four tasks without predefined callable skills, AgentHOI achieves 79.0% held-out success, against 69.9% for staged reward programs. Real-world demonstrations on a humanoid further show shelf placement with acquired skills, long-horizon box transport, object-free dancing, adaptation to changing goals, and recovery from falls, failed grasps, and human interference. These results indicate that A",
+      "authors": [
+        "Yufei Liu",
+        "Xieyuanli Chen",
+        "Zilong Zhang",
+        "Ang Li",
+        "Hainan Pan",
+        "Kaihong Huang"
+      ],
+      "subjects": "Robotics (cs.RO)",
+      "comments": "8 pages, 5 figures",
+      "categories": [
+        "cs.RO"
+      ],
+      "code_urls": [],
+      "abs_url": "https://arxiv.org/abs/2612.07435",
+      "pdf_url": "https://arxiv.org/pdf/2612.07435.pdf",
+      "html_url": "https://arxiv.org/html/2612.07435",
+      "score": 8,
+      "tags": [
+        "Robot-Agent",
+        "Robot-RL"
+      ],
+      "reason": "利用前向-后向表征与无监督 RL 训练可响应奖励/目标/动作提示的全身交互 BFM，再由 Agent 迭代生成状态反馈程序并沉淀技能库，在真机人形上展示搬箱上架、抗干扰与跌倒恢复。"
+    },
+    {
+      "id": "2612.06735",
+      "title_en": "World Model Predictive Safety Filtering",
+      "title_zh": "WMPSF：基于动作条件世界模型想象滚动的模型预测安全滤波器",
+      "abstract": "Model predictive safety filters certify proposed actions by simulating their potential consequences and intervening to preempt downstream failures. While effective and auditable, they traditionally require access to accurate system models and safety constraints in closed-form or black-box representations. Generative action-conditioned world models offer a promising avenue to extend safety filters to open-context settings. Existing latent-space safety filters compress predicted outcomes into an opaque scalar value tied to a particular safety policy. We introduce World Model Predictive Safety Filtering (WMPSF), which uses the world model's imagination as the runtime simulator of a model predictive safety filter. At each decision, WMPSF imagines applying a candidate action followed by hypothetical downstream fallback behaviors to determine whether to intervene. Because the monitor reasons over rollouts, it can evaluate multiple fallbacks without retraining and provide directly inspectable explanations of predicted failures. We evaluate WMPSF on a simulated planar car and a 7-DoF robotic manipulator performing a bottle-disposal task under a semantic safety specification. In simulation, relative to the unfiltered nominal policy, WMPSF reduces collisions by approximately 56% and increases task success by over 80%. On hardware, it halves the failure rate and increases success by over ",
+      "authors": [
+        "Madison Bland",
+        "Albert Lin",
+        "Joseph Bruno",
+        "Somil Bansal",
+        "Jaime Fisac"
+      ],
+      "subjects": "Robotics (cs.RO)",
+      "comments": "Madison Bland and Albert Lin contributed equally to this work",
+      "categories": [
+        "cs.RO"
+      ],
+      "code_urls": [],
+      "abs_url": "https://arxiv.org/abs/2612.06735",
+      "pdf_url": "https://arxiv.org/pdf/2612.06735.pdf",
+      "html_url": "https://arxiv.org/html/2612.06735",
+      "score": 8,
+      "tags": [
+        "WAM"
+      ],
+      "reason": "Somil Bansal 与 Jaime Fisac 团队提出，用动作条件世界模型推演候选动作及多种回退策略的未来视觉后果，免重训即可提供可解释语义安全干预，在 7-DoF 机械臂硬件上使失败率减半。"
+    },
+    {
+      "id": "2612.06747",
+      "title_en": "DrillMem: Progressive Retrieval over Hierarchical Memory for Long-Horizon Robotic Manipulation",
+      "title_zh": "DrillMem：面向长程操作的多层级事件记忆渐进式检索",
+      "abstract": "Long-horizon robotic manipulation often depends on past events that are no longer observable, yet the evidence required to resolve them varies across decisions. Existing memory approaches either compress or preselect interaction history (\\ie, keyframes), potentially discarding details needed later, or repeatedly invoke a costly vision-language model (VLM) planner to search past observations. We propose \\textbf{DrillMem}, a framework for decision model-based progressive retrieval that decouples memory inspection from high-level planning. DrillMem retains interaction history in an event-aligned hierarchy, comprising event summaries (L1), object and action records with keyframes (L2), and full event videos (L3). Guided by unresolved information needs tracked in working memory, a lightweight Memory Driller locates relevant events and progressively retrieves finer-grained evidence only when necessary, stopping when the evidence is judged sufficient for the next decision or the retrieval budget is exhausted. The resulting compact evidence packet is provided to the VLM planner in a single planning call to direct a frozen vision-language-action (VLA) policy. Across five-seed evaluations on RoboMemArena, DrillMem achieves the highest task and cumulative success rates, improving task success by 5.4--11.6 percentage points over full-context and direct search-tool baselines while cutting t",
+      "authors": [
+        "Haoyue Zhang",
+        "Xuanzhi Feng",
+        "Hanyong Wang",
+        "Ruolan Jiao",
+        "Weiheng Gao",
+        "Yongjiang Liu"
+      ],
+      "subjects": "Robotics (cs.RO)",
+      "comments": "",
+      "categories": [
+        "cs.RO"
+      ],
+      "code_urls": [],
+      "abs_url": "https://arxiv.org/abs/2612.06747",
+      "pdf_url": "https://arxiv.org/pdf/2612.06747.pdf",
+      "html_url": "https://arxiv.org/html/2612.06747",
+      "score": 8,
+      "tags": [
+        "Robot-Agent",
+        "VLA"
+      ],
+      "reason": "将交互历史组织为事件摘要/关键帧/完整视频三层架构，由轻量 Memory Driller 按需渐进检索紧凑证据包供 VLM 规划器单次调度冻结 VLA，在 RoboMemArena 上任务成功率提升 5.4–11.6 个百分点。"
+    },
+    {
+      "id": "2612.07980",
+      "title_en": "AOPSI: Assisted On-Policy Self-Improvement for World Action Models",
+      "title_zh": "AOPSI：面向世界-动作模型的场景图辅助同策略自我改进",
+      "abstract": "Robot learning relies heavily on expert demonstrations, which are costly to collect and often limited in diversity. Consequently, World Action Models (WAMs) trained on these demonstrations suffer from action-exposure bias: during closed-loop execution, deviations of predicted actions from expert actions shift the visited state distribution away from the training data, degrading subsequent predictions and compounding into task failure. To expose the policy to frequent state shifts and diverse failure modes during training, we construct a composite-task dataset in the RoboCasa simulation framework with denser object layouts and richer contact dynamics; however, these composite tasks lack expert trajectories. To enable training on this unannotated dataset, we propose Assisted On-Policy Self-Improvement (AOPSI), an iterative pipeline that collects successful rollouts without querying a human expert or a teacher model. In each round, we roll out the latest policy on the composite training tasks. For failed attempts, we use a predicate-language scene graph (SG) which encodes spatial relations and object states to diagnose the semantic failure and trigger an assistive action, after which the policy reattempts the task. Successful rollouts are appended to the training pool, increasing the diversity and exposing the model to states and physical interactions induced by its own execution.",
+      "authors": [
+        "Jaden Park",
+        "Yiqun Mei",
+        "Yong Jae Lee",
+        "Shraman Pramanick"
+      ],
+      "subjects": "Robotics (cs.RO) ; Artificial Intelligence (cs.AI)",
+      "comments": "",
+      "categories": [
+        "cs.RO",
+        "cs.AI"
+      ],
+      "code_urls": [],
+      "abs_url": "https://arxiv.org/abs/2612.07980",
+      "pdf_url": "https://arxiv.org/pdf/2612.07980.pdf",
+      "html_url": "https://arxiv.org/html/2612.07980",
+      "score": 8,
+      "tags": [
+        "WAM",
+        "Robot-Agent"
+      ],
+      "reason": "针对 WAM 在长程复合任务中的动作暴露偏差，在无专家标注的 RoboCasa 复合任务中滚动部署策略，利用谓词语言场景图诊断语义失败并触发辅助纠偏以持续扩充成功轨迹池。"
+    },
+    {
+      "id": "2612.07358",
+      "title_en": "ExAbs-JEPA: Learning Execution-Aware Abstractions for Hierarchical World Models",
+      "title_zh": "ExAbs-JEPA：面向分层世界模型的执行感知时间抽象学习",
+      "abstract": "Hierarchical world models extend planning horizons by letting a high-level model propose waypoints for a short-horizon controller to reach. Their temporal abstractions, however, are typically learned from offline trajectories without regard to the controller that must realize them: a transition that is easy to predict may be infeasible for the controller within its budget, and similarity between full latent states can overlook the specific change a waypoint requests. In execution-aware abstraction learning (ExAbs), the controller shapes both what the hierarchy learns to request and how each request is pursued. Trained on closed-loop outcomes, an Achievability Model (AM) estimates the probability that the controller reaches a waypoint within budget. AM uses these estimates to select segment boundaries for high-level training and to score candidate waypoints during planning. Planner-Executor Transition Abstraction Learning (PETAL) distills the decisions of a frozen planner into compact, source-relative effect representations, so that local search can compare requested and predicted changes while retaining the waypoint anchor. Collecting AM labels with the PETAL-enabled controller ties the learned temporal units to the executor that carries them out. Across seven primary simulated tasks on four world-model backbones and three physical-robot tasks, ExAbs improves success over the h",
+      "authors": [
+        "Junhao Chen",
+        "Zhen Tian",
+        "Ling Chen",
+        "Liangjian Wen",
+        "Xia Hua",
+        "Richard Yu"
+      ],
+      "subjects": "Machine Learning (cs.LG)",
+      "comments": "",
+      "categories": [
+        "cs.LG"
+      ],
+      "code_urls": [],
+      "abs_url": "https://arxiv.org/abs/2612.07358",
+      "pdf_url": "https://arxiv.org/pdf/2612.07358.pdf",
+      "html_url": "https://arxiv.org/html/2612.07358",
+      "score": 8,
+      "tags": [
+        "WAM"
+      ],
+      "reason": "提出可达性模型（AM）与转移动作抽象（PETAL），让底层执行器的真实闭环可达边界反向塑造高层 JEPA 世界模型的子目标切分与局部规划度量，在四种世界模型与三项真机任务上提升成功率。"
+    },
+    {
+      "id": "2612.06459",
+      "title_en": "Few-shot Task Learning via Compositional Concept Inference",
+      "title_zh": "COIN：基于组合概念推理的高效少样本扩散操作策略（NeurIPS 2026）",
+      "abstract": "Humans can learn new tasks from just a few demonstrations. Prior methods like behavior cloning struggle to replicate this ability because they imitate demonstrations without learning the underlying concepts, such as goals, positional relations, and constraints. To address this challenge, we propose COIN, an approach that solves novel tasks by inferring familiar concepts from contextual demonstrations then composing them. We implement this approach with a diffusion model, and show that it is effective at few-shot learning across diverse domains. On tasks including object rearrangement and goal-oriented navigation, COIN recombines previously seen concepts to solve novel tasks at inference time. On the LIBERO robotics benchmark, COIN achieves a 96.6% average success rate on LIBERO-90, matching pretrained policies such as $\\pi_0$ with roughly $7\\times$ fewer parameters. When fine-tuning on unseen tasks with limited demonstrations, COIN outperforms baselines by an increased margin, highlighting the advantage of concept inference over end-to-end policy adaptation in the few-shot regime. The website and code for this paper can be found at this https URL .",
+      "authors": [
+        "Hanming Ye",
+        "Yiding Song",
+        "Yilun Du"
+      ],
+      "subjects": "Machine Learning (cs.LG)",
+      "comments": "NeurIPS 2026. 22 pages, 12 figures, 13 tables. Project page: this https URL",
+      "categories": [
+        "cs.LG"
+      ],
+      "code_urls": [],
+      "abs_url": "https://arxiv.org/abs/2612.06459",
+      "pdf_url": "https://arxiv.org/pdf/2612.06459.pdf",
+      "html_url": "https://arxiv.org/html/2612.06459",
+      "score": 8,
+      "tags": [
+        "VLA"
+      ],
+      "reason": "Yilun Du 团队提出从上下文示范推断目标、位置关系与约束概念并组合泛化，以约 π0 七分之一的参数量在 LIBERO-90 达到 96.6% 成功率并在少样本未见任务上领先。"
+    },
+    {
+      "id": "2612.07734",
+      "title_en": "LiteVA: A Compact Task-Conditioned Vision-Action Policy for Real-Time Industrial Manipulation",
+      "title_zh": "LiteVA：面向实时工业操作的 9.54M 极简任务条件流匹配视觉动作策略",
+      "abstract": "Generalist vision-language-action (VLA) models scale to billions of parameters to support open-ended language grounding and cross-task transfer. In industrial workcells, however, an upstream scheduler already specifies the task, so this grounding is redundant and the controller only needs to map visual and proprioceptive observations to actions. We present LiteVA, a 9.54M-parameter task-conditioned vision-action policy that replaces free-form language with a canonical task ID and spends its capacity on perception and control. It couples a pretrained ConvNeXt V2 Atto encoder with prefix mixture-of-transformers fusion, flow-matching action chunks, and a learned proprioceptive source prior. On a frozen 500-case RoboTwin 2.0 suite, LiteVA reaches 78.5% success, 48.2 percentage points above SmolVLA's 30.3%, with 47$\\times$ fewer parameters. The advantage carries over to a physical workcell: on four real-world manipulation tasks, LiteVA succeeds in 67 of 100 trials, against 50 for SmolVLA. The policy also fits an embedded budget: on a Jetson AGX Orin, a TensorRT build of the simulated-task checkpoint generates a 50-action chunk in 14.2 ms end to end, 8$\\times$ faster than SmolVLA's 113.9 ms and within the 33.3 ms period of a 30 Hz controller. These results position compact, task-conditioned policies as a practical route to industrial manipulation.",
+      "authors": [
+        "Bo Zhan",
+        "Junhao Tan",
+        "Rouru Ruan",
+        "Heshuai Li",
+        "Dongxu Zhou",
+        "Liang Zhang"
+      ],
+      "subjects": "Robotics (cs.RO) ; Artificial Intelligence (cs.AI); Computer Vision and Pattern Recognition (cs.CV)",
+      "comments": "",
+      "categories": [
+        "cs.RO",
+        "cs.CV",
+        "cs.AI"
+      ],
+      "code_urls": [],
+      "abs_url": "https://arxiv.org/abs/2612.07734",
+      "pdf_url": "https://arxiv.org/pdf/2612.07734.pdf",
+      "html_url": "https://arxiv.org/html/2612.07734",
+      "score": 7,
+      "tags": [
+        "VLA"
+      ],
+      "reason": "在工业工位场景以任务 ID 取代冗余自由语言，RoboTwin 2.0 达 78.5%（SmolVLA 30.3%）、真机 67/100（vs 50/100），Jetson AGX Orin 上 50 步动作块仅 14.2 ms。"
+    },
+    {
+      "id": "2612.06518",
+      "title_en": "Beyond Visual Saliency: Physical Consistency-Guided Token Compression for Robust Vision-Language-Action Models",
+      "title_zh": "PCP：基于物理一致性多阶动作-视觉协方差的免训练 VLA 词元压缩（AAAI 2027）",
+      "abstract": "Vision-Language-Action (VLA) models have achieved remarkable success in embodied intelligence by enabling end-to-end robotic control from visual observations and language instructions. However, processing dense visual tokens with billion-parameter backbones incurs substantial inference latency, limiting real-time deployment on resource-constrained robots. Existing training-free token pruning methods, largely adapted from Vision-Language Models (VLMs), rely on visual saliency or text-image alignment to rank token importance. Such visual-centric strategies overlook whether retained observations remain compatible with the robot's intended physical interactions, making token selection vulnerable to observation noise and causing action-critical information to be discarded. To address this issue, we propose \\textbf{PCP} (\\textbf{P}hysical \\textbf{C}onsistency \\textbf{P}runing), a training-free token compression framework guided by \\textit{physical consistency proxy}, defined as the compatibility between visual observations and future physical interactions. Rather than explicitly modeling physical dynamics, PCP estimates physical consistency through multi-order action-conditioned covariance between projected robot actions and visual tokens, enabling robust and interpretable token selection. Extensive experiments on simulation and real-world benchmarks show that PCP consistently outper",
+      "authors": [
+        "Jintao Cheng",
+        "Haozhe Wang",
+        "Weibin Li",
+        "Qiuchi Xiang",
+        "Yipu Zhang",
+        "Gang Wang"
+      ],
+      "subjects": "Computer Vision and Pattern Recognition (cs.CV) ; Robotics (cs.RO)",
+      "comments": "10 pages, 8 figures, 4 tables. Accepted at AAAI 2027",
+      "categories": [
+        "cs.RO",
+        "cs.CV"
+      ],
+      "code_urls": [],
+      "abs_url": "https://arxiv.org/abs/2612.06518",
+      "pdf_url": "https://arxiv.org/pdf/2612.06518.pdf",
+      "html_url": "https://arxiv.org/html/2612.06518",
+      "score": 7,
+      "tags": [
+        "VLA"
+      ],
+      "reason": "针对 VLM 视觉显著性剪枝易丢弃动作关键信息的问题，利用动作与视觉 token 的多阶条件协方差衡量物理一致性，实现免训练加速与抗噪剪枝。"
+    },
+    {
+      "id": "2612.06637",
+      "title_en": "Efficient Latent Planning with Pretrained Encoders",
+      "title_zh": "Frozen Eyes：将冻结视觉特征压缩至 192 维的 200 倍加速潜空间世界模型规划",
+      "abstract": "World models built on frozen visual encoders typically propagate dense patch features through imagined trajectories, creating a major computational bottleneck during action search. We introduce Frozen Eyes, a framework that compresses these frozen visual features into a single 192-dimensional state for fast latent planning. By jointly training a task-specific adapter and an action-conditioned predictor on reward-free interaction data -- while leaving the visual backbone entirely frozen -- we demonstrate that effective planning does not actually require dense spatial patches. Across four benchmark tasks, the method proves highly efficient. On Push-T, Frozen Eyes (using DINOv2 ViT-S) achieves a 90.0% success rate, outperforming DINO-WM by 16.5 percentage points and approaching the success rate of LeWM. It matches LeWM's sub-second planning latency (0.63s), running roughly 200x faster than DINO-WM. Downstream training, including offline feature extraction, takes only 1.8 hours, compared to 9.4 hours for LeWM and over 30 hours for DINO-WM. The framework also scales well to long-horizon navigation; on Two-Room distant goals, compact V-JEPA 2 states reach 67.7% success, beating LeWM by nearly 50 percentage points. While heavily compressed states still struggle with precise spatial tasks like Cube manipulation, our diagnostics show that selecting the right adapter architecture and app",
+      "authors": [
+        "Yuchen Fang",
+        "Roger Hsiao",
+        "James Demmel",
+        "Javad Lavaei"
+      ],
+      "subjects": "Computer Vision and Pattern Recognition (cs.CV) ; Artificial Intelligence (cs.AI); Machine Learning (cs.LG); Robotics (cs.RO)",
+      "comments": "",
+      "categories": [
+        "cs.RO",
+        "cs.CV",
+        "cs.LG",
+        "cs.AI"
+      ],
+      "code_urls": [],
+      "abs_url": "https://arxiv.org/abs/2612.06637",
+      "pdf_url": "https://arxiv.org/pdf/2612.06637.pdf",
+      "html_url": "https://arxiv.org/html/2612.06637",
+      "score": 7,
+      "tags": [
+        "WAM"
+      ],
+      "reason": "将冻结 DINOv2/V-JEPA 2 稠密特征压缩为单一 192 维状态实现 0.63 s 规划（比 DINO-WM 快约 200 倍），Push-T 达 90.0%、Two-Room 远距离导航达 67.7%。"
+    },
+    {
+      "id": "2612.07133",
+      "title_en": "Beyond Motion Priors: Adversarial Force Priors for Generalizable Humanoid Parkour",
+      "title_zh": "AFP：面向泛化人形跑酷的对抗接触力先验强化学习",
+      "abstract": "Humanoid parkour requires coordinated whole-body motion and precise physical interaction with obstacles. Existing motion-tracking approaches can reproduce complex parkour skills, but rely on paired motion-obstacle references whose limited coverage restricts adaptation to new obstacle conditions. Adversarial Motion Priors (AMP) avoid explicit reference tracking by regularizing policy behavior with a motion discriminator. However, because AMP primarily models kinematic motion without explicitly capturing robot-environment interaction, we find that motion priors alone provide insufficient guidance for reliable contact-rich parkour. To address this limitation, we propose Adversarial Force Priors (AFP), a force-aware learning framework that complements the kinematic motion prior with an interaction prior capturing full-body contact forces and the resulting body dynamics. Starting from a single retargeted parkour demonstration, we execute the motion in physics simulation to obtain contact forces and body accelerations. Two obstacle-conditioned discriminators then separately model kinematic motion and interaction dynamics, providing complementary adversarial rewards for policy learning. Combined with task rewards, these priors enable a single visuomotor policy to adapt its motion and interaction strategy to perceived obstacles without tracking the demonstration. At deployment, the pol",
+      "authors": [
+        "Haizhou Wang",
+        "Yiting He",
+        "Chaoyue Xing",
+        "Cailan Ling",
+        "Yulong Fu",
+        "Daqi Liu"
+      ],
+      "subjects": "Robotics (cs.RO)",
+      "comments": "",
+      "categories": [
+        "cs.RO"
+      ],
+      "code_urls": [],
+      "abs_url": "https://arxiv.org/abs/2612.07133",
+      "pdf_url": "https://arxiv.org/pdf/2612.07133.pdf",
+      "html_url": "https://arxiv.org/html/2612.07133",
+      "score": 7,
+      "tags": [
+        "Robot-RL"
+      ],
+      "reason": "在运动先验（AMP）之外引入对接触力与机身动力学建模的障碍物条件交互判别器，仅凭单条重定向跑酷示范即可让视觉运动策略适应新障碍物条件。"
+    },
+    {
+      "id": "2612.07779",
+      "title_en": "Invariance Is Not Enough: Action-Grounding for Distractor-Robust Planning with JEPA World Models",
+      "title_zh": "CALI：结合跨干扰不变性与逆动力学动作接地的鲁棒 JEPA 规划",
+      "abstract": "Action-conditioned joint-embedding predictive architectures (JEPAs) plan by comparing predicted latent outcomes with a goal embedding. Yet visual motion outside the agent's control can change latent costs without changing the physical effects of an action. We examine this mismatch in JEPA world models and find two failures. In a controlled testbed, predictable distractors can displace control-state information from the latent. On benchmark PushT, visually consistent representations can still assign poor costs to candidate plans even when the control state remains decodable. These findings suggest that invariance to appearance alone cannot ensure action-relevant planning geometry. We propose Control-Aware Latent Invariance (CALI), which combines predictive equivalence across distractor views with a training-only inverse-dynamics objective on latent changes. On both seen and held-out visual distractors, CALI achieves more than 90% planning success on PushT and Two-Room without modifying the planner. A simulator-grounded plan-ranking test reveals failures missed by cross-view agreement and linear state probes. Together, these results show that distractor tolerance and preservation of action-conditioned latent costs are complementary requirements for reliable planning.",
+      "authors": [
+        "Jing Li",
+        "Ziying Song"
+      ],
+      "subjects": "Robotics (cs.RO) ; Computer Vision and Pattern Recognition (cs.CV)",
+      "comments": "",
+      "categories": [
+        "cs.RO",
+        "cs.CV"
+      ],
+      "code_urls": [],
+      "abs_url": "https://arxiv.org/abs/2612.07779",
+      "pdf_url": "https://arxiv.org/pdf/2612.07779.pdf",
+      "html_url": "https://arxiv.org/html/2612.07779",
+      "score": 7,
+      "tags": [
+        "WAM"
+      ],
+      "reason": "揭示仅外观不变性无法保证 JEPA 潜空间规划代价单调性，在跨干扰视图预测等价外叠加训练期潜变化逆动力学目标，PushT 与 Two-Room 干扰下成功率超 90%。"
+    },
+    {
+      "id": "2612.06840",
+      "title_en": "Learning Persistent-State World Models from Video",
+      "title_zh": "PAST-WM：从视频学习追踪隐式持久动作后果的 JEPA 世界模型",
+      "abstract": "World models enable planning by predicting action consequences. However, current models often perform their predictions in visual observation space---which is limited by partial observability, difficulty in specifying complex goals, and long-horizon uncertainty. This motivates learning compact, persistent world states that capture action consequences, even when subtle or no longer visually observable. We introduce Persistent Action-conditioned State Transitions for World Modeling (PAST-WM), a JEPA-based framework that jointly learns history-conditioned states and action-conditioned dynamics through predictive and rollout objectives that encourage retaining relevant action consequences. Contrastive language--state alignment provides semantic grounding, while a goal predictor enables language-guided planning in state space. Across diverse tasks and environments, we evaluate PAST-WM on two fundamental tasks: procedural planning to assess state-change reasoning and online mistake detection to assess deviations from expected states. To better evaluate reasoning about persistent action consequences, we further introduce PROSE-Bench, a new procedural planning benchmark. Together, our results demonstrate that tracking what actions change---and what persists---enables world models to reason beyond immediate visual observations.",
+      "authors": [
+        "Danny Tran",
+        "Kristen Grauman"
+      ],
+      "subjects": "Computer Vision and Pattern Recognition (cs.CV)",
+      "comments": "Project Page: this https URL",
+      "categories": [
+        "cs.CV"
+      ],
+      "code_urls": [],
+      "abs_url": "https://arxiv.org/abs/2612.06840",
+      "pdf_url": "https://arxiv.org/pdf/2612.06840.pdf",
+      "html_url": "https://arxiv.org/html/2612.06840",
+      "score": 7,
+      "tags": [
+        "WAM"
+      ],
+      "reason": "Kristen Grauman 团队提出由历史条件与动作条件联合学习保留不可见持久状态变更，并构建过程规划基准 PROSE-Bench 验证状态变化推理与在线纠错。"
+    },
+    {
+      "id": "2612.06901",
+      "title_en": "Clutch: Reasoning by Consequence with Selective Chain-of-Thought for Driving VLAs",
+      "title_zh": "Clutch：面向驾驶 VLA 的选择性思维链路由与反事实监督",
+      "abstract": "Embodied agents must decide when explicit reasoning improves an action, and then carry out the action the reasoning states. Driving vision-language-action models (VLAs) write their reasoning as a chain of thought (CoT) before they output a trajectory, yet always using CoT yields small gains over never using it and can even degrade driving performance. Across six VLAs, we find that CoT improves driving performance when the car must act, such as passing a stopped car or taking a turn, and degrades it when the car should keep going in its lane. CoT degrades driving performance for two reasons: the CoT can be wrong, or the trajectory can fail to `listen' to a right CoT. We train a router, Clutch, that decides whether to execute the trajectory generated with CoT or the one generated without it, so that the car does not act on a wrong CoT. The trajectory fails to listen because its decoder learns to rely on the high-dimensional sensor input, which predicts the driver's action in most scenes. Counterfactual supervision removes this shortcut: we train the decoder on CoTs that state a different action, each paired with a trajectory that carries it out. Clutch outperforms always and never using CoT for every VLA in every evaluation and achieves over $7\\times$ the gain of a prior router. With counterfactual supervision, CoT improves driving performance over $4\\times$ more when the car mus",
+      "authors": [
+        "Jacob Yeung",
+        "Wenyuan Zhang",
+        "Nadine Chang",
+        "Michael J. Tarr",
+        "Deva Ramanan",
+        "Jose M. Alvarez"
+      ],
+      "subjects": "Computer Vision and Pattern Recognition (cs.CV)",
+      "comments": "Project Website: this https URL",
+      "categories": [
+        "cs.CV"
+      ],
+      "code_urls": [],
+      "abs_url": "https://arxiv.org/abs/2612.06901",
+      "pdf_url": "https://arxiv.org/pdf/2612.06901.pdf",
+      "html_url": "https://arxiv.org/html/2612.06901",
+      "score": 7,
+      "tags": [
+        "VLA"
+      ],
+      "reason": "Deva Ramanan 等发现 CoT 仅在变道/转弯等动作节点有益而直行有害，设计路由器与反事实 CoT-轨迹监督解除解码器对感知捷径的依赖。"
+    },
+    {
+      "id": "2612.07823",
+      "title_en": "Harnessing MLLMs through Stateful Active Perception for 3D Fine-Grained Embodied Reasoning",
+      "title_zh": "AffordHarness：为冻结 MLLM 装备有状态主动感知循环的 3D 细粒度可供性推理框架（AAAI 2027）",
+      "abstract": "Embodied agents need to locate the fine-grained functional elements that an interaction actually acts on. Given a 3D scene and a natural-language instruction, the model must predict the target affordance region together with its manipulation motion. Existing methods formulate this task as a single-pass (perception-reasoning-answer) problem, where all predictions are made from a fixed global observation. When critical fine-grained evidence is distant or visually ambiguous, no amount of additional reasoning can recover information that was never perceived, leading to incorrect affordance localization and manipulation prediction. However, current 3D fine-grained affordance reasoners are stateless, and they cannot actively decide when and where to acquire the informative visual evidence required for fine-grained embodied reasoning. We propose AffordHarness, a training-free harness that equips a frozen MLLM with the infrastructure for iterative active perception. AffordHarness identifies ambiguous affordance regions, actively acquires informative fine-grained observations, maintains the accumulated observations in working memory, and iteratively updates the belief distribution over affordance regions to determine what to observe next until a reliable prediction is reached. On SceneFun3D, AffordHarness reaches 29.33 mAP and 23.72 mIoU, outperforming the previous best published result",
+      "authors": [
+        "Xianbin Yang",
+        "Shan Zhang",
+        "Yifan Xu",
+        "Yaguang Song",
+        "Xiaoshan Yang",
+        "Changsheng Xu"
+      ],
+      "subjects": "Computer Vision and Pattern Recognition (cs.CV)",
+      "comments": "Accepted to AAAI 2027. 16 pages, 5 figures. Includes supplementary material in the appendix",
+      "categories": [
+        "cs.CV"
+      ],
+      "code_urls": [],
+      "abs_url": "https://arxiv.org/abs/2612.07823",
+      "pdf_url": "https://arxiv.org/pdf/2612.07823.pdf",
+      "html_url": "https://arxiv.org/html/2612.07823",
+      "score": 7,
+      "tags": [
+        "Robot-Agent"
+      ],
+      "reason": "针对单次全局观测难以看清远处细微操作部件的难题，免训练赋予 MLLM 迭代主动重观测与信念更新能力，刷新 SceneFun3D 指标（29.33 mAP / 23.72 mIoU）。"
+    },
+    {
+      "id": "2612.07837",
+      "title_en": "Beyond Pixels: Grounding Video World Models with State-Centric Information",
+      "title_zh": "以显式状态中心双流建模与非配对视频训练锚定视频世界模型",
+      "abstract": "Video world models are trained to predict future video frames from a stream of input actions, with the hope of unlocking fast, interactive and physics-accurate simulation environments from video data only. Many state-of-the-art world models rely on off-the-shelf VAE encoders of text-to-video generative models, thus inheriting from their ad-hoc latent space, which is also hard to interpret or control, and is not built with the task of world modeling in mind. In contrast, in settings where hard-coded physics simulations are standard (e.g., autonomous driving or robotics), world models often rely on explicit 3D, sensor information or dedicated logic engines. In this work, we study how explicit state information can be used alongside video data to unlock new properties of video world models: We first show that a modular training recipe enables improved efficiency. We also exploit the structure of the state space to infuse LLM priors during training as a form of data augmentation to correct policy bias or introduce novel actions. Second, we propose a dual-stream model where states and frames are noised separately, such that the model can also train on unpaired data: With only 10% of the clips paired and the rest video-only, it comes within 0.4 gFID of the fully paired model with the same state error. We show that modeling both the states and video streams jointly also induces a natu",
+      "authors": [
+        "Alyx Liao",
+        "Vaclav Volhejn",
+        "Amelie Royer"
+      ],
+      "subjects": "Computer Vision and Pattern Recognition (cs.CV) ; Artificial Intelligence (cs.AI)",
+      "comments": "this http URL",
+      "categories": [
+        "cs.CV",
+        "cs.AI"
+      ],
+      "code_urls": [],
+      "abs_url": "https://arxiv.org/abs/2612.07837",
+      "pdf_url": "https://arxiv.org/pdf/2612.07837.pdf",
+      "html_url": "https://arxiv.org/html/2612.07837",
+      "score": 7,
+      "tags": [
+        "WAM"
+      ],
+      "reason": "对状态与视频帧分别加噪的双流世界模型仅需 10% 配对片段即可逼近全配对效果，并支持借助状态结构注入 LLM 先验以合成新动作。"
+    },
+    {
+      "id": "2612.07985",
+      "title_en": "StereoViT: Stereo Vision Transformer for Robust Robot Manipulation",
+      "title_zh": "StereoViT：面向鲁棒机器人操作的端到端立体视觉骨干网络",
+      "abstract": "Stereo cameras give robots metric geometry from passive, cheap sensors, and stereo input has been shown to improve manipulation policies over monocular RGB. Yet unlike monocular vision, stereo lacks a widely adopted feature backbone for robot learning: leading stereo models rely on cost volumes, feature warping, and iterative refinement, so their geometry emerges over many refinement steps, leaving intermediate features less suited for direct reuse. Inspired by recent evidence that these inductive biases are not strictly necessary for accuracy, we present StereoViT, a streamlined stereo vision transformer that provides both accurate disparity and transferable stereo features for robotic manipulation. StereoViT first uses a depth-pretrained ViT to encode each view, and then a transformer decoder to relate the stereo pair with attention, predicting disparity in a single feed-forward pass. With one checkpoint, StereoViT ranks first on KITTI 2012 and 2015 (all metrics), ETH3D (BP-0.5), Middlebury (BP-4), and Spring (all metrics) and is 1.5-4.8% faster than most competing methods. Its depth yields the highest grasp success among stereo methods, while its frozen stereo features match the strongest diffusion policy baselines in clean scenes and achieve much higher success rates under domain randomization on the RoboTwin 2.0 benchmark. Real-world experiments further confirm these gains",
+      "authors": [
+        "Dingxi Zhang",
+        "Alexey Gavryushin",
+        "Bernt Schiele",
+        "Marc Pollefeys",
+        "Haofei Xu"
+      ],
+      "subjects": "Computer Vision and Pattern Recognition (cs.CV)",
+      "comments": "",
+      "categories": [
+        "cs.CV"
+      ],
+      "code_urls": [],
+      "abs_url": "https://arxiv.org/abs/2612.07985",
+      "pdf_url": "https://arxiv.org/pdf/2612.07985.pdf",
+      "html_url": "https://arxiv.org/html/2612.07985",
+      "score": 7,
+      "tags": [
+        "VLA"
+      ],
+      "reason": "Marc Pollefeys 与 Bernt Schiele 团队剔除传统立体匹配代价体与迭代细化，单次前向同时输出高精视差与可直接复用的立体特征，显著提升 RoboTwin 2.0 域随机化及真机操作表现。"
+    },
+    {
+      "id": "2612.06597",
+      "title_en": "Context-Aware Failure Recovery for Long-Horizon Agentic Robot Task Execution",
+      "title_zh": "面向长程具身 Agent 的上下文感知结构化失败恢复模型",
+      "abstract": "Executing natural-language goals over long horizons requires robots to connect high-level task reasoning with the constraints and failures of physical execution. Existing modular systems can detect planning or execution failures, but determining whether to repair the current plan, replan, or terminate requires reasoning over the task and failure context. Any corrective action must also use parameters grounded in the current state. We present an agentic robot system that combines VLM-based task planning, symbolic plan validation, primitive action execution, and a unified failure recovery model. Planning and execution failures are represented through a common structured context and processed by the same recovery model. The model performs structured recovery prediction by combining recovery-strategy classification, corrective-action classification, and action-conditioned parameter ranking over context-dependent candidates. This allows corrective actions to use parameters that vary with the task and environment without relying on free-form generation or a fixed parameter vocabulary. On a 100-sample recovery evaluation, the proposed model achieves 87.0\\% overall accuracy with 0.025\\,s inference time per sample, outperforming the evaluated baseline approaches. We further validate the integrated system on a real-world mobile manipulator across three tasks, including a long-horizon mul",
+      "authors": [
+        "Gyuree Kang",
+        "David Hyunchul Shim"
+      ],
+      "subjects": "Robotics (cs.RO)",
+      "comments": "",
+      "categories": [
+        "cs.RO"
+      ],
+      "code_urls": [],
+      "abs_url": "https://arxiv.org/abs/2612.06597",
+      "pdf_url": "https://arxiv.org/pdf/2612.06597.pdf",
+      "html_url": "https://arxiv.org/html/2612.06597",
+      "score": 7,
+      "tags": [
+        "Robot-Agent"
+      ],
+      "reason": "统一表示规划与执行失败上下文，以恢复策略分类、纠偏动作分类与参数排序实现 0.025 s 实时结构化恢复并在真实移动操作机器人验证。"
+    },
+    {
+      "id": "2612.06775",
+      "title_en": "Recursive Self-Improvement in Embodied Agents: What the Robot Experiments Show",
+      "title_zh": "具身智能体的递归自我改进（RSI）：机器人实验证据综述与评测协议设计",
+      "abstract": "A robot can get better at a task while the procedure that teaches it remains fixed. Recursive self-improvement raises a further question. Can experience change how the robot conducts its next learning experiment, and does the change yield more learning for the same resources? This survey examines that question across robot policies, skill libraries, reward and curriculum design, agent-written training code, and hardware redesign. It traces each reported gain to the artifact that changed, the environment that supplied feedback, and the comparison used to evaluate it. Physical experiments show that robots can collect targeted experience, reuse repairs, and improve policies through repeated trials. Simulated studies offer stronger controls over inheritance, retries, and revisions to the improvement procedure itself. One direct test found that a revised procedure produced useful controllers more often, but its advantage remained unresolved across independent runs. We outline a paired experimental design that measures the value of inherited procedures while accounting for robot time, resets, human assistance, and regression on earlier tasks.",
+      "authors": [
+        "Zhaoqing He",
+        "Hang Li",
+        "Xian Pu",
+        "Li Wang"
+      ],
+      "subjects": "Robotics (cs.RO)",
+      "comments": "",
+      "categories": [
+        "cs.RO"
+      ],
+      "code_urls": [],
+      "abs_url": "https://arxiv.org/abs/2612.06775",
+      "pdf_url": "https://arxiv.org/pdf/2612.06775.pdf",
+      "html_url": "https://arxiv.org/html/2612.06775",
+      "score": 7,
+      "tags": [
+        "Robot-Agent"
+      ],
+      "reason": "系统梳理策略、技能库、奖励课程、Agent 改写训练代码及硬件重设计等递归自改进实证进展，并给出计入真机耗时与遗忘回退的成对实验协议。"
+    },
+    {
+      "id": "2612.06860",
+      "title_en": "SpecMotion: Toward Open-Ended Robot Motion Control",
+      "title_zh": "SpecMotion：基于六维参数化运动规范（PMS）与分层精细化的开放式运动控制",
+      "abstract": "Open-ended applications involve tasks and scenarios that cannot be exhaustively specified in advance. Robots must therefore autonomously formulate and jointly execute new motion requirements. Existing vision-language-action (VLA) and world-action models (WAMs) struggle to generalize to motions beyond their training distributions. Robot-Use Agents (RUAs) leveraging vision-language models (VLMs) expand robots' ability to formulate and execute motions. However, their interfaces rely on predefined skills, programmatic control, or specific motion representations, limiting unified specification of objectives and constraints across controlled entities and physical quantities, and continuous adjustment during execution. We propose SpecMotion, an open-ended motion control framework built around parameterized motion specifications (PMS), extending foundation-model generalization to motion control. PMS uses a six-dimensional structure to specify and combine fine-grained behaviors. The unified motion solver coordinates specifications through a common evaluation interface and receding-horizon optimization. Hierarchical motion refinement (HMR) uses per-specification execution residuals to adjust internal solver targets through rule-based compensation and triggers VLM-based reconstruction of specifications and their temporal organization when local adjustments cease to improve execution. Expe",
+      "authors": [
+        "Banghai Zhang",
+        "Borui Xu",
+        "Wenyuan Shao",
+        "Xiaoyu Ma",
+        "Hantao Mei",
+        "Lianyu Hu"
+      ],
+      "subjects": "Robotics (cs.RO)",
+      "comments": "20 pages, 4 figures, 6 tables",
+      "categories": [
+        "cs.RO"
+      ],
+      "code_urls": [],
+      "abs_url": "https://arxiv.org/abs/2612.06860",
+      "pdf_url": "https://arxiv.org/pdf/2612.06860.pdf",
+      "html_url": "https://arxiv.org/html/2612.06860",
+      "score": 7,
+      "tags": [
+        "Robot-Agent"
+      ],
+      "reason": "用六维参数化规范替代固定技能原语，联合滚动时域优化与执行残差触发的 VLM 规范重构实现开放式运动控制。"
+    },
+    {
+      "id": "2612.06920",
+      "title_en": "Thinking Faster: Direct Control vs Code as Policy vs PPO in Fast Dynamics",
+      "title_zh": "在高速动力学中对比大模型直接控制、Code-as-Policy 与 PPO（G1 骑行实验）",
+      "abstract": "Two reasons are usually given for why large language models do not control machines at the motor command level. The first is speed. A fast machine needs a new command every few tens of milliseconds, and a frontier model takes seconds to minutes to produce one. The other is grounding. The model may not know the dynamics well enough to choose those commands, however long it thinks. We test them separately on bicycle riding, a clear case of fast control that depends on the dynamics. A simulated Unitree G1 humanoid rides through a slalom in three setups, from an e-bike it is bolted to, to a bike it sits on freely and has to pedal. In the first arm, direct control, frontier models choose joint targets at every step, while we freeze the simulation between steps to give them unlimited time to think. With time frozen, Claude Opus 5.5 finished 5 of 9 first-attempt rides, while Claude Fable 5.2 and GPT 6.2 Astra each finished 2 of their 3. With three seconds per step or in real time no ride finished. In the second arm, code as policy, the same models write a controller and practice it on full rides, within a fixed range of sideways shoves, backpacks and tyre grips. In the third, PPO trains a policy on the same range. Opus's controllers finished 122 of 126 held-out rides inside the practice range against 95 for PPO, and 67 against 55 beyond it. They pedal in full circles, while every PPO ",
+      "authors": [
+        "Sam Padilla"
+      ],
+      "subjects": "Robotics (cs.RO) ; Machine Learning (cs.LG)",
+      "comments": "19 pages. Project page: this https URL Code, prompts and data: this https URL",
+      "categories": [
+        "cs.RO",
+        "cs.LG"
+      ],
+      "code_urls": [],
+      "abs_url": "https://arxiv.org/abs/2612.06920",
+      "pdf_url": "https://arxiv.org/pdf/2612.06920.pdf",
+      "html_url": "https://arxiv.org/html/2612.06920",
+      "score": 7,
+      "tags": [
+        "Robot-Agent",
+        "Robot-RL"
+      ],
+      "reason": "在仿真 Unitree G1 骑行绕桩中分离验证推理速度与动力学落地瓶颈，发现 Code-as-Policy 经仿真试错迭代后分布内外成功率分别达 122/126 与 67/126（均高于 PPO）。"
+    },
+    {
+      "id": "2612.07000",
+      "title_en": "From Expert Paths to Task Failure: Visual Backdoors in MoE Robot Policies",
+      "title_zh": "RouteTrap：针对 MoE VLA 机器人策略专家路由机制的视觉后门攻击",
+      "abstract": "Mixture-of-experts (MoE) vision-language-action (VLA) policies use input-dependent expert routing to generate robot actions. However, high task success on clean inputs alone does not guarantee the integrity of expert routing and computation when visual triggers are present. We therefore investigate whether MoE expert routing can be exploited to implant a visual backdoor that induces closed-loop task failure while preserving clean-task competence. We propose RouteTrap, a routing-aware visual backdoor framework with two complementary designs. First, to induce task failure under the visual trigger, we combine trigger-conditioned activation of designated experts with task-disrupting action supervision on the complete policy, jointly shaping expert participation and the resulting actions. Second, to preserve clean behavior during adaptation, we combine local gate-distribution matching with end-to-end flow-velocity distillation from a frozen parent policy, constraining both routing behavior and the action generator's predictions on clean inputs. Evaluated on HiMoE-VLA across 40 tasks in four LIBERO suites, suite-specific RouteTrap adaptations achieve 92.5--98.8\\% clean-task success, compared with only 0--0.2\\% under the trigger. Unmodified parent policies remain competent under the identical visual pattern, indicating that the pattern alone does not explain the observed failures. Com",
+      "authors": [
+        "Linghan Chen",
+        "Yudong Gao",
+        "SiYuan Ma",
+        "Wenhan Wu",
+        "Yutian Zhang",
+        "Shangxuan Zhang"
+      ],
+      "subjects": "Robotics (cs.RO) ; Artificial Intelligence (cs.AI)",
+      "comments": "",
+      "categories": [
+        "cs.RO",
+        "cs.AI"
+      ],
+      "code_urls": [],
+      "abs_url": "https://arxiv.org/abs/2612.07000",
+      "pdf_url": "https://arxiv.org/pdf/2612.07000.pdf",
+      "html_url": "https://arxiv.org/html/2612.07000",
+      "score": 7,
+      "tags": [
+        "VLA"
+      ],
+      "reason": "揭示触发条件路由劫持可使 HiMoE-VLA 在保持 92.5–98.8% 正常任务成功率的同时在视觉触发器下闭环成功率跌至 0–0.2%，警示 VLA 路由安全风险。"
+    },
+    {
+      "id": "2612.07016",
+      "title_en": "EleNav: Sim-to-Real Social Navigation in Dynamic Elevator Scenes with a Code World Model",
+      "title_zh": "EleNav：基于代码世界模型的动态电梯场景零样本 Sim2Real 社交导航",
+      "abstract": "Embodied agents are moving from the laboratory into the open human world, making courteous navigation among people a defining requirement for human-robot coexistence. Elevators, which robots must share with people to serve multi-floor buildings, pose this requirement at its most demanding: within a narrow doorway and a fleeting time window, a robot must resolve right-of-way conflicts with exiting, entering, and crossing pedestrians. We present EleNav, which learns such courtesy entirely in simulation and transfers it zero-shot to a real robot. A code world model generates the worlds in which an interaction-aware action-chunk policy learns to reason jointly about pedestrians, doors, and scene geometry from camera and LiDAR, and at deployment predicts pedestrian motion to correct unsafe actions before execution. Across 480 simulated test worlds, EleNav achieves a 94.6 +/- 1.0% success rate and a 94.7 +/- 0.8% social compliance rate, outperforming ACT, Diffusion Policy, and Flow Matching; in 480 real-trajectory replays, its success rate is 91.7% versus 77.1-85.4%. On a wheeled-legged Unitree A2-W among people in a real elevator lobby, it succeeds in 56 of 60 trials (93.3%).",
+      "authors": [
+        "Yitong Li",
+        "Zhen Luo",
+        "Luyang Mei",
+        "Jinchuan Zhang",
+        "Ziquan Lan",
+        "Wanyu Li"
+      ],
+      "subjects": "Robotics (cs.RO)",
+      "comments": "8 pages, 6 figures. Project page: this https URL",
+      "categories": [
+        "cs.RO"
+      ],
+      "code_urls": [],
+      "abs_url": "https://arxiv.org/abs/2612.07016",
+      "pdf_url": "https://arxiv.org/pdf/2612.07016.pdf",
+      "html_url": "https://arxiv.org/html/2612.07016",
+      "score": 7,
+      "tags": [
+        "WAM",
+        "Robot-RL"
+      ],
+      "reason": "由代码世界模型生成多样人群冲突场景训练交互感知动作块策略并在部署期前瞻修正动作，在真实电梯厅宇树 A2-W 轮腿机器人取得 93.3%（56/60）成功率。"
+    },
+    {
+      "id": "2612.07222",
+      "title_en": "STIER: Stereo-Anchored, Identity-Aware Metric 4D Hand Egocentric Reconstruction for Robot Learning",
+      "title_zh": "STIER：面向机器人学习的数据级双目锚定身份感知度量 4D 第一视角手部重建",
+      "abstract": "Scaling robot learning requires diverse demonstrations with reliable action supervision, yet teleoperation remains costly. Egocentric videos offer a scalable source of experience, but their use requires accurate hand-motion annotations. Monocular recovery is ambiguous in absolute hand scale and depth, which are important for spatially grounded robot manipulation. Calibrated stereo views provide geometric constraints. A unified framework must also maintain wearer-hand association across views and time while supporting different devices. We present STIER, an offline pipeline that uses a fine-tuned vision-language model to select the wearer's hands, tracks them over time, and anchors temporal hand reconstructions to stereo estimates of scale and position. Experiments on HOT3D, UmeTrack, and SHOW3D demonstrate a 43.8% average reduction in absolute MPJPE over the best baseline per dataset. Across three real-robot tasks, policies trained with STIER-reconstructed motion achieve 2.7 times the average success rate of the two monocular baselines.",
+      "authors": [
+        "Yuanfan Xu",
+        "Zhehao Xu",
+        "Shurui Zheng",
+        "Chendianer Feng",
+        "Jiesen Zhao",
+        "Kunyang Lin"
+      ],
+      "subjects": "Robotics (cs.RO) ; Computer Vision and Pattern Recognition (cs.CV)",
+      "comments": "19 pages, including supplementary material. Supplementary video included",
+      "categories": [
+        "cs.RO",
+        "cs.CV"
+      ],
+      "code_urls": [],
+      "abs_url": "https://arxiv.org/abs/2612.07222",
+      "pdf_url": "https://arxiv.org/pdf/2612.07222.pdf",
+      "html_url": "https://arxiv.org/html/2612.07222",
+      "score": 7,
+      "tags": [
+        "VLA"
+      ],
+      "reason": "结合微调 VLM 佩戴者手部识别与双目度量尺度锚定，大幅降低 MPJPE 43.8% 并使真机策略成功率达单目重建基线的 2.7 倍。"
+    },
+    {
+      "id": "2612.07233",
+      "title_en": "Compositional Embodied World Models via Implicit Coupling",
+      "title_zh": "通过隐式六维空间力旋量耦合实现可组合具身世界模型",
+      "abstract": "This paper proposes a compositional world modeling approach via differentiable implicit coupling. The proposed method consists of three parts: two world models trained independently, a six-dimensional spatial wrench interface designed, and a gradient-recomputation scheme to accelerate execution. First, an external payload response world model for the nominal robot model and a payload world model are trained in independent environments. Second, a six-dimensional spatial wrench interface is designed to connect the two world models via linearized implicit coupling with synchronized state updates. Third, a gradient-recomputation scheme is designed to accelerate execution by reconstructing the local derivative graph on demand. Finally, MuJoCo evaluations against baseline and comparative methods demonstrate zero-shot compositional stability.",
+      "authors": [
+        "Shaopeng Yi",
+        "Chunyan Wang",
+        "Wei Dong"
+      ],
+      "subjects": "Robotics (cs.RO)",
+      "comments": "12 pages, 6 figures, 7 tables",
+      "categories": [
+        "cs.RO"
+      ],
+      "code_urls": [],
+      "abs_url": "https://arxiv.org/abs/2612.07233",
+      "pdf_url": "https://arxiv.org/pdf/2612.07233.pdf",
+      "html_url": "https://arxiv.org/html/2612.07233",
+      "score": 7,
+      "tags": [
+        "WAM"
+      ],
+      "reason": "将独立训练的机器人本体世界模型与外部负载世界模型经线性化 6D 力旋量接口隐式耦合，并在 MuJoCo 中实现零样本组合稳定预测。"
+    },
+    {
+      "id": "2612.07347",
+      "title_en": "TouchHub: Tactile Retargeting from Human Gloves to Dexterous Hands without Retraining",
+      "title_zh": "TouchHub：免重训的人类触觉手套到异构灵巧手即插即用触觉重定向",
+      "abstract": "3D kinematic retargeting transfers human hand motion across robot embodiments, yet tactile signals remain tied to the recording glove. Differences in sensing principles, taxel layouts, and surface coverage make transferring touch from gloves to robot hands difficult. We present TouchHub, a plug-and-play framework that maps human glove touch directly to a robot hand's native taxels without paired contacts or retraining. TouchHub separates hand geometry from sensor response. It registers sensor layouts on a shared MANO surface to localize contacts, uses a self-supervised within-sensor transformer to sharpen contact footprints, and aligns response scales with a monotone calibrator. Using only 3D layouts and unlabeled touch recordings, the frozen model transfers touch across previously unseen, heterogeneous skins, recovering sharp sub-finger contacts while suppressing cross-finger spillover. Across hands with different sensing principles and taxel layouts, retargeted human touch improves closed-loop manipulation even with few robot demonstrations.",
+      "authors": [
+        "Junhao Gong",
+        "Jiawei Lin",
+        "Chenze Yu",
+        "Chuqiao Lyu",
+        "Xiaojun Liang",
+        "Wenbo Ding"
+      ],
+      "subjects": "Robotics (cs.RO) ; Computer Vision and Pattern Recognition (cs.CV)",
+      "comments": "16 pages, 10 figures. Project page: this https URL",
+      "categories": [
+        "cs.RO",
+        "cs.CV"
+      ],
+      "code_urls": [],
+      "abs_url": "https://arxiv.org/abs/2612.07347",
+      "pdf_url": "https://arxiv.org/pdf/2612.07347.pdf",
+      "html_url": "https://arxiv.org/html/2612.07347",
+      "score": 7,
+      "tags": [
+        "VLA"
+      ],
+      "reason": "解耦 MANO 表面几何配准与自监督传感器内特征锐化及单调响应标定，在无需配对接触下即可迁移人类触觉至不同布局灵巧手并提升少样本闭环操作。"
+    },
+    {
+      "id": "2612.07365",
+      "title_en": "MT-HOI: An Egocentric Motion-Tactile Benchmark for Hand-Object Interaction",
+      "title_zh": "MT-HOI：100 小时同步第一视角视觉、双手触觉与动捕的接触基准数据集",
+      "abstract": "Reliable hand-object contact labels are essential for understanding contact-rich interactions, yet individual modalities are limited by visibility, sensor coverage, and geometric errors. We introduce MT-HOI, a benchmark jointly collecting time-aligned egocentric visual, bimanual tactile, and optical motion capture (mocap) data. MT-HOI comprises approximately 100 hours and 43 million frames across 1,800 episodes, 454 tasks, and 219 objects. Human annotators integrate multimodal evidence to provide frame-level contact ground truth per hand-object pair. The dataset associates annotations with object names and interaction types, covers successful manipulation and simulated failures, and provides event-level semantic annotations. The synchronized observations and annotations support applications including hand-pose estimation and evaluation against mocap-based references, hand-object contact detection, visual-tactile learning and pressure prediction, and manipulation-failure analysis. Data collection is ongoing, and the dataset continues to expand.",
+      "authors": [
+        "Weijin Lv",
+        "Chaozheng Guo",
+        "Guodong Wang",
+        "Yuqi Jiang",
+        "Yunlong Zhang",
+        "Siyou Tang"
+      ],
+      "subjects": "Computer Vision and Pattern Recognition (cs.CV) ; Robotics (cs.RO)",
+      "comments": "15 pages, 9 figures, 2 tables",
+      "categories": [
+        "cs.RO",
+        "cs.CV"
+      ],
+      "code_urls": [],
+      "abs_url": "https://arxiv.org/abs/2612.07365",
+      "pdf_url": "https://arxiv.org/pdf/2612.07365.pdf",
+      "html_url": "https://arxiv.org/html/2612.07365",
+      "score": 7,
+      "tags": [
+        "VLA"
+      ],
+      "reason": "提供 1,800 回合、454 任务、4,300 万帧时间对齐的多模态手物交互数据及人工帧级接触真值，支撑视触觉操作与失败分析。"
+    },
+    {
+      "id": "2612.07580",
+      "title_en": "Detection Is Free, Diagnosis Is Not:Externally Validated Failure Characterization for Latent World Models",
+      "title_zh": "潜空间 JEPA 世界模型分布偏移故障的五步外部验证诊断协议",
+      "abstract": "A world model that plans in a learned latent space relies on two representations: the latent its encoder produces from a frame (encoded) and the latent its predictor produces for a candidate plan (predicted). When the world changes and planning fails, task success alone does not say which of the two stopped serving the planner. We propose a five-step procedure for JEPA world models that take images as input and learn a dynamics: (1)~apply a controlled shift of appearance, of dynamics or of both; (2)~execute a fixed set of plans in the simulator and ask how well the planner's cost ranks them on encoded and on predicted latents, compared with the same test on the model in its training world; (3)~describe what changed with a frozen state probe; (4)~test whether that change causes the failure by intervening on what the planner sees, without retraining; (5)~adapt one module at a time, as a check that could refute the verdict. We test it on one LeWM-style model that we train, under three controlled shifts of a pushing task. Under a recolor of the agent, the cost on encoded latents ranks plans at Spearman 0.27, against 0.45 in the training world, and adapting the encoder alone recovers no less than full fine-tuning at any number of target episodes, and more at 100. Under a larger, slower agent (appearance and dynamics together), it ranks them at 0.77 on encoded latents and -0.09 on pr",
+      "authors": [
+        "Pablo Wasinger",
+        "Belén Götz",
+        "Gastón Castro"
+      ],
+      "subjects": "Machine Learning (cs.LG) ; Computer Vision and Pattern Recognition (cs.CV)",
+      "comments": "InterpScience Workshop at NeurIPS 2026, camera-ready, 17 pages",
+      "categories": [
+        "cs.CV",
+        "cs.LG"
+      ],
+      "code_urls": [],
+      "abs_url": "https://arxiv.org/abs/2612.07580",
+      "pdf_url": "https://arxiv.org/pdf/2612.07580.pdf",
+      "html_url": "https://arxiv.org/html/2612.07580",
+      "score": 7,
+      "tags": [
+        "WAM"
+      ],
+      "reason": "提出区分“编码器表征失效”与“动力学预测器失效”的五步因果干预诊断流程，避免外观或动力学偏移时盲目全模型微调。"
+    },
+    {
+      "id": "2612.06903",
+      "title_en": "PAIRS: Causal Adaptation of World Model Agents through Test-time Paired Action Attribution",
+      "title_zh": "PAIRS：基于测试期反事实成对动作归因的世界模型智能体因果自适应",
+      "abstract": "Reliable action execution is increasingly important for task-oriented agents. Therefore, action-conditioned world models (AWMs) have been proposed to predict action outcomes for planning. Unfortunately, the environment dynamics in practical applications are usually changed, which makes it difficult for the agent to achieve adaptation during the employment time. Existing methods address this issue by continually recalibrating transition predictions from the observation under historical actions. However, indiscriminately applying an executed action would not attribute the accurate effect of environmental dynamics on the current state. To address this problem, we propose \\textbf{PAIRS}, a test-time adaptation framework that applies \\emph{executed counterfactual supervision} to adapt action selection under changed dynamics. Specifically, we apply the potential outcomes framework to compare alternative action sequences by executing them from the same restored decision context. Subsequently, we convert their measured outcome differences into preferences and then train a lightweight policy adapter while keeping the pretrained world model and base controller fixed. Overall, \\textbf{PAIRS} learns reusable action corrections from paired task outcomes, avoiding repeated alternative executions at subsequent decisions. Across eight tasks, \\textbf{PAIRS} achieves state-of-the-art average suc",
+      "authors": [
+        "Hanrui Xu",
+        "Zongji Yu",
+        "Bo Peng",
+        "Yingjun Shang",
+        "Run Liu",
+        "Chen Gong"
+      ],
+      "subjects": "Artificial Intelligence (cs.AI)",
+      "comments": "17 pages, 6 figures",
+      "categories": [
+        "cs.AI"
+      ],
+      "code_urls": [],
+      "abs_url": "https://arxiv.org/abs/2612.06903",
+      "pdf_url": "https://arxiv.org/pdf/2612.06903.pdf",
+      "html_url": "https://arxiv.org/html/2612.06903",
+      "score": 7,
+      "tags": [
+        "WAM",
+        "Robot-Agent"
+      ],
+      "reason": "在相同决策上下文下执行备选动作序列对比真实结果差异并转化为偏好，冻结世界模型的同时训练轻量策略适配器应对环境动力学变化。"
+    },
+    {
+      "id": "2612.06653",
+      "title_en": "GazeWAM: Intent-Aware Egocentric World Action Models",
+      "title_zh": "GazeWAM：融合自然注视点读取交互意图的头戴第一视角世界-动作模型",
+      "abstract": "Anticipating human actions can support proactive assistance from smart glasses and collaborative robots. Egocentric world action models (WAMs) jointly predict what a person will see and how they will move next. Without a stated goal, past video and motion can leave the upcoming interaction ambiguous. Wearers cannot be expected to state each upcoming action, but they usually look at an object before their hand reaches it. Yet egocentric WAMs have largely ignored gaze. We introduce GazeWAM, to our knowledge the first egocentric WAM that reads intent from natural gaze. From 0.75s of past video, head and wrist motion, and gaze, it generates the next 2s of video and motion. Gaze-centered crops provide semantic context through a frozen vision-language reasoner, while spatially grounded gaze tokens condition the generator. To test whether forecasts follow intent, we propose a decision-level evaluation at unseen Nymeria locations: it checks whether the predicted hand reaches the intended object, and whether it holds back from objects only looked at. Adding gaze raises correct reaches by 8.1 points when three or more other objects are closer to the hand, lowers false reaches, and makes generated motion and video more realistic. Seeing only the past, GazeWAM achieves target-reaching performance close to that of the same model given narrations of future actions.",
+      "authors": [
+        "Dongze Wu",
+        "Lingni Ma",
+        "Yao Xie",
+        "Ali Behrooz",
+        "Conny Lu"
+      ],
+      "subjects": "Computer Vision and Pattern Recognition (cs.CV)",
+      "comments": "",
+      "categories": [
+        "cs.CV"
+      ],
+      "code_urls": [],
+      "abs_url": "https://arxiv.org/abs/2612.06653",
+      "pdf_url": "https://arxiv.org/pdf/2612.06653.pdf",
+      "html_url": "https://arxiv.org/html/2612.06653",
+      "score": 7,
+      "tags": [
+        "WAM"
+      ],
+      "reason": "利用自然眼动注视作为前置意图线索联合预测未来 2 秒视频与手部/头部动作，在干扰物密集场景将正确触达率提升 8.1 个百分点。"
+    },
+    {
+      "id": "2612.06469",
+      "title_en": "DejaVenu: Metric-Free Dynamic Spatial Memory for Mobile Robots in Changing Environments",
+      "title_zh": "DejaVenu：面向动态环境的移动机器人无度量图结构语义空间记忆",
+      "abstract": "Long-term robot autonomy requires spatial memory that persists over time and adapts as the environment changes. Most robotic systems build this memory on dense 3D geometric maps, which are costly to keep semantically up-to-date and degrade as pose and depth errors accumulate over large scenes and long deployments. We argue that precise global geometry as spatial memory is no longer a prerequisite: with today's open-vocabulary perception, vision-language understanding, and learned navigation policies, a memory carefully organized in feature space can be an effective format of robot's spatial memory, and an even better one for long-term deployment in dynamic environments. We present DejaVenu, a metric-free dynamic spatial memory built solely from RGB observations. DejaVenu incrementally consolidates visual experiences into a set of semantic place cells that encode places and associated objects as compact visual-semantic representations. These cells form a graph-structured memory that supports efficient and localized recall, update, and forgetting without expensive global re-mapping or dense semantic-geometric integration. We also introduce DejaZoo, a real-world benchmark of 12 scenes traversed repeatedly with scripted object additions, removals, and relocations. On DejaZoo, DejaVenu outperforms eleven geometric and topological memories in change-aware object state estimation by 1",
+      "authors": [
+        "Juexiao Zhang",
+        "Luca Macesanu",
+        "Yanheng Zhu",
+        "Mohammed K Imam",
+        "Yaxi Wang",
+        "Greta Perez-Haiek"
+      ],
+      "subjects": "Robotics (cs.RO) ; Computer Vision and Pattern Recognition (cs.CV)",
+      "comments": "15 pages, 12 figures, 6 tables. Project page: this https URL",
+      "categories": [
+        "cs.RO",
+        "cs.CV"
+      ],
+      "code_urls": [],
+      "abs_url": "https://arxiv.org/abs/2612.06469",
+      "pdf_url": "https://arxiv.org/pdf/2612.06469.pdf",
+      "html_url": "https://arxiv.org/html/2612.06469",
+      "score": 7,
+      "tags": [
+        "Robot-Agent"
+      ],
+      "reason": "摒弃昂贵稠密 3D 建图，仅凭 RGB 增量构建支持局部召回、更新与遗忘的语义位置细胞图记忆，在 DejaZoo 12 场景变化感知基准上领先 11 种基线。"
+    },
+    {
+      "id": "2612.07741",
+      "title_en": "MorphMPC: Morphology-Aware Dexterity Transfer Across Embodiments via Differentiable Contact Model Predictive Control",
+      "title_zh": "MorphMPC：基于双层可微接触 MPC 的跨构型灵巧操作迁移",
+      "abstract": "Transferring human manipulation demonstrations across robot embodiments offers a scalable alternative to collecting robot-specific demonstrations, but differences in contact geometry and actuation make such transfer challenging. We present MorphMPC, a morphology-aware framework that formulates adaptive contact assignment and differentiable contact model predictive control as a bilevel optimization problem. The outer level selects human-to-robot correspondences of contact sites based on closed-loop manipulation performance, while the inner level optimizes robot controls through differentiable contact dynamics. The same contact-implicit MPC formulation supports closed-loop execution on hardware without requiring a simulation-trained policy to be transferred or adapted. We evaluate MorphMPC on 12 simulated manipulation tasks across a four-finger dexterous hand, reduced-finger configurations, and a parallel-jaw gripper. The results show improved task success and tracking accuracy through adaptive contact assignment, particularly when fewer robot fingers are available. Average per-demonstration retargeting time yields an approximately 85x speedup over the RL-based pipeline. Physical experiments achieve 82.5% task success, compared with 47.5% for a fixed-correspondence sampling-based baseline. These results demonstrate the potential to scale human demonstration reuse across robot mor",
+      "authors": [
+        "Chenchang Li",
+        "Wanxin Jin",
+        "Haoyong Yu"
+      ],
+      "subjects": "Robotics (cs.RO)",
+      "comments": "16 pages, 9 figures",
+      "categories": [
+        "cs.RO"
+      ],
+      "code_urls": [],
+      "abs_url": "https://arxiv.org/abs/2612.07741",
+      "pdf_url": "https://arxiv.org/pdf/2612.07741.pdf",
+      "html_url": "https://arxiv.org/html/2612.07741",
+      "score": 7,
+      "tags": [
+        "Robot-RL"
+      ],
+      "reason": "外层依据闭环操作效果自适应优化人-机接触点对应，内层通过可微接触隐式 MPC 实时求解并在少指构型与真机上达 82.5% 成功率（固定对应基线 47.5%）。"
+    }
+  ],
+  "warnings": []
+}
