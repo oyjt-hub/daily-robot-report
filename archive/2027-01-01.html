@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>具身智能与机器人科研日报 - 2027-01-01</title>
+  <script>
+    window.MathJax = {
+      tex: { inlineMath: [['$', '$'], ['\\(', '\\)']], displayMath: [['$$', '$$'], ['\\[', '\\]']] },
+      options: { skipHtmlTags: ['script', 'style', 'textarea', 'code', 'pre'] }
+    };
+    (function() {
+      var cdns = [
+        'https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js',
+        'https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.min.js',
+        'https://cdn.bootcdn.net/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.min.js',
+        'https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js'
+      ];
+      var loaded = false;
+      function mathReady() {
+        return !!(window.MathJax && (window.MathJax.typesetPromise || window.MathJax.version));
+      }
+      function tryLoad(idx) {
+        if (loaded || mathReady() || idx >= cdns.length) return;
+        var finished = false;
+        var s = document.createElement('script');
+        s.id = idx === 0 ? 'MathJax-script' : ('MathJax-script-' + idx);
+        s.src = cdns[idx];
+        s.async = true;
+        var timer = setTimeout(function() {
+          if (finished || mathReady()) {
+            loaded = mathReady();
+            return;
+          }
+          finished = true;
+          try { s.remove(); } catch (e) {}
+          tryLoad(idx + 1);
+        }, 5000);
+        s.onload = function() {
+          clearTimeout(timer);
+          if (mathReady()) {
+            loaded = true;
+          } else if (!finished) {
+            finished = true;
+            tryLoad(idx + 1);
+          }
+        };
+        s.onerror = function() {
+          clearTimeout(timer);
+          if (finished) return;
+          finished = true;
+          tryLoad(idx + 1);
+        };
+        document.head.appendChild(s);
+      }
+      tryLoad(0);
+    })();
+  </script>
+  <style>
+    :root { --bg:#f7f8fa; --card:#ffffff; --border:#e5e7eb; --hairline:#f1f5f9; --text:#0f172a; --body:#334155; --muted:#64748b; --accent:#2563eb; }
+    * { box-sizing: border-box; }
+    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"PingFang SC","Microsoft YaHei",sans-serif; background:var(--bg); color:var(--text); line-height:1.7; }
+    .container { max-width:820px; margin:0 auto; padding:28px 18px 64px; }
+    .back-link { display:inline-block; margin-bottom:14px; color:var(--muted); text-decoration:none; font-size:.88rem; font-weight:500; }
+    .back-link:hover { color:var(--accent); }
+    .hero { background:var(--card); border:1px solid var(--border); border-top:3px solid var(--accent); padding:22px 26px; border-radius:10px; margin-bottom:16px; }
+    .hero-eyebrow { font-size:.8rem; color:var(--muted); margin-bottom:4px; }
+    .hero h1 { margin:0 0 6px; font-size:1.45rem; font-weight:700; color:var(--text); letter-spacing:-0.01em; }
+    .hero .sub { margin:0 0 12px; color:var(--muted); font-size:.9rem; }
+    .stat-row { display:flex; flex-wrap:wrap; gap:6px; }
+    .stat-pill { background:#f8fafc; border:1px solid var(--hairline); color:var(--muted); padding:2px 9px; border-radius:6px; font-size:.78rem; white-space:nowrap; }
+    .panel { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:20px 24px; margin-bottom:16px; }
+    .section-label { margin:0 0 12px; font-size:.85rem; font-weight:600; color:var(--muted); letter-spacing:.03em; }
+    .toc-panel ol { list-style:none; padding:0; margin:0; counter-reset:toc; }
+    .toc-panel li { counter-increment:toc; padding:8px 0; border-top:1px solid var(--hairline); display:flex; flex-wrap:wrap; align-items:baseline; gap:8px; font-size:.93rem; }
+    .toc-panel li:first-child { border-top:none; }
+    .toc-panel li::before { content:counter(toc, decimal-leading-zero); font-size:.78rem; font-weight:600; color:#94a3b8; min-width:20px; }
+    .toc-panel li a { text-decoration:none; color:var(--text); font-weight:500; }
+    .toc-panel li a:hover .toc-title { color:var(--accent); }
+    .toc-panel li small { color:#94a3b8; font-size:.8rem; }
+    .warn-panel { border-color:#fcd34d; background:#fffbeb; }
+    .paper-card { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:24px 26px; margin-bottom:18px; }
+    .paper-header { margin-bottom:14px; }
+    .paper-meta { display:flex; flex-wrap:wrap; gap:6px; align-items:center; margin-bottom:8px; }
+    .paper-idx { font-size:.8rem; font-weight:600; color:#94a3b8; margin-right:2px; }
+    .paper-header h2 { margin:0 0 4px; font-size:1.22rem; font-weight:700; line-height:1.4; color:var(--text); }
+    .title-en { margin:0 0 6px; font-size:.9rem; color:var(--muted); line-height:1.45; }
+    .aff-line { margin:0 0 12px; color:#94a3b8; font-size:.84rem; }
+    .aff-line code { background:#f8fafc; color:var(--muted); padding:1px 6px; border-radius:4px; font-size:.8rem; }
+    .score-badge { display:inline-block; white-space:nowrap; background:#eff6ff; color:#1d4ed8; font-weight:600; font-size:.76rem; padding:1px 7px; border-radius:4px; }
+    .tag-pill { display:inline-block; white-space:nowrap; background:#f1f5f9; color:#475569; font-size:.74rem; padding:1px 7px; border-radius:4px; }
+    .source-pill { font-size:.76rem; color:#94a3b8; margin-left:auto; }
+    .paper-links { display:flex; flex-wrap:wrap; gap:6px; }
+    .btn-link { display:inline-block; padding:3px 10px; border-radius:6px; border:1px solid var(--border); color:var(--body); background:#fff; text-decoration:none; font-size:.8rem; font-weight:500; }
+    .btn-link:hover { border-color:var(--accent); color:var(--accent); }
+    .btn-code { color:#047857; border-color:#d1fae5; background:#f0fdf4; }
+    .tldr-box { background:#f8fafc; border-left:3px solid var(--accent); padding:10px 14px; border-radius:0 6px 6px 0; margin:0 0 16px; font-size:.93rem; color:#1e293b; line-height:1.68; }
+    .paper-body { font-size:.94rem; color:var(--body); line-height:1.75; }
+    .paper-body > p { margin:14px 0 6px; }
+    .paper-body > p > strong:only-child { display:block; padding-bottom:4px; border-bottom:1px solid var(--hairline); color:var(--text); font-size:.95rem; }
+    .paper-body ul { margin:6px 0 12px; padding-left:20px; }
+    .paper-body li { margin:5px 0; }
+    .paper-body code { background:#f1f5f9; padding:1px 5px; border-radius:4px; font-size:.85em; }
+    .quick-list { list-style:none; padding:0; margin:0; }
+    .quick-list li { padding:11px 0; border-top:1px solid var(--hairline); }
+    .quick-list li:first-child { border-top:none; }
+    .quick-head { display:flex; flex-wrap:wrap; gap:6px; align-items:baseline; }
+    .quick-title { font-weight:600; color:var(--text); text-decoration:none; }
+    .quick-title:hover { color:var(--accent); }
+    .quick-head code { font-size:.78rem; color:#94a3b8; }
+    .quick-en { color:var(--muted); font-size:.84rem; margin-top:2px; }
+    .quick-reason { color:#475569; font-size:.86rem; margin-top:4px; line-height:1.6; }
+    .sources-box textarea { width:100%; font-family:ui-monospace,monospace; font-size:.82rem; padding:10px 12px; border:1px solid var(--border); border-radius:8px; background:#f8fafc; color:var(--body); }
+    .sources-actions { margin-top:10px; display:flex; align-items:center; gap:12px; }
+    .copy-btn { background:#0f172a; color:#fff; border:none; padding:7px 14px; border-radius:6px; cursor:pointer; font-size:.84rem; font-weight:500; }
+    .copy-btn:hover { background:var(--accent); }
+    #copy-status { color:#047857; font-size:.84rem; font-weight:500; }
+    @media (max-width:640px) { .paper-card { padding:18px 16px; } .panel { padding:16px; } .source-pill { margin-left:0; } }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <a class="back-link" href="../index.html">← 历史归档</a>
+    <header class="hero">
+      <div class="hero-eyebrow">2027-01-01 &middot; Fri, 01 Jan 2027</div>
+      <h1>具身智能与机器人科研日报</h1>
+      <p class="sub">抓取 662 篇 &middot; 初筛 126 篇 &middot; 精读 10 篇 &middot; 速览 51 篇 &middot; 2027-01-02 09:34:08 (CST)</p>
+      <div class="stat-row">
+        <span class='stat-pill'>cs.RO: 100/100</span> <span class='stat-pill'>cs.CV: 26/141</span> <span class='stat-pill'>cs.LG: 18/261</span> <span class='stat-pill'>cs.AI: 19/160</span>
+      </div>
+    </header>
+    <section class='panel toc-panel'><h3 class='section-label'>本期精读目录 · 10 篇</h3><ol><li><a href='#paper-1'><span class='score-badge'>10分</span> <span class='toc-title'>Ora：实时长上下文机器人通用智能大模型</span></a> <small>(2612.49210)</small></li><li><a href='#paper-2'><span class='score-badge'>9分</span> <span class='toc-title'>DreamOne：纯视频做梦驱动的统一世界-动作模型自提升</span></a> <small>(2612.51192)</small></li><li><a href='#paper-3'><span class='score-badge'>9分</span> <span class='toc-title'>世界-动作模型在哪里读取语言？指令通过视频 token 传递至动作</span></a> <small>(2612.51037)</small></li><li><a href='#paper-4'><span class='score-badge'>9分</span> <span class='toc-title'>L²WAM：面向实时闭环操作的循环潜空间世界-动作模型与热启动重规划</span></a> <small>(2612.50474)</small></li><li><a href='#paper-5'><span class='score-badge'>9分</span> <span class='toc-title'>FlowTether：嵌套漂移下的流匹配 VLA 在线策略蒸馏</span></a> <small>(2612.50536)</small></li><li><a href='#paper-6'><span class='score-badge'>9分</span> <span class='toc-title'>CFG-DAgger：从纠错中学习并借助无分类器引导远离失败模式</span></a> <small>(2612.51021)</small></li><li><a href='#paper-7'><span class='score-badge'>9分</span> <span class='toc-title'>双轨接管：通过前瞻与反应式失败回放接管进行 VLA 后训练</span></a> <small>(2612.51119)</small></li><li><a href='#paper-8'><span class='score-badge'>9分</span> <span class='toc-title'>Neso-Flash：面向高速机器人智能体的“思考-行动”解耦统一策略</span></a> <small>(2612.49170)</small></li><li><a href='#paper-9'><span class='score-badge'>9分</span> <span class='toc-title'>读、做、检：从人类示范提炼任务知识的写代码机器人智能体</span></a> <small>(2612.49828)</small></li><li><a href='#paper-10'><span class='score-badge'>9分</span> <span class='toc-title'>基于智能体集群与下一帧预测自演化的物理仿真器</span></a> <small>(2612.51061)</small></li></ol></section>
+    
+    
+            <article class="paper-card" id="paper-1">
+              <div class="paper-header">
+                <div class="paper-meta">
+                  <span class="paper-idx">#01</span>
+                  <span class="score-badge">10分</span>
+                  <span class='tag-pill'>VLA</span> <span class='tag-pill'>Robot-RL</span>
+                  <span class="source-pill">来源: html</span>
+                </div>
+                <h2>Ora：实时长上下文机器人通用智能大模型</h2>
+                <p class="title-en">Ora: Real-Time, Long-Context Robot Intelligence</p>
+                <p class="aff-line">UC Berkeley, Carnegie Mellon University, Amazon FAR &middot; <code>2612.49210</code></p>
+                <div class="paper-links">
+                  <a class="btn-link" href="https://arxiv.org/abs/2612.49210" target="_blank">arXiv</a>
+                  <a class="btn-link" href="https://arxiv.org/pdf/2612.49210.pdf" target="_blank">PDF</a>
+                  <a class="btn-link" href="https://arxiv.org/html/2612.49210" target="_blank">HTML 原文</a>
+                  <a class='btn-link btn-code' href='https://ora-omni.github.io' target='_blank'>Code/Project</a><a class='btn-link btn-code' href='https://github.com/amazon-far/Ora' target='_blank'>Code/Project</a>
+                </div>
+              </div>
+              <div class="tldr-box"><strong>一句话总结：</strong>在 Qwen3.5-9B 中以离散 FSQ token 将 30 Hz 双臂动作块与自然语言推理融合为单一交错自回归 token 流，结合 1.35 万小时中期训练、Agentic DAgger 与 Dr. GRPO 在线 RL，实现 0.13 s 延迟的零样本实时长程操作。</div>
+              <div class="paper-body markdown-body">
+                <p><strong>1. 整体逻辑</strong></p>
+<ul>
+<li><strong>痛点与动机</strong>: 现有具身方案多在 VLM 上外挂独立动作专家、扩散头或工具调用脚手架：工具调用代理虽具推理和泛化能力但每次决策耗时数分钟且常提前放弃，而传统 VLA 运行快但缺乏长程记忆、在策略自我修正与通用多模态推理能力，且易出现能力退化。</li>
+<li><strong>核心范式 (ROMA)</strong>: 提出 9B 参数实时全能动作模型（Realtime Omni Action Model），在单一词表与统一自回归流中，每 6 Hz（166.7 ms 预算）由首个输出 token 决定进入相机锚定的自然语言推理还是输出 5 个离散 FSQ 动作 token（对应 5 步 30 Hz 双臂动作块），推理与动作共享精确 token 似然。</li>
+<li><strong>长程与实时协同</strong>: 依托 Qwen3.5 混合 Gated DeltaNet 与全注意力架构、训练期精确匹配掩码与推理期 KV 驱逐支持最高 1M token（5–10 分钟）长程回合，并借助 DFlash2 投机解码将推理延迟隐藏在机器人执行期间。</li>
+</ul>
+<p><strong>2. 技术拆解</strong></p>
+<ul>
+<li><strong>动作表示与交错输出</strong>: 每 5 步 30 Hz 双臂动作块压缩为 5 个固定离散 FSQ（Finite Scalar Quantization）token，嵌入 Qwen3.5-9B 统一词表，每 166.7 ms 步频自适应切换“思考/推理”与“动作输出”，推理温度设为 0.0（top-k=10），动作采样采用自适应温度 0.05（top-k=25）。</li>
+<li><strong>全流程训练管线</strong>: 由于推理与动作共享标准 LLM 词表和精确似然，直接在 Megatron、Miles 与 SGLang 等标准 LLM 基础设施上完成三阶段训练：1.35 万小时（13.5k hours）具身锚定推理与视觉语言中期训练、VLM 监督的 Agentic DAgger，以及 200 步在策略强化学习（Dr. GRPO，RL 期间冻结视觉编码器）。</li>
+<li><strong>上下文与部署优化</strong>: 支持 131k–1M 常驻上下文以召回分钟前所见物体并遵循未见人类视频示范；部署端同时提供 BF16 与 SGLang 原生 FP8（w8a8）推理，搭配 600×450 顶视与 320×240 腕部 RGB 输入（约 509 tokens/step）。</li>
+</ul>
+<p><strong>3. 实验结果</strong></p>
+<ul>
+<li><strong>独立第三方真机零样本基准（双臂 YAM，2026 年 12 月）</strong>: 在 RoboCurve RoboDojo-RC Tier 1（6 任务×20 次=120 试次）中，单通用检查点零样本取得 53.5% 平均里程碑得分且平均耗时仅 0.54 分钟（32 秒，中位数 28 秒），在 19 个受测系统中速度最快、在开源权重机器人模型中得分最高（MolmoAct2 为 19.5%/0.8 min，GR00T N1.7 为 9.5%/0.9 min），并优于 Opus 5.5（38.2%/3.1 min）和 GPT-6 Astra（42.5%/4.0 min）且快 6–60 倍；在 XDOF Ember-0（16 任务×30 次）取得 44.7% 子任务完成率、平均 3.07 分钟（前 1 分钟达 41.6%）、平均预测延迟 0.13 s（11 个前沿模型为 9.4–97.3 s）与 0.0% 放弃率（对比模型 17.8–76.7%），在进度-时间帕累托前沿仅与 Astra 6.3（77.2%/16.9 min）同为非支配点；在 RoboColosseum（Open Bimanual YAM 赛道，无微调）位列开源模型第一。</li>
+<li><strong>29 项 ABC 仿真任务（580 试次，仅 RGB 30 Hz 实时控制）</strong>: Dr. GRPO 将单检查点二值成功率由 RL 前的 45.3% 提升 +27.3 pp 至 72.6%（BF16，421/580；分项为灵巧动力学 56.5%、指代空间 87.5%、符号长程 78.6%、计数记忆 83.3%），FP8 保留 69.0%（400/580），成功回合平均耗时 25.7 秒（0.43 分钟，中位数 19.6 秒），较 Tier 2 零样本工具调用参考模型 GPT-6.2 Astra（28.3%，11.9 分钟）等快 12.6–37.3 倍，累计输入 token 仅 0.24M（Astra 为 4.28M）；且在 Tier 2 全部 7 个模型均 0% 的 8 个高难任务中攻克了 5 个（乐高分类 80%、螺母螺栓分类 75%、扫纸屑 35%、多抽屉搜索 35%、挂杯 20%）。</li>
+<li><strong>75 项桌面推理任务与通用 VLM 保持</strong>: 在 75 项以物理摆动物体作答的桌面推理任务（1,500 回合）上，RL 将总体成功率从 10.5% 提升至 36.2%（49/75 任务至少成功 1 个种子），其中 RoboDojo 谜题提升 +41.7 pp 至 48.3%，但 4 项轮流棋盘博弈仍为 0.0%；在 9 项标准 VLM/空间基准（15,923 样本）上平均保持 65.5%（Qwen3.5-9B 原版为 70.3%，RL 前为 64.2%，RL 后回升 +1.3 pp，MMMU 达 51.9% 超原版 +4.7 pp，主要差距在 OCRBench -9.6 pp 与 RoboSpatial -19.4 pp）。</li>
+</ul>
+              </div>
+            </article>
+            
+            <article class="paper-card" id="paper-2">
+              <div class="paper-header">
+                <div class="paper-meta">
+                  <span class="paper-idx">#02</span>
+                  <span class="score-badge">9分</span>
+                  <span class='tag-pill'>WAM</span>
+                  <span class="source-pill">来源: html</span>
+                </div>
+                <h2>DreamOne：纯视频做梦驱动的统一世界-动作模型自提升</h2>
+                <p class="title-en">DreamOne: Video-Only Dreaming Enables Self-Improving Unified World-Action Models</p>
+                <p class="aff-line">University of Pennsylvania, Princeton University, Amazon FAR, University of Illinois Urbana-Champaign, Stanford University &middot; <code>2612.51192</code></p>
+                <div class="paper-links">
+                  <a class="btn-link" href="https://arxiv.org/abs/2612.51192" target="_blank">arXiv</a>
+                  <a class="btn-link" href="https://arxiv.org/pdf/2612.51192.pdf" target="_blank">PDF</a>
+                  <a class="btn-link" href="https://arxiv.org/html/2612.51192" target="_blank">HTML 原文</a>
+                  
+                </div>
+              </div>
+              <div class="tldr-box"><strong>一句话总结：</strong>针对统一世界-动作模型（WAM）在未见任务上因无法想象正确未来而导致的动作失败，提出测试时“自奖励视频做梦 + 纯视频监督微调”闭环，无需任何物理交互或新动作标注即可显著提升 OOD 操作成功率。</div>
+              <div class="paper-body markdown-body">
+                <p><strong>1. 整体逻辑</strong></p>
+<ul>
+<li><strong>核心洞察</strong>: 作者诊断 WAM 泛化受限的两大主因中，“视频模块无法想象出正确未来”尤为关键，且实验表明只要对未见任务用成功视频监督提升未来预测质量，即便不提供动作标签，对应的动作预测成功率也会随之水涨船高。</li>
+<li><strong>自奖励不对称性</strong>: 物理执行或动作仿真验证动作成本极高，而判断一段生成的未来视频是否达成任务目标可直接借助多模态理解能力完成；统一 WAM 同时具备视频生成、视频理解与动作预测三种能力，天然支持测试时自我进化。</li>
+<li><strong>闭环机制</strong>: 针对未见任务先做指令增强与多候选视频“做梦”采样，由自身视频理解模块（或外部多模态模型）打分筛选成功想象轨迹，再与原专家演示联合进行纯视频损失微调，并支持多轮迭代做梦放大收益。</li>
+</ul>
+<p><strong>2. 技术拆解</strong></p>
+<ul>
+<li><strong>指令增强与视频做梦</strong>: 在测试时对未见任务扩增详细任务描述，利用统一 WAM（基座为 Cosmos3-Nano）的视频生成能力针对初始场景生成大量候选未来视频轨迹（例如在 LIBERO-OOD 每任务采样 50 条、30 任务共 1,500 条候选）。</li>
+<li><strong>自奖励视频筛选</strong>: 利用统一 WAM 的视频理解能力评估生成轨迹是否成功完成目标与物理交互并过滤失败样本；实验显示迭代使筛选通过率从第 1 轮的 24.6% 升至第 2 轮的 34.8%。</li>
+<li><strong>纯视频测试时微调</strong>: 采用 5:1 的专家演示（含动作与视频损失）与筛选做梦视频（仅视频损失、无动作监督）配比，默认在已见任务基线（5K 步）上继续微调 1K 步（Continued DreamOne，全局批大小 2048），也可从预训练检查点联合训练 5K 步（Joint DreamOne）。论文对比验证若额外引入逆动力学模型（IDM）生成“做梦视频-动作对”做动作监督，由于后期 chunk 动作易振荡失真，第 1 轮 OOD 反而从 25.1% 降至 16.7%，证实“纯视频监督”更优。</li>
+</ul>
+<p><strong>3. 实验结果</strong></p>
+<ul>
+<li><strong>LIBERO 与 LIBERO-OOD 仿真（每任务 50 回合，断开种子）</strong>: 在 Cosmos3-Nano 基座上，原版平均 ID 成功率 94.7%、平均 OOD（Spatial/Object/Goal-OOD）仅 5.0%；仅继续微调 ID 演示（6.9%）或仅做语言增强（7.0%）提升有限，而 DreamOne 第 1 轮将平均 OOD 提至 25.1%（+20.1 pp，ID 保持 95.6%），第 2 轮继续跃升至 38.3%（+33.3 pp，其中 Goal-OOD 从 7.8% 升至 66.0%，ID 为 94.5%）；采用 Joint DreamOne 策略更达 39.2% OOD 与 96.7% ID。</li>
+<li><strong>真机 Franka FR3（DROID 三视角，5 已见 + 11 未见任务，每任务 10 次）</strong>: 在相同 200 条内部演示微调后，已见任务平均成功率 DreamOne 达 86.0%（优于 π0.5 的 80.0%、DreamZero 的 72.0% 与 Cosmos3-Nano 基线的 72.0%）；在 11 个包含新物体、新目标、新动作基元与新组合的未见任务上（且评估布局与做梦初始场景不同、含干扰物），DreamOne 达到 69.1% 平均成功率，远超 Cosmos3-Nano（29.1%）、π0.5（31.8%）与 DreamZero（36.4%）。</li>
+<li><strong>视频规模化与跨架构通用性</strong>: 随着有视频监督的未见任务数 N_v 从 3 增至 21，Cosmos3-Nano 平均 OOD 成功率单调攀升（13.1% → 39.8% → 58.1% → 67.2%）；将纯视频微调迁移至 OpenWAM-α（22.4% → 67.7%）、Fast-WAM-Joint（8.9% → 69.7%）及 Fast-WAM-IDM（5.7% → 73.1%）均实现 +45.3 至 +67.4 pp 的 OOD 飞跃，仅 Fast-WAM Direct 提升较小（+11.5 pp）。</li>
+</ul>
+              </div>
+            </article>
+            
+            <article class="paper-card" id="paper-3">
+              <div class="paper-header">
+                <div class="paper-meta">
+                  <span class="paper-idx">#03</span>
+                  <span class="score-badge">9分</span>
+                  <span class='tag-pill'>WAM</span>
+                  <span class="source-pill">来源: html</span>
+                </div>
+                <h2>世界-动作模型在哪里读取语言？指令通过视频 token 传递至动作</h2>
+                <p class="title-en">Where Do World Action Models Read Language? Instructions Reach the Action Through Video Tokens</p>
+                <p class="aff-line">Carnegie Mellon University, Princeton University, Google DeepMind, Stanford University, University of California, Berkeley, Harvard University, MIT, Florida International University, University of Georgia, Northeastern University, EmbodyX Inc &middot; <code>2612.51037</code></p>
+                <div class="paper-links">
+                  <a class="btn-link" href="https://arxiv.org/abs/2612.51037" target="_blank">arXiv</a>
+                  <a class="btn-link" href="https://arxiv.org/pdf/2612.51037.pdf" target="_blank">PDF</a>
+                  <a class="btn-link" href="https://arxiv.org/html/2612.51037" target="_blank">HTML 原文</a>
+                  
+                </div>
+              </div>
+              <div class="tldr-box"><strong>一句话总结：</strong>通过对 Cosmos3-Nano、FLUX 3 Action 与 Praxis-1 的逐层、分查询注意力掩码与中间表示互换实验，证明跨头平均注意力图会误导定位，WAM 实际在中前层（第 7–13 层）由视频 token 读取语言指令并经视频状态间接控制动作。</div>
+              <div class="paper-body markdown-body">
+                <p><strong>1. 整体逻辑</strong></p>
+<ul>
+<li><strong>核心科学问题</strong>: 世界-动作模型同时条件于语言指令生成未来视频与机器人动作，但“模型究竟在哪些网络层、由哪类查询（视频或动作）真正读取并使用了指令”一直缺乏因果证据。</li>
+<li><strong>反直觉发现（注意力 ≠ 因果）</strong>: 在 16B Cosmos3-Nano 中，噪声动作查询与视频查询对指令 tokens 的注意力质量都在第 0–6 层达到峰值（第 3 层达 0.15），第 7 层起骤降约 10 倍，第 7–13 层仅占第 0–6 层的约 5%。但因果掩码却显示：遮蔽第 0–6 层的指令 token 对成功率毫无影响（34.6% vs. 默认 35.4%），而遮蔽第 7–13 层指令 token 会使成功率暴跌至 12.5%，第 14–35 层全遮蔽仍保持 34.2%。</li>
+<li><strong>信息通路揭示（语言 → 视频 → 动作）</strong>: 在第 7–13 层仅对 3,060 个视频查询隐藏指令，成功率立即跌至 11.2%；而对 33 个动作/状态查询在全部 36 层隐藏指令，成功率仍达 38.8%。进一步在双任务场景把第 13 层输出的视频状态替换为另一任务 B 的视频表征，Nano、Praxis-1 与 FLUX 3 均直接转而执行任务 B。</li>
+</ul>
+<p><strong>2. 技术拆解</strong></p>
+<ul>
+<li><strong>受测架构覆盖</strong>: 重点剖析双塔 Mixture-of-Transformers 架构的 Cosmos3-Nano-Policy-DROID（16B，36 层生成塔，4 步 CFG g=3 采样，每 32 步重规划），并在 28 联合块的 FLUX 3 Action 与 14 编码块+交叉注意力动作专家的 Praxis-1（第 7/9/11/13 块输出接入专家）上验证跨架构普适性；另对比 Cosmos 3 Edge 与三档指令粒度（Default/Vague/Specific）及错误分类。</li>
+<li><strong>精细化因果干预协议</strong>: 在 RoboLab-120（120 个高保真仿真任务×2 固定初始状态回合=240 回合/条件）上设计四类干预：(1) 提示词删改/长度填充（排除长度效应，填充中性文本“Thank you.”仅 34.6% vs. 具体指令 43.3%）；(2) 分窗口与分文本段（指令 ℐ vs. 模板及后缀 𝒯）的 softmax 注意力边缘掩码；(3) 回合内第 64 步动态切换任务指令；(4) 激活互换（Interchange），将指令 A 前向中的第 13 层视频状态替换为指令 B 同噪声步的视频状态。</li>
+<li><strong>真实与仿真验证</strong>: 记录 26,747 次条件前向调用，并采用任务级自助法 95% 置信区间与双边符号检验验证统计显著性，同时在真实 DROID 数据预测上确认了相同模式。</li>
+</ul>
+<p><strong>3. 实验结果</strong></p>
+<ul>
+<li><strong>指令内容与层级因果窗口（Cosmos3-Nano，120 任务）</strong>: 默认指令成功率为 35.4%，模糊指令降至 24.6%（p=0.005），具体指令升至 43.3%（p=0.013），空指令与中性指令分别为 0.4% 与 0.8%；逐 7 层窗口全文本遮蔽下，L0–6 跌至 6.3%、L7–13 跌至 2.9%，而 L14–20/L21–27/L29–35/L14–35 分别为 33.3%/34.2%/36.7%/34.2%（均 p&gt;0.5）；仅遮蔽指令 token 时，L0–6 为 34.6%（p=1），L7–13 骤降至 12.5%（p=2×10^-9）；此外 L0–6 仅遮蔽模板与后缀（含对话轮次结束/开始标记）即跌至 6.3%，说明 L0–6 依赖的是指令之后的模板/对话控制位而非直接读取指令本身。</li>
+<li><strong>视频查询主导与激活互换（跨 3 模型一致）</strong>: 在窗口 2（第 7–13 层/块）隐藏指令于全部查询/仅视频查询/仅动作查询的成功率分别为：Nano 12.5% / 11.2% / 39.6%，FLUX 3 25.4% / 25.8% / 40.8%（默认 40.0%），Praxis-1 7.5% / 9.6% / 43.8%（默认 45.0%）；将第 13 层（窗口 2 后）视频状态替换为任务 B 的结果，在 80 个任务对上执行任务 B 的成功率达：Nano 60.6%（对照全程 A 仅 6.9%，全程 B 为 55.6%）、Praxis-1 60.0%（全程 A 为 11.3%）、FLUX 3 45.0%（全程 A 为 9.4%，全程 B 为 58.1%），而第 6 层互换仅 5.6% / 13.8% / 10.6%。</li>
+<li><strong>在线指令切换与注意力引导</strong>: 第 64 步切换指令后任务 B 成功率达 56.9%（几乎追平全程 B 的 55.6%），若从第 64 步起遮蔽 L7–13 指令则跌回 11.2%（遮蔽 L0–6 仍达 50.6%）；在 L7–13 对指令 token 施以 2×/4×/8× 后验注意力放大，成功率可从 35.4% 小幅提升至 40.2%/38.3%/37.1%，但放大至 16× 反降至 31.2%。</li>
+</ul>
+              </div>
+            </article>
+            
+            <article class="paper-card" id="paper-4">
+              <div class="paper-header">
+                <div class="paper-meta">
+                  <span class="paper-idx">#04</span>
+                  <span class="score-badge">9分</span>
+                  <span class='tag-pill'>WAM</span> <span class='tag-pill'>VLA</span>
+                  <span class="source-pill">来源: html</span>
+                </div>
+                <h2>L²WAM：面向实时闭环操作的循环潜空间世界-动作模型与热启动重规划</h2>
+                <p class="title-en">L$^2$WAM: Looped Latent World Action Models with Warm-Start Replanning for Manipulation</p>
+                <p class="aff-line">原文未提及 &middot; <code>2612.50474</code></p>
+                <div class="paper-links">
+                  <a class="btn-link" href="https://arxiv.org/abs/2612.50474" target="_blank">arXiv</a>
+                  <a class="btn-link" href="https://arxiv.org/pdf/2612.50474.pdf" target="_blank">PDF</a>
+                  <a class="btn-link" href="https://arxiv.org/html/2612.50474" target="_blank">HTML 原文</a>
+                  <a class='btn-link btn-code' href='https://llwam.github.io' target='_blank'>Code/Project</a>
+                </div>
+              </div>
+              <div class="tldr-box"><strong>一句话总结：</strong>构建总计 0.2B 参数（仅 53–54M 可训练策略参数）的潜空间 WAM，利用冻结视觉/文本编码器、单次潜空间未来预测、权重共享循环动作 Transformer 与跨周期热启动流匹配重规划，在单卡实现 69.9 Hz 闭环控制与 LIBERO 四套件 97.7% 平均成功率。</div>
+              <div class="paper-body markdown-body">
+                <p><strong>1. 整体逻辑</strong></p>
+<ul>
+<li><strong>核心矛盾</strong>: 动作分块策略开环执行整段 chunk 会在接触滑移、物体移位或外力扰动时反应滞后；但高频闭环重规划又受限于现有 VLA/WAM 动辄数十亿参数或视频扩散开销，且每次重规划从纯噪声重新积分 ODE 浪费算力。</li>
+<li><strong>设计思路</strong>: 抛弃像素级视频生成，在冻结 DINOv3 ViT-B/16 与 CLIP ViT-B/32 潜空间内做单步前瞻预测；用少量循环权重共享模块（M=2 块循环 L 次）在不增参数量下深化动作去噪精炼，并在重规划周期之间复用未执行前缀做热启动流积分。</li>
+<li><strong>梯度隔离原则</strong>: 沿用 Knowledge Insulation 机制在未来潜特征输入动作模块处施加 stop-gradient，防止流匹配动作梯度破坏世界模型的未来动态预测。</li>
+</ul>
+<p><strong>2. 技术拆解</strong></p>
+<ul>
+<li><strong>两阶段潜空间世界模型与 Per-Patch 运动融合</strong>: 阶段 1 用逆动力学编码器 q_φ(z|u, u_T) 与残差前向解码器 W_ω(u, z) 联合未来视觉特征重建与辅助本体状态头训练；阶段 2 用策略先验 p_θ 从当前帧、多尺度本体位移与指令预测潜动作 ẑ 并单次解码出 û_{t+T}。进一步提出 L²WAM-Pair，显式拼接 [u; sg[û_T]; γ_Δ(sg[û_T]-u)]，将空间特征运动暴露给交叉注意力并把上下文长度减半至 N_u。</li>
+<li><strong>阻尼权重共享循环动作 Transformer</strong>: 每周期仅计算一次冻结编码、W_ω 与多模态 KV 缓存；动作流匹配网络由 M=2 个共享 Alternate-DiT 块迭代 L=1..3 轮，输入融合循环边界 LayerNorm 残差与反馈投影 W_fb sg[v^(ℓ); â^(ℓ)]，并以 tanh(α_ℓ) 阻尼叠加速度更新以抑制高循环次数的速度跳变。</li>
+<li><strong>状态对齐热启动异步重规划</strong>: 新周期到来时，丢弃已执行的 k 步，保留剩余 T-k 步未执行前缀并对齐当前状态 s_{t+k}，在异步流时刻 t_w&gt;0（如 0.5 或 0.75）初始化该前缀，仅把新露出的 k 步后缀置回 t=0，无需后验蒸馏即可把 ODE 积分步数砍半（N_w=2）。</li>
+</ul>
+<p><strong>3. 实验结果</strong></p>
+<ul>
+<li><strong>LIBERO 四套件（2,000 回合/行，RTX 5090 单卡 BF16）</strong>: 无任何蒸馏的 L²WAM-Pair（L=1, k=8, t_w=0.5, N_w=2, σ_0=0.2）在 14.3 ms（69.9 Hz，峰值显存 0.46 GB）下取得 97.7% 平均成功率（Long 达 98.0%），超越 3B π0.5（96.9%）、7B OpenVLA-OFT（97.1%）、0.58B LoopedWAM（96.1%，H100 上 91.8 ms），并逼近 2.3B LaWAM（98.6%，187.0 ms）；在 k=4 高频重规划（每 0.2 s）下，循环+热启动+噪声校准（σ_0=0.2）将成功率从从头采样的 88.3% 提至 96.0%（+7.7 pp，22.3 ms）。</li>
+<li><strong>抓取中动态扰动恢复（100 组配对实验，20 Hz）</strong>: 在 t=26 对目标水平推离 4.0 cm 后，从头重规划因 L=2/3 超出 50 ms 控制周期分别跌至 78.0%/76.0%，而热启动配置（L=3, k=4, t_w=0.75, σ_0=0.2）将规划延迟压至 26.9 ms，使扰动恢复成功率升至 87.0%（+11.0 pp，p=0.019）。</li>
+<li><strong>RoboTwin 2.0 双臂从头训练（12 任务×10 种子，50 演示/任务）</strong>: 单一 0.2B 从头训练检查点在 k=8, t_w=0.5, L=2 下以 27.0 ms（37.0 Hz，显存 0.47 GB）达 76.7% 平均成功率（超越 k=16 开环的 62.5% +14.2 pp，p=0.0076），显著优于同 50 演示预算的 2D DP（28.0%）、ACT（29.7%）、1.2B RDT（34.5%）、3B π0（46.4%）及 3D DP3（55.2%）；消融确认移除 W_ω 降 2.5 pp、移除 stop-gradient 使空间任务降 6.0 pp 且预测误差增 25%、移除腕部相机导致总体暴跌 17.2 pp。</li>
+</ul>
+              </div>
+            </article>
+            
+            <article class="paper-card" id="paper-5">
+              <div class="paper-header">
+                <div class="paper-meta">
+                  <span class="paper-idx">#05</span>
+                  <span class="score-badge">9分</span>
+                  <span class='tag-pill'>VLA</span>
+                  <span class="source-pill">来源: html</span>
+                </div>
+                <h2>FlowTether：嵌套漂移下的流匹配 VLA 在线策略蒸馏</h2>
+                <p class="title-en">FlowTether: Online Policy Distillation for Flow-Matching Vision-Language-Action Models under Nested Drift</p>
+                <p class="aff-line">Nanjing University of Science and Technology &middot; <code>2612.50536</code></p>
+                <div class="paper-links">
+                  <a class="btn-link" href="https://arxiv.org/abs/2612.50536" target="_blank">arXiv</a>
+                  <a class="btn-link" href="https://arxiv.org/pdf/2612.50536.pdf" target="_blank">PDF</a>
+                  <a class="btn-link" href="https://arxiv.org/html/2612.50536" target="_blank">HTML 原文</a>
+                  
+                </div>
+              </div>
+              <div class="tldr-box"><strong>一句话总结：</strong>通过“每欧拉区间连续随机采样速度匹配 + 共享初始噪声全链动作对齐”和“余弦衰减教师介入 + 因果超时尾截断”，在不改动学生结构与采样器的前提下，让 SmolVLA-0.45B 在 LIBERO 与 CALVIN-D 上恢复 95.6%–100% 以上的 3.35B π0.5 教师性能。</div>
+              <div class="paper-body markdown-body">
+                <p><strong>1. 整体逻辑</strong></p>
+<ul>
+<li><strong>双时钟嵌套漂移（Nested Drift）</strong>: 流匹配 VLA 在线蒸馏存在内外两层耦合误差：内层 N 步连续时间 ODE 积分中的局部速度偏差会逐步放大成终端动作漂移，进而在外层物理闭环控制中级联放大为状态分布漂移与停滞（stalled rollouts）。</li>
+<li><strong>现有单尺度蒸馏的缺陷</strong>: 仅在离散求解节点做速度匹配（Velocity-Matching OPD）未约束区间内部，且早期的无引导离线轨迹会使教师给出噪声目标，导致学生在长程 CALVIN-D 上崩塌（2.032 低于 SFT 起点 2.534）；而仅对齐终端动作（Action-FM DAgger）丢弃了中间速度场几何并允许正负误差跨步抵消，一旦推理步数减少即崩盘。</li>
+<li><strong>双尺度 + 采样器调控</strong>: 内环用连续速度匹配拉直整个 [0,1] 速度场、用共享噪声全链动作匹配穿透全部 N 步反传消除积分漂移；外环通过余弦衰减教师介入帮弱学生度过长程早期探索期，并用因果超时截断剔除失败末尾的重复停滞动作。</li>
+</ul>
+<p><strong>2. 技术拆解</strong></p>
+<ul>
+<li><strong>连续区间速度匹配 (ℒ_vel)</strong>: 对每条记录的 N 步欧拉折线轨迹，在每个区间 [τ_{n+1}, τ_n] 内独立均匀采样连续插值点 τ̃_n 与线性插值状态 x̃_n，令学生 v_θ 与冻结教师 v_ψ 对齐，其期望等价于全连续积分 ∫_0^1 MSE dτ，相比仅查 N 个网格节点无需额外前向次数。</li>
+<li><strong>共享噪声全链动作对齐 (ℒ_act)</strong>: 从相同观测 o 与同一原始高斯噪声 ϵ 出发，学生与教师各自独立运行完整 N 步欧拉积分得到终端动作 x_N^S 与 x_N^T，计算 MSE 并通过全部 N 步学生算子反传梯度，显式抑制复合积分漂移并借助前缀 KV 缓存复用将 300 轮训练时间仅增加约 14%。</li>
+<li><strong>外环采集调控</strong>: (1) 余弦衰减教师介入：在前 R_decay 轮以余弦衰减概率 p_r 按决策级切换由教师或学生完成整条 N 步去噪，之后完全自主；(2) 因果自适应超时尾截断：对于轮次 r 中超时的任务片段 g，仅保留前 min(L, L̄_r(g)) 个决策，其中 L̄_r(g) 为严格更早轮次中该任务成功片段平均长度的上界，剔除末尾卡死冗余帧。</li>
+</ul>
+<p><strong>3. 实验结果</strong></p>
+<ul>
+<li><strong>LIBERO（40 任务×50 初始状态=2,000 回合）与未见 CALVIN ABC→D（1,000 条五子任务链）</strong>: 冻结教师 3.35B π0.5 在 LIBERO 均值为 97.00%、CALVIN-D 平均完成长度为 4.724（SR@5 为 87.4%）。FlowTether 将仅微调 100M 动作专家的 SmolVLA-0.45B 从 SFT 的 81.15% 提升至 97.30%（Long 从 68.0% 飙升至 97.6%），直接追平教师，全面击败 Action-FM DAgger（91.65%）、Velocity-Matching OPD（92.40%）与 FastOPD（81.80%）；在 CALVIN-D 上从 2.534 跃升至 4.514（SR@5 从 26.1% 升至 77.4%），恢复 95.6% 教师性能（两在线基线分别为 3.856 与崩塌的 2.032）。</li>
+<li><strong>极小模型缩放与显存/速度优势（RTX 4090）</strong>: 将仅 37M 可训练动作专家的 SmolVLA-0.24B 从 70.10%/2.327 提升至 94.60%/4.203（CALVIN-D 恢复 89.0% 教师能力且超越 0.45B 在线基线）。峰值推理显存由教师的 9.78 GiB 降至 1.27 GiB（0.45B，降 7.7×）与 0.51 GiB（0.24B，降 19.2×）。更关键的是，由于速度场未弯曲（全链对比中仅 ℒ_act 会产生 4.3× 更高的中程速度误差并在 N≤5 时跌至 0%–23.4%），FlowTether 蒸馏的 0.45B 模型无需重训即可把推理步数从 N=10 缩至 N=2，延迟降至 47.9 ms（较 10 步教师 169.6 ms 快 3.54×）同时在 LIBERO-Long 保持 95.6% 成功率。</li>
+<li><strong>真机 AgileX Piper 6-DoF 机械臂（3 任务×20 配对位姿=60 试次）</strong>: 仅用 10 轮纯在线蒸馏（每轮每任务 4 条轨迹、单卡 4090 约 5 分钟训练），将 SmolVLA-0.45B 平均成功率从 61.7% 显著提升至 80.0%（+18.3 pp，McNemar p=0.0127），追回与 85.0% 教师差距的 78.6%，超时次数从 12/60 骤降至 2/60，其中对位姿精度敏感的放碗入盘（Place Bowl）任务从 55% 跃升至 90%（追平教师）。</li>
+</ul>
+              </div>
+            </article>
+            
+            <article class="paper-card" id="paper-6">
+              <div class="paper-header">
+                <div class="paper-meta">
+                  <span class="paper-idx">#06</span>
+                  <span class="score-badge">9分</span>
+                  <span class='tag-pill'>VLA</span> <span class='tag-pill'>Robot-RL</span>
+                  <span class="source-pill">来源: html</span>
+                </div>
+                <h2>CFG-DAgger：从纠错中学习并借助无分类器引导远离失败模式</h2>
+                <p class="title-en">CFG-DAgger: Learning from Corrections, Steering Away from Mistakes</p>
+                <p class="aff-line">Meituan &middot; <code>2612.51021</code></p>
+                <div class="paper-links">
+                  <a class="btn-link" href="https://arxiv.org/abs/2612.51021" target="_blank">arXiv</a>
+                  <a class="btn-link" href="https://arxiv.org/pdf/2612.51021.pdf" target="_blank">PDF</a>
+                  <a class="btn-link" href="https://arxiv.org/html/2612.51021" target="_blank">HTML 原文</a>
+                  
+                </div>
+              </div>
+              <div class="tldr-box"><strong>一句话总结：</strong>提出结合 Rollback 局部分支点回放与无分类器引导（CFG）的 Critic-free VLA 后训练框架，在专家纠错极度稀缺时充分利用失败轨迹作为局部负向引导，在 RoboTwin 与真机双臂任务上显著优于 HG-DAgger 和 RECAP。</div>
+              <div class="paper-body markdown-body">
+                <p><strong>1. 整体逻辑</strong></p>
+<ul>
+<li><strong>现有交互式后训练的两难</strong>: 模仿学习的 VLA 在部署中易漂移至未覆盖状态；HG-DAgger 只学专家纠错并丢弃大量失败轨迹，浪费信息且在低纠错预算下泛化受限；基于 Critic 的 RECAP 虽保留失败轨迹，但需要额外训练 Critic 且在高失败率下因全局分位数阈值与 Bellman 抵消导致正样本池被大量注定失败的后期帧污染（如 Handover Block 中 RECAP 正样本池高达 51.6% 来自失败轨迹）。</li>
+<li><strong>核心思想 (Rollback + CFG)</strong>: 设计 Rollback 协议在每条失败轨迹上标记出错前的分支点 t_b，截取局部 H=50 步负向偏离窗口（避免长尾犹豫帧污染），仅对预算内比例（p_teleop）的失败做专家纠错；用一个带条件标签 I∈{+, -, ∅}（含 p=0.3 dropout）的条件流策略训练并在测试时施加 CFG（β=2.0）推离负向速度场。</li>
+<li><strong>理论统一与收益边界</strong>: 在统一后验假设下证明无条件引导在总体速度空间等价于后验阻尼的负向引导（d_∅ 与 d_- 共线，范数比为 1-η_t），并证明测试时相比纯正策略的提升空间取决于分支状态残留的坏模态质量 m(π_+)。</li>
+</ul>
+<p><strong>2. 技术拆解</strong></p>
+<ul>
+<li><strong>Rollback 局部截断与数据构成</strong>: 仿真中由 SimPT 自动标记 t_b、恢复仿真状态并调用 CuRobo 生成纠错（真机由操作员现场标记并遥操作）；仅把 [t_b, min(t_b+H, t_end))（H=50）作为负向样本，严格排除正确前缀与冗余失败长尾；所有对比方法均排除自主成功轨迹以避免自蒸馏混杂。</li>
+<li><strong>Critic-free 条件流策略与引导参考</strong>: 基于 π0.5 训练单模型，分别接收初始演示、正向纠错（+）与局部失败偏离（-），以 0.3 概率丢弃条件得到无条件分支（∅），测试时默认使用 r=- 负向引导参考（v_+ + (β-1)(v_+ - v_-)），同时验证 r=∅ 亦保持稳定（75.90% vs. 76.90%）。</li>
+<li><strong>关键消融发现机制</strong>: 消融证实若不截断至 H=50 而使用完整失败后缀 [t_b, t_end)，74.3% 样本将落在后期犹豫长尾中，导致在相同负样本占比（32.6%）下 Beat Block Hammer β=2.0 时成功率从 86.0% 暴跌 14.5 pp 至 71.5%；若完全取消 t_b 使用全轨迹 [0, t_end) 会在 Place Can Basket 掉 10.0 pp 并彻底丧失 CFG 增益（+0.0 pp）；t_b 允许 ±15 帧标注抖动而不显著掉点。</li>
+</ul>
+<p><strong>3. 实验结果</strong></p>
+<ul>
+<li><strong>RoboTwin 7 任务（1,400 个保留测试场景，π0.5 基座，β=2.0）</strong>: (1) 0% 遥操作（仅靠失败轨迹，无纠错）即可将平均成功率从 SFT 的 63.71% 提至 71.21%（+7.50 pp，p=1.86×10^-8），主要贡献来自早期出错任务 Beat Block Hammer（14.0% → 60.5%）；(2) 25% 遥操作预算下，CFG-DAgger 达到 78.14%，显著超越 HG-DAgger（71.79%，+6.36 pp，p=4.72×10^-6）与 RECAP（70.14%，+8.00 pp，p=3.01×10^-9），其中从 1:1 负样本扩展至 100% 负样本池带来 75.29% → 78.14% 增益，β=1→2 纯 CFG 引导额外贡献 +2.57 pp（p=0.0165）；(3) 100% 遥操作下，坏模态残留 m(π_+) 由 0.881（0%）降至 0.010，CFG-DAgger（87.86%）与 HG-DAgger（87.29%）持平。</li>
+<li><strong>真机双臂 AgileX PiPER（3 任务×10 试次，p_teleop=12.5%，每任务 100 演示+200 失败+25 纠错）</strong>: CFG-DAgger 取得 66.7% 平均成功率（网线插拔 4/10、叠杯 8/10、放积木 8/10），显著领先 HG-DAgger（53.3%，+13.3 pp）与 RECAP（46.7%，+20.0 pp）及 SFT（叠杯 3/10、放积木 1/10）；归一化进度分达 77.6%（HG-DAgger 69.3%，RECAP 62.0%）。</li>
+<li><strong>28 检查点离线理论验证</strong>: 在 25% 遥操作下，跨 flow time t 的学得对比方向余弦相似度达 cos ∈ [0.866, 0.896]，未见分支状态上的坏模态质量下降幅度（-0.107，0.740→0.633）是已见分支（-0.016）的 6.7 倍，且缩小负样本池 4 倍后范数比与 r=∅ 下降幅度同步减半，精确印证理论预测。</li>
+</ul>
+              </div>
+            </article>
+            
+            <article class="paper-card" id="paper-7">
+              <div class="paper-header">
+                <div class="paper-meta">
+                  <span class="paper-idx">#07</span>
+                  <span class="score-badge">9分</span>
+                  <span class='tag-pill'>VLA</span>
+                  <span class="source-pill">来源: html</span>
+                </div>
+                <h2>双轨接管：通过前瞻与反应式失败回放接管进行 VLA 后训练</h2>
+                <p class="title-en">It Takes Two: Learning from Replayed Robot Failures via Proactive and Reactive Takeovers</p>
+                <p class="aff-line">原文未提及 &middot; <code>2612.51119</code></p>
+                <div class="paper-links">
+                  <a class="btn-link" href="https://arxiv.org/abs/2612.51119" target="_blank">arXiv</a>
+                  <a class="btn-link" href="https://arxiv.org/pdf/2612.51119.pdf" target="_blank">PDF</a>
+                  <a class="btn-link" href="https://arxiv.org/html/2612.51119" target="_blank">HTML 原文</a>
+                  <a class='btn-link btn-code' href='https://wozengyi.github.io/RoboITT/' target='_blank'>Code/Project</a>
+                </div>
+              </div>
+              <div class="tldr-box"><strong>一句话总结：</strong>针对失败轨迹缺少更好动作示范的困境，RoboITT 通过多模态失败归因、经验证的物理/仿真回放以及“前瞻（预防）+ 反应（恢复）”双轨接管与段级掩码质检，在两轮迭代内将 π0.5 的 50 任务仿真与 5 任务真机成功率大幅拉升。</div>
+              <div class="paper-body markdown-body">
+                <p><strong>1. 整体逻辑</strong></p>
+<ul>
+<li><strong>失败数据的双面需求</strong>: 仅做“错误发生时接管（Reactive，如 HG-DAgger）”虽能教策略从已偏离状态恢复，但对不可逆早期接触错误无能为力；而仅做“错误前预防（Proactive）”又错失对鲁棒恢复动作的监督，两轨互补缺一不可。</li>
+<li><strong>重放验证与双轨解耦</strong>: 利用确定性种子（仿真）或环境复位与历史指令重放（真机），在经图像与本体状态核验无接触漂移后，让冻结 VLA 重采样（Model）、自演化任务程序（Program）或人类遥操作（Human）从错误前（b &lt; ℓ_τ）与错误时（b = ℓ_τ）两条独立轨道续跑。</li>
+<li><strong>防污染与迭代解锁新瓶颈</strong>: 绝不监督回放前缀，并通过离线 Data QC Agent 切除成功续跑中的局部失误片段（如空抓再重试），靠边界截断掩码避免动作块跨越剔除区间；首轮解决抓取瓶颈后，次轮自动暴露并修正更深阶段的放置与双臂干扰失误。</li>
+</ul>
+<p><strong>2. 技术拆解</strong></p>
+<ul>
+<li><strong>多智能体离线归因与状态校验回放</strong>: 由四个基于 GPT-6 Sol 的离线智能体协作（评估阶段完全零智能体介入）：Failure Attribution Agent 先粗扫再结合多视角、物体位姿与夹爪/接触信号精确定位首个可观测错误起点 ℓ_τ；回放至候选时刻 b 时强制核验机器人与物体构型是否与日志吻合，避免“关节到位但物体已滑落”的假复位。</li>
+<li><strong>双轨独立接管与执行器分工</strong>: 前瞻轨由近及远测试 ℓ_τ 前 5/10/15/20/25 步（若全失败再由 Takeover Selection Agent 最多补充 2 个候选），首个成功即止；反应轨在 b = ℓ_τ 最多尝试 3 次。仿真支持冻结模型重采样（Model）和具备增量状态感知的任务程序（Program，批间由 Repair Agent 在 20% 留出集上校验并改进程序），真机采用冻结模型 + 人类遥操作。</li>
+<li><strong>段级掩码监督与跨轮重放</strong>: Data QC Agent 剔除接管后仍存在的局部失效片段（如空拉抽屉后的二次抓取前段），通过二值掩码 w_{t,δ} = 1{p ≤ t+δ &lt; q} 将每条 50 步流匹配动作块限制在单个连续有效段内；第 2 轮保留初始演示与第 1 轮纠错并重放，防止早期已学会的边界恢复能力发生灾难性遗忘。</li>
+</ul>
+<p><strong>3. 实验结果</strong></p>
+<ul>
+<li><strong>RoboTwin 2.0 全 50 项双臂任务（Clean 与未见指令/背景/光照/桌高 Random，每条件每任务 100 试次）</strong>: π0.5 BC 基线为 Clean 70.68% / Random 43.74%（均值 57.21%）；仅用自主成功轨迹做 RFT 反而暴跌至 55.24% / 38.40%；Round 1 中，Self-R1 达 73.20%/43.88%，Cap-R1 达 78.24%/54.28%，双源融合 Hyb-R1 达 80.16%/53.08%（Clean 胜 37 任务、Random 胜 36 任务，p &lt; 3×10^-6）；Round 2（Hyb-R2）进一步将 Clean 推高至 83.28%（+12.60 pp）、Random 推高至 57.14%（+13.40 pp）、均值达 70.21%。</li>
+<li><strong>关键消融验证</strong>: 单轨对比中（Round 1 程序纠错），React.（78.16%/50.92%）偏重 Clean 局部恢复，Pro.（75.08%/52.12%）更助益 Random 预防，Dual（78.24%/54.28%）兼得两者并高出较强单轨 +1.72 pp；开启前缀监督（w/ Prefix）导致 Clean 暴跌 17.52 pp 至 62.64%（高噪声区间 ω∈[0.6,1.0] 速度 MSE 恶化）；取消段级 QC（w/o QC）使 Clean 降 3.24 pp（p=0.0153）；取消跨轮回放（No-Rep）使 Random 退化 1.64 pp；固定重加权（Rew-2）可再提 +1.14 pp。</li>
+<li><strong>真机双臂评估（ALOHA 式双臂 + 头部双目 + 双腕相机，5 项精细任务×20 试次=100 试次）</strong>: π0.5 BC（120 演示）均值仅 14%（插销 5%、挂耳机 35%、搭积木 10%、拉抽屉取架 10%、放磁带按下播放 10%）；对初始演示做 QC 提至 22%；单轨 HG-DAgger（反应）与单轨前瞻均达 41%（且分别擅长磁带/插销拉架等不同任务），双轨人工接管跃升至 54%；叠加上冻结模型接管后 Round 1 达 67%，继续收集并训练 Round 2 跃升至 84%（五任务分别达 85%/90%/80%/80%/85%）。</li>
+</ul>
+              </div>
+            </article>
+            
+            <article class="paper-card" id="paper-8">
+              <div class="paper-header">
+                <div class="paper-meta">
+                  <span class="paper-idx">#08</span>
+                  <span class="score-badge">9分</span>
+                  <span class='tag-pill'>Robot-Agent</span> <span class='tag-pill'>Robot-RL</span>
+                  <span class="source-pill">来源: html</span>
+                </div>
+                <h2>Neso-Flash：面向高速机器人智能体的“思考-行动”解耦统一策略</h2>
+                <p class="title-en">Neso-Flash: Decoupling Thinking and Acting for Fast Robot-Use Agent</p>
+                <p class="aff-line">MolinX Team &middot; <code>2612.49170</code></p>
+                <div class="paper-links">
+                  <a class="btn-link" href="https://arxiv.org/abs/2612.49170" target="_blank">arXiv</a>
+                  <a class="btn-link" href="https://arxiv.org/pdf/2612.49170.pdf" target="_blank">PDF</a>
+                  <a class="btn-link" href="https://arxiv.org/html/2612.49170" target="_blank">HTML 原文</a>
+                  <a class='btn-link btn-code' href='https://github.com/molinx-ai/Neso' target='_blank'>Code/Project</a><a class='btn-link btn-code' href='https://huggingface.co/collections/molinx-ai' target='_blank'>Code/Project</a>
+                </div>
+              </div>
+              <div class="tldr-box"><strong>一句话总结：</strong>在单一 27B 策略中集成“思考模式 Thinker 规划派发 + 非思考模式 Actor 闭环直出动作”的双角色协作，结合全注意力 KV 与 Gated DeltaNet 递归状态的树形前缀复用以及双层级进度信用分配 RL，实现 4.17× 动作吞吐与更强的 OOD 泛化。</div>
+              <div class="paper-body markdown-body">
+                <p><strong>1. 整体逻辑</strong></p>
+<ul>
+<li><strong>核心瓶颈</strong>: 现有机器人使用智能体（RUA）遵循“观察-思考-行动”逐帧循环，每次微调动作前都生成冗长思维链，导致极高的推理延迟；但简单取消思考又会损害长程规划与异常纠错。</li>
+<li><strong>双时间尺度单模型架构</strong>: 观察到规划与动作天然处于不同时间尺度——一次审慎思考可指导连续多步视觉闭环动作。Neso-Flash 让同一组 27B 参数 θ 兼任 Thinker（π_θ^T，开思考模式）与 Actor（π_θ^A，关思考模式），通过角色指令与工具权限隔离职责。</li>
+<li><strong>树形上下文隔离与复用</strong>: Thinker 每次派发子任务时，Actor 继承 Thinker 的完整历史与推理链并在局部执行多步 <code>move_by</code>/夹爪控制；执行结束后仅将简明报告与最新观测回传 Thinker 主干，中间细碎反馈留在子分支不污染主历史。</li>
+</ul>
+<p><strong>2. 技术拆解</strong></p>
+<ul>
+<li><strong>角色隔离与非法调用惩罚</strong>: 仅 Thinker 可初始化机器人、查环境与派发子任务，仅 Actor 可操控机械臂与提交报告；任何越权、参数格式错误或违背前置条件的工具调用不计后续累计正回报，直接赋予固定负回报 G_inv &lt; 0。</li>
+<li><strong>双层级过程信用分配 (Hierarchical RL)</strong>: 基于仿真进度增量 δ_{i,m} = λ(Φ_{i,m} - Φ_{i,m-1})，Thinker 决策的即时奖励聚合整个子任务派发期间的所有动作进度，Actor 子轮次仅归因对应单次工具调用动作，且两者均向后累积直至回合结束并加上终局成功标志 S_i，使前期抓取与后期放置跨派发共享信用；优势函数结合组内轨迹级标准化优势与角色内决策级标准化优势（GRPO 风格，辅以截断重要性采样 TIS 与 Score Centering）。</li>
+<li><strong>混合架构共享前缀树训练与推理</strong>: 继承 Qwen3.8-27B 的混合全注意力 + Gated DeltaNet（GDN）结构：对全注意力层仅计算一次共享前缀 KV 并用块稀疏因果掩码防止分支间泄露；对 GDN 线性递归层在派发分叉点继承前序递归状态 S_j 与局部卷积历史 C_j，随后各分支独立演进，确保批处理树形训练推理与独立展开完全一致。</li>
+</ul>
+<p><strong>3. 实验结果</strong></p>
+<ul>
+<li><strong>LIBERO 9 个变体成功率（仅在 LIBERO-Spatial 训练，200 步限额）</strong>: 在域内 Spatial（Orig./Plus/Pro）上 Neso-Flash（67.8%/63.6%/65.4%）略低于每步思考的 Neso-27B（70.6%/67.8%/68.2%），但在未见目标 LIBERO-Goal（37.8%/34.1%/32.2% vs. 30.4%/26.5%/24.4%，均高 +7 pp 以上）与强扰动 LIBERO-Enhance 上反超，其中 Enhance Level 2 达 76.0%、Level 3 达 52.0%（Neso-27B 为 64.0%/36.0%），9 变体均值从 50.2% 升至 54.3%；相比之下，专用 VLA（π0.5）与 WAM（Fast-WAM）在 Enhance L3 跌至 4.0% 与 0.0%（GPT-6 Astra 为 84.0%）。</li>
+<li><strong>RoboDojo 零样本跨具身双臂迁移与真机演示</strong>: 从单臂训练零样本迁移到 RoboDojo 双臂任务时，General Pick-up 成功率达 75.0%，显著高于 Neso-27B（60.0%）、DeepSeek-V4.1-Flash（30.0%）、Qwen3.8-27B（26.7%）以及完全失效（0.0%）的 π0.5 与 Fast-WAM；但在高精度双臂叠碗（Stack Bowls）上仍为 0.0%（过程分 2.3）；论文亦展示单臂 Piper 真机叠碗及复杂接触阶段自动延长闭环步数的定性轨迹。</li>
+<li><strong>推理吞吐与耗时加速（LIBERO 160 回合）</strong>: 全量 160 回合统计下，Neso-Flash 动作吞吐达 0.641 act/s，是 Neso-27B（0.154 act/s）的 4.17 倍；每动作平均输出 token 由 789.64 降至 164.86（减少 79.1%）；尽管平均成功步数略多（63.92 vs. 55.33），成功回合不含仿真的净墙钟时间由 321.9 s 降至 147.8 s（2.18× 加速）；典型同初始状态对比案例中输出从 12,515 tokens 压至 1,660 tokens、等待时间从 100.5 s 降至 16.5 s（3.19× 加速）。</li>
+</ul>
+              </div>
+            </article>
+            
+            <article class="paper-card" id="paper-9">
+              <div class="paper-header">
+                <div class="paper-meta">
+                  <span class="paper-idx">#09</span>
+                  <span class="score-badge">9分</span>
+                  <span class='tag-pill'>Robot-Agent</span>
+                  <span class="source-pill">来源: html</span>
+                </div>
+                <h2>读、做、检：从人类示范提炼任务知识的写代码机器人智能体</h2>
+                <p class="title-en">Read, Act, Check: A Code-Writing Robot Agent with Task Knowledge from Human Demonstrations</p>
+                <p class="aff-line">Termitech, University of Macau, The University of Queensland, Queen&#x27;s University Belfast &middot; <code>2612.49828</code></p>
+                <div class="paper-links">
+                  <a class="btn-link" href="https://arxiv.org/abs/2612.49828" target="_blank">arXiv</a>
+                  <a class="btn-link" href="https://arxiv.org/pdf/2612.49828.pdf" target="_blank">PDF</a>
+                  <a class="btn-link" href="https://arxiv.org/html/2612.49828" target="_blank">HTML 原文</a>
+                  <a class='btn-link btn-code' href='https://github.com/robocasa-benchmark/leaderboard' target='_blank'>Code/Project</a>
+                </div>
+              </div>
+              <div class="tldr-box"><strong>一句话总结：</strong>在完全仅输入 RGB 图像且零参数微调下，TermiAgent-RSI 通过“读（一次性把 300 项人类示范关键帧蒸馏为语言索引经验页）、做（统一具身先验与闭环铰接基元）、检（本体感觉异常即时截停重规划）”，在 RoboCasa365 榜单夺得 93.2%（超出次优智能体 16 分、最优策略 24 分）。</div>
+              <div class="paper-body markdown-body">
+                <p><strong>1. 整体逻辑</strong></p>
+<ul>
+<li><strong>写代码机器人智能体的知识来源难题</strong>: 无训练策略的写代码 LLM 智能体虽具备跨场景能力，但每项任务的“物理常识与操作诀窍”通常靠人工撰写或智能体自身在仿真器反复试错积累；而 RoboCasa365 规则禁止对 16 个未见任务做训练或先验探测，且智能体只能像策略一样从既有 300 项预训练人类示范学习。</li>
+<li><strong>从多模态遥操作到可迁移文本记忆</strong>: 直接把海量 20 Hz 图像动作流喂给语言模型不可行。作者在评估前抽取每项任务 3 条示范的关键时刻（夹爪开合、底盘/机械臂切换等），让模型用自身 API 词汇自动总结成一页通用操作笔记，并仅以任务指令 BM25 检索召回，从而让未见任务天然借用相似已见任务的经验。</li>
+<li><strong>纯视觉感知与程序内即时止损</strong>: 抛弃仿真器特权深度与分割真值，仅靠三视角 RGB 与 FoundationStereo 估计深度；并针对 LLM 一次写出多步串联代码在早期滑落后仍盲目继续执行的缺陷，引入 Check 模块在每次调用后基于本体关节/指距状态即时截停并反馈腕部新视图。</li>
+</ul>
+<p><strong>2. 技术拆解</strong></p>
+<ul>
+<li><strong>Read（示范到文本知识蒸馏与语言召回）</strong>: 从 pretrain_human300 全部 300 个任务（65 原子 + 235 复合，含 34 已见、不含 16 未见）各取 3 条示范并提取至多 12 个关键时刻拼图及位姿摘要，由 gpt-6.3-astra (reasoning effort high) 一次性自动生成 300 页经验笔记（每页 2,638–3,467 字符，无人工编辑与仿真尝试）；每回合开始以当前指令 BM25 召回最相似的 3 页注入对话。</li>
+<li><strong>Act（任务无关具身先验与闭环铰接基元）</strong>: 基于 gpt-6.3-astra (xhigh) 在统一系统提示中编码三大原则——测量锚定决策（用 SAM 3 + 双目深度重测）、可验证阶段拆解、接触感知抓放（如指尖环抱而非顶压、空手保持默认高速避免超时）；针对门/盖/旋钮滑动痛点新增 <code>turn_part</code> 闭环基元，按 ≤30° 分段转动并监测指距，若指距缩窄 ≥3 mm（打滑征兆）或脱手则自动松开重测重抓（最多两次）。</li>
+<li><strong>Check（本体感觉实时中断监控）</strong>: 在同一段生成代码中逐条机器人指令监测偏离信号 σ(a_k, s_k)（仅基于关节位置与指令计算）：一旦发生夹持物滑落/指距变化、臂/底盘受阻未到位或 <code>turn_part</code> 提前终止，立刻中止后续未执行代码（不消耗步数），向规划器报告具体偏离数值并附带瞬时腕部相机图像以触发重规划。</li>
+</ul>
+<p><strong>3. 实验结果</strong></p>
+<ul>
+<li><strong>RoboCasa365 官方测试集（50 任务×30 种子=1,500 回合，种子 20–49，PandaOmron 20 Hz）</strong>: TermiAgent-RSI 总分达 93.20%（1,398/1,500 成功，95% CI [92.06%, 94.34%]），40 个任务成功 ≥28/30、19 个任务全胜（30/30）；分组得分为 Atomic-Seen 94.26%（509/540）、Composite-Seen 91.88%（441/480）、Composite-Unseen 93.33%（448/480，未见任务甚至略高于复合已见任务），位列排行榜第一，领先其他团队最高智能体入口（77.1%）16.1 分、领先最高训练策略（69.2%）24.0 分。</li>
+<li><strong>验证集模块贡献拆解（34 已见任务）</strong>: (1) Read 贡献最大：无笔记时种子 12 仅成功 22/34，加入知识库升至 29/34（33/34 回合把本任务笔记排在首位）；若强制删去任务自身那页笔记仅召回相关任务笔记（模拟未见任务情形），仍能成功 27/34，解释了 Composite-Unseen 的高迁移性；(2) Check + 接触指导 + 高回复上限将种子 16–17（68 回合）成功率从 57 提至 60；(3) <code>turn_part</code> 基元在 5 项铰接任务（10 回合）上从 7 提至 9；(4) 空手恢复默认速度将 15 个样本回合的慢速臂步数从 5,303 步砍半至 2,506 步。</li>
+<li><strong>开销与失败边界</strong>: 单回合平均耗时 Atomic-Seen 7.2 分钟、Composite-Seen 14.6 分钟、Composite-Unseen 17.7 分钟，全 1,500 回合在 4 张 A100 上共运行约 9 小时；剩余少数失败主要来自步数/时间预算耗尽（如 TurnOnMicrowave 15/30、ScrubCuttingBoard 13/30），为接入 GCWM 1.5 完整 System 2 多世界线前瞻规划指明方向。</li>
+</ul>
+              </div>
+            </article>
+            
+            <article class="paper-card" id="paper-10">
+              <div class="paper-header">
+                <div class="paper-meta">
+                  <span class="paper-idx">#10</span>
+                  <span class="score-badge">9分</span>
+                  <span class='tag-pill'>WAM</span> <span class='tag-pill'>Robot-Agent</span>
+                  <span class="source-pill">来源: html</span>
+                </div>
+                <h2>基于智能体集群与下一帧预测自演化的物理仿真器</h2>
+                <p class="title-en">Evolving Physics Simulators via Next-Frame Prediction with Agent Swarms</p>
+                <p class="aff-line">University of Toronto &middot; <code>2612.51061</code></p>
+                <div class="paper-links">
+                  <a class="btn-link" href="https://arxiv.org/abs/2612.51061" target="_blank">arXiv</a>
+                  <a class="btn-link" href="https://arxiv.org/pdf/2612.51061.pdf" target="_blank">PDF</a>
+                  <a class="btn-link" href="https://arxiv.org/html/2612.51061" target="_blank">HTML 原文</a>
+                  <a class='btn-link btn-code' href='https://huggingface.co/datasets/DONG3344' target='_blank'>Code/Project</a><a class='btn-link btn-code' href='https://github.com/google-deepmind/mujoco_warp' target='_blank'>Code/Project</a>
+                </div>
+              </div>
+              <div class="tldr-box"><strong>一句话总结：</strong>令科研智能体集群以“真实机器人视频下一帧预测误差”为单一目标自主迭代场景重建管道与底层物理求解器代码，历经 9,482 智能体小时演化出超越 64B 视频世界模型（Cosmos 3 Super）与 MuJoCo/Newton 的可验证代码化物理世界模型。</div>
+              <div class="paper-body markdown-body">
+                <p><strong>1. 整体逻辑</strong></p>
+<ul>
+<li><strong>范式对比（权重世界模型 vs. 代码世界模型）</strong>: 视频世界模型虽能靠数据扩展，但知识隐式锁在神经网络权重中、长程接触易漂移且难以科学校验；传统物理仿真器以符号代码表达定律，却无法直接从真实视频数据中自我演化。</li>
+<li><strong>Agent Swarms 取代梯度下降</strong>: 搭建由多种前沿模型（Claude Opus 4.6/5/5.5、Fable 5.2、GPT-5.6/6 Astra/6.1/6.2、Gemini 4 Argon/Neon）组成的自治研究公司，起始于 MuJoCo Warp、Newton 与基础 Real-to-Sim 代码库；以真实机器人长视频（12 种机器人、105 段 16–171 秒包含过去与未来交互的视频）的未来帧重建误差为驱动，自动调研力学文献、编写新求解器并共享为可复用的软件概念库。</li>
+<li><strong>严防 Reward Hacking 的审计智能体</strong>: 设立独立审计智能体持续审查代码与轨迹，严禁渲染器脱离物理求解器、隐藏物体、运动学作弊或删除既往通过测试来刷指标，确保预测精度提升真正来自物理规律改进。</li>
+</ul>
+<p><strong>2. 技术拆解</strong></p>
+<ul>
+<li><strong>互联网自主数据策展与在线实验循环</strong>: 智能体从百万级公开视频/机器人数据集里自主筛选并验证规律，围绕人类定义的 70 训练 / 35 留出验证集（扩展 LeRobot 格式，缺失外参/关节亦由算法自动估计）不断演化；借助热加载与交互式仿真会话（如 1 秒内叉分场景对比不同摩擦系数），避免从头冷启动。</li>
+<li><strong>超越 MuJoCo / Newton 的新型物理求解器（非调常数而改函数形式）</strong>: 智能体针对像素误差集中攻关非刚体与接触物理，构造了多项新求解器形式：(1) 布料拉伸与折痕滞留（剪切断裂+双线性剪切锁模型）；(2) 面积分布与法向载荷耦合的扭转滑移摩擦（修正关节/舵机随负载增大的真实摩擦）；(3) μ(I) 流变颗粒流模型；(4) 不可压缩流体压力脉冲修正；(5) 内聚力退化软体切割模型（T_n = K[1-ω(q)][δ_n]_+）；(6) 考虑褶皱松弛的层间接触排斥力。</li>
+<li><strong>代码库规模与层次化演化</strong>: 接近 1 万小时后共享代码库概念数扩增三倍至 6,000+（函数与类），Evolved Sim 较固定物理的 Baseline Sim 多出逾四分之一概念且平均导入深度从 2.1 升至 3.9（Baseline 停在 2.9），并自主产出了 50 余篇内部技术报告。</li>
+</ul>
+<p><strong>3. 实验结果</strong></p>
+<ul>
+<li><strong>未来帧预测全面超越 Cosmos 3（留出 35 场景验证集）</strong>: Evolved Sim 从与 Cosmos 4B 持平起步，1,000 小时内超越 Cosmos 16B，约 2,400 小时超越 Cosmos 3 Super (64B)；9,482 小时时验证集全相机 PSNR 达 14.92 dB（Cosmos 4B/16B/64B 分别为 13.03 / 13.47 / 13.72 dB，SSIM 0.644 vs. 0.602，LPIPS-V 0.515 vs. 0.567）；相比固定物理引擎的 Baseline Sim（14.61 dB），在 80–91% 验证场景胜出（+0.31 dB，95% CI [0.18, 0.46]），净增益的 2/3 以上来自柔性体、流体与颗粒物；Gemini 4 Neon 盲评将两者 Elo 排在全系 Cosmos 3 之上 500+ 分，且 Evolved Sim 对 Baseline Sim 胜率达 49% vs. 14%。</li>
+<li><strong>20 项独立公开实验室物理实测基准</strong>: 对比 MuJoCo 3.14（及部分任务更优的 MuJoCo 4.0）与 Newton 1.7，在相同标定子集拟合参数后于留出测试测量上对比，Evolved Sim 在 16/20 项实验上物理保真度占优（其中 13 项误差较两者均降低至少 2.0×），包括真实工业机器人关节/Dynamixel 舵机随负载变化摩擦（臂轨迹误差降 1.6×–2.1×）、硅胶壳屈曲、气囊压扁、8,000 次偏心推块、289 次真实抛掷碰撞、金属回弹及流固耦合等。</li>
+<li><strong>40 项机器人控制任务（20 灵巧手人形 + 20 Franka DROID）</strong>: 作为可检查、可前向搜索的“代码化世界模型”，在无模型（Model-Free）设置下，前沿 LLM（GPT-6.3 Astra、Gemini 4 Neon、Claude Opus 5.5）已超越专用 VLA/WAM 基线（人形：LLM 10–30% vs. GR00T N1.7 / ω-0 最高 7%；DROID：LLM 35–80% vs. π0.5-DROID / Cosmos 3 Nano Policy 最高 33%）；当允许 LLM 调用仿真器副本进行基于模型的搜索与轨迹优化（Model-Based）时，成功率进一步跃升至人形 40–60%、DROID 70–85%，并能规划出“走近取瓶→放入冰箱抽屉→推关抽屉”（96 秒）等复杂长程全身灵巧操作。</li>
+</ul>
+              </div>
+            </article>
+            
+    
+        <section class="panel">
+          <h2 class="section-label">速览推荐 · 51 篇</h2>
+          <ul class="quick-list"><li><div class='quick-head'><span class='score-badge'>9分</span> <span class='tag-pill'>WAM</span> <span class='tag-pill'>VLA</span> <a class='quick-title' href='https://arxiv.org/abs/2612.49308' target='_blank'>OpenLAM：面向世界建模与机器人控制的潜动作基础模型</a> <code>2612.49308</code></div><div class='quick-en'>OpenLAM: A Latent Action Foundation Model for World Modeling and Robot Control</div><div class='quick-reason'>在约 21,968 小时无动作标签的人类第一视角视频、机器人演示与仿真交互数据上预训练 1B–14B 跨具身连续潜动作基础模型族，验证了参数规模在早/中后期对动作回归与真机控制成功率的缩放规律，并用冻结编码器离线标注视频以赋能世界模型（提升动作复现与指令视频预测）及 VLA/WAM 闭环联合监督（提升未见目标成功率）。</div></li><li><div class='quick-head'><span class='score-badge'>8分</span> <span class='tag-pill'>WAM</span> <a class='quick-title' href='https://arxiv.org/abs/2612.49933' target='_blank'>KineBridge-WAM：通过运动学 3D 速度场桥接三维几何与机器人动作的抗遮挡世界-动作模型</a> <code>2612.49933</code></div><div class='quick-en'>KineBridge-WAM: Bridging 3D Scene Geometry with Robot Actions via Kinematic 3D Velocity for Occlusion-Robust World Action Models</div><div class='quick-reason'>提出两阶段混合 Transformer（MoT）世界-动作模型，通过空间定位 token 融合视频与深度，并引入运动学桥接查询（KBQ）及二阶段正运动学计算的夹爪表面 3D 速度场（K3DV）辅助监督，显著增强遮挡下的几何-动作一致性。</div></li><li><div class='quick-head'><span class='score-badge'>8分</span> <span class='tag-pill'>VLA</span> <a class='quick-title' href='https://arxiv.org/abs/2612.49205' target='_blank'>PiVLA：面向力敏感操作的物理交互感知视觉-语言-动作策略</a> <code>2612.49205</code></div><div class='quick-en'>PiVLA: Physical-Interaction-aware Vision-Language-Action Policy for Force-Sensitive Manipulation</div><div class='quick-reason'>不再仅把力作为普通输入或控制目标，而是学习融合视觉、语言与接触信息的专用物理交互潜 token，由安全示范组分布与交互原型监督并直接引导流匹配动作专家，在易碎果蔬与外观相同但安全抓取力区间互斥的纸箱任务上取得最高安全成功率。</div></li><li><div class='quick-head'><span class='score-badge'>8分</span> <span class='tag-pill'>Robot-Agent</span> <span class='tag-pill'>Robot-RL</span> <a class='quick-title' href='https://arxiv.org/abs/2612.50021' target='_blank'>StickRUA：通过火柴人轨迹桥梁从高层推理通往人形全身运动</a> <code>2612.50021</code></div><div class='quick-en'>StickRUA: From Mind to Humanoid Motion with Stick Figures</div><div class='quick-reason'>System 2 推理智能体根据语言与板载几何观测直接为火柴人（头、骨盆、双腕、双踝）编写同步轨迹，System 0 统一追踪策略 StickMimic 自适应动态接触与地形反馈执行；在 6 类任务仿真达 91.9%（最强基线 56.8%），物理人形机器人达 83.1%。</div></li><li><div class='quick-head'><span class='score-badge'>8分</span> <span class='tag-pill'>Robot-RL</span> <a class='quick-title' href='https://arxiv.org/abs/2612.49972' target='_blank'>DOTS：仅凭单障碍动作片段学习人形机器人十连障碍全身越障与过渡</a> <code>2612.49972</code></div><div class='quick-en'>DOTS: Demonstration-Guided Humanoid Obstacle Course Traversal from Single-Obstacle Motions</div><div class='quick-reason'>无需动作衔接数据增强或额外采集，仅用 5 段映射到 Unitree G1 的单障碍人类动作片段作为离线强化学习探索与类人风格引导（而非死板轨迹跟踪），在未见几何与排列的十连障碍赛道实现 91.57% 成功率，而三项现有跟踪基线均接近零。</div></li><li><div class='quick-head'><span class='score-badge'>8分</span> <span class='tag-pill'>VLA</span> <span class='tag-pill'>Robot-Agent</span> <a class='quick-title' href='https://arxiv.org/abs/2612.49986' target='_blank'>OnCue：面向长程机器人操作的按需分层任务记忆框架</a> <code>2612.49986</code></div><div class='quick-en'>Remember What Matters: On-Demand Memory for Long-Horizon Robotic Manipulation</div><div class='quick-reason'>用语言描述记录任务进度，并以子任务索引调取历史场景级与物体级视觉记忆（含任务相关目标框），高低层协同在 RMBench 与 RoboTwin-MeM 分别达 84.0% 与 95.8%（超出最强基线 16.2 与 19.8 pp），并在双真机平台 3 项任务取得 88.3% 平均成功率。</div></li><li><div class='quick-head'><span class='score-badge'>8分</span> <span class='tag-pill'>VLA</span> <a class='quick-title' href='https://arxiv.org/abs/2612.49995' target='_blank'>MemoWrist：单腕部相机实时机器人操作的三维空间记忆</a> <code>2612.49995</code></div><div class='quick-en'>MemoWrist: Spatial Memory for Real-Time Robot Manipulation with a Single Wrist Camera</div><div class='quick-reason'>针对仅依赖单腕部相机视野受限与频繁遮挡问题，在执行前通过短时腕部扫描构建可即插即用接入各类 VLA 骨干的 3D 空间记忆，无需外部固定相机即可在环境变化与更长程操作中媲美甚至超越多外部相机策略。</div></li><li><div class='quick-head'><span class='score-badge'>8分</span> <span class='tag-pill'>VLA</span> <span class='tag-pill'>Robot-Agent</span> <a class='quick-title' href='https://arxiv.org/abs/2612.50045' target='_blank'>ConCap：面向机器人操作的约束与能力感知大小脑协同框架</a> <code>2612.50045</code></div><div class='quick-en'>ConCap: Constraint- and Capability-Aware Brain-Cerebellum Collaboration for Robotic Manipulation</div><div class='quick-reason'>大脑以可测量空间与运动状态约束表达子目标及后继需求，基于执行轨迹学习的条件能力模型评估冻结技能的达成概率，无需更新策略权重即可在 LIBERO、LIBERO-PRO 与 RoboCasa365 分别取得 95.8%、94.9% 与 93.8% 成功率，同时减少最高 81.3% 试错次数。</div></li><li><div class='quick-head'><span class='score-badge'>8分</span> <span class='tag-pill'>Robot-Agent</span> <a class='quick-title' href='https://arxiv.org/abs/2612.50057' target='_blank'>RoboLesson：通过自适应课程闭合机器人使用智能体学习闭环</a> <code>2612.50057</code></div><div class='quick-en'>RoboLesson: Closing the Learning Loop for Robot-Use Agents via Adaptive Curricula</div><div class='quick-reason'>构建自动化闭环训练管线：依据完整仿真执行反馈诊断学生薄弱环节，联合筛选亟需练习的场景条件与纠错决策，并按需检索、编辑与生成可执行仿真场景和验证经验，在 2B/27B/35B Qwen 模型上稳定超越静态课程。</div></li><li><div class='quick-head'><span class='score-badge'>8分</span> <span class='tag-pill'>Robot-Agent</span> <a class='quick-title' href='https://arxiv.org/abs/2612.49571' target='_blank'>RecoverScope：面向冻结机器人智能体的物理状态作用域技能恢复框架</a> <code>2612.49571</code></div><div class='quick-en'>RecoverScope: Physical-State Scoped Skill Recovery for Robot-Use Agents</div><div class='quick-reason'>零目标任务微调：离线在 3 个开发任务上通过配对回放拟合 4D 可观测物理状态有效救援作用域并冻结精简技能库，在线由三态校验器触发最匹配恢复技能，在 10 项未见 RoboCasa 任务（Qwen3.8-27B）上较在线 VLM 修复耗时降 29.6%、token 降 50.2% 且成功率更高。</div></li><li><div class='quick-head'><span class='score-badge'>8分</span> <span class='tag-pill'>Robot-Agent</span> <span class='tag-pill'>Robot-RL</span> <a class='quick-title' href='https://arxiv.org/abs/2612.49599' target='_blank'>DexFacet：面向长程双臂灵巧操作的能力解耦学习范式</a> <code>2612.49599</code></div><div class='quick-en'>DexFacet: Capability-Factored Learning for Long-Horizon Bimanual Dexterous Manipulation</div><div class='quick-reason'>提出能力因子化学习（CFL）：语言智能体负责分阶段双臂目标规划，模仿学习承担遥操作可示范的双臂协同，局部 RL 自主探索遥操作难以示范的指尖手内精细运动，在真机上通过交替模仿与局部 RL 完成方块刷洗、扫码与拧螺丝等长程任务。</div></li><li><div class='quick-head'><span class='score-badge'>8分</span> <span class='tag-pill'>VLA</span> <span class='tag-pill'>WAM</span> <span class='tag-pill'>Robot-Agent</span> <a class='quick-title' href='https://arxiv.org/abs/2612.49708' target='_blank'>RoGE：变化世界中的机器人目标与环境适应系统级基准</a> <code>2612.49708</code></div><div class='quick-en'>RoGE: Benchmarking Robot Adaptation in a Changing World</div><div class='quick-reason'>从共享执行前缀出发，交叉组合原始/中途修改指令与不同物理环境变化，系统评估 VLA、WAM 与智能体在指令变更及物理状态失效下的保留、修改或放弃能力，揭示前沿 VLA/WAM 在双重变化耦合下表现急剧退化。</div></li><li><div class='quick-head'><span class='score-badge'>8分</span> <span class='tag-pill'>Robot-Agent</span> <a class='quick-title' href='https://arxiv.org/abs/2612.49914' target='_blank'>Auto-Adapter：面向具身 LLM 智能体的物理闭环机器人驱动自动合成</a> <code>2612.49914</code></div><div class='quick-en'>Auto-Adapter: Physics-in-the-Loop Robot Driver Synthesis for Embodied LLM Agents</div><div class='quick-reason'>设计五阶段 LLM 管道直接读取 MJCF/URDF 模型在仿真状态闭环测试下自动编写并修复规范化的 Python 机器人驱动 API，跨 8 种机器人平均仅耗 $2.98 与 7.8 分钟完成验证，但在 7 个测试模型中仅 3 个能独立写出合格驱动，揭示“会用工具不等于会造工具”。</div></li><li><div class='quick-head'><span class='score-badge'>8分</span> <span class='tag-pill'>VLA</span> <a class='quick-title' href='https://arxiv.org/abs/2612.49918' target='_blank'>From Actions to Consequences：面向控制器失配的后果锚定潜动作与测试时对齐</a> <code>2612.49918</code></div><div class='quick-en'>From Actions to Consequences: Consequence-Grounded Action Latents with Test-Time Alignment for Robot Policies</div><div class='quick-reason'>用后果锚定编码器（CGAE）将动作块映射为与末端实际位移及夹爪状态关联的潜空间并据此微调策略；部署时通过测试时后果对齐（TTCA）轻量适配器利用实际物理偏差回传梯度实时补偿低层控制器失配，无需改写原策略参数。</div></li><li><div class='quick-head'><span class='score-badge'>8分</span> <span class='tag-pill'>Robot-Agent</span> <a class='quick-title' href='https://arxiv.org/abs/2612.50100' target='_blank'>DexTactile-Harness：面向灵巧操作的视触觉上下文学习框架</a> <code>2612.50100</code></div><div class='quick-en'>DexTactile-Harness: Visuotactile In-Context Learning for Dexterous Manipulation</div><div class='quick-reason'>离线智能体解析同步图像、触觉与动作演示，将不同任务阶段的接触力变化模式封装为任务指令与参考工具包；在线闭源多模态智能体据此解读实时触觉信号（如区分脱手与主动释放），在 Bench2Dex 78 回合达 88.5%（对比 RoboRSI 25.6%），DexJoCo2 达 90.5%。</div></li><li><div class='quick-head'><span class='score-badge'>8分</span> <span class='tag-pill'>VLA</span> <span class='tag-pill'>Robot-Agent</span> <a class='quick-title' href='https://arxiv.org/abs/2612.50263' target='_blank'>ARMS：面向冻结 VLA 策略的警报触发纠错与反事实匹配监督路由</a> <code>2612.50263</code></div><div class='quick-en'>ARMS: Alarm-triggered Routing with Matched Supervision for Frozen Vision-Language-Action Policies</div><div class='quick-reason'>结合 SAFER-accel 故障预警、分层检索增强的有限步 GPT 数值纠错（SMAG），并在相同纠错后状态下分支展开各候选 VLA 训练双头增益路由器；在 RoboCasa365（2,500 回合）与 LIBERO-Pro（2,000 回合）分别达 52.44% 与 58.70%，超最强单策略 6.84/4.95 pp。</div></li><li><div class='quick-head'><span class='score-badge'>8分</span> <span class='tag-pill'>VLA</span> <a class='quick-title' href='https://arxiv.org/abs/2612.50598' target='_blank'>在单张 Intel Arc Pro B70 上实时服务 π0.5：精度、延迟与动态场景诊断</a> <code>2612.50598</code></div><div class='quick-en'>Serving π0.5 on One Intel Arc Pro B70: Accuracy, Latency and Moving Scenes</div><div class='quick-reason'>通过 SYCL 后端融合与 FoldQuant W4A4 前缀 + 2-bit 动作专家混合量化将 π0.5 推理压至 24.0 ms（标准 LIBERO 达 98.1%，每推理仅 5.5 J）；同时揪出公开 π0.5 LIBERO GGUF 动作统计量缩放 0.46–0.84× 的隐蔽 Bug，修正后移动物体任务暴涨 +15.0 pp。</div></li><li><div class='quick-head'><span class='score-badge'>8分</span> <span class='tag-pill'>VLA</span> <a class='quick-title' href='https://arxiv.org/abs/2612.50651' target='_blank'>RoboMME-Tempo：机器人记忆中时间捷径的基准评测与消解</a> <code>2612.50651</code></div><div class='quick-en'>RoboMME-Tempo: Benchmarking and Mitigating Temporal Shortcuts in Robotic Memory</div><div class='quick-reason'>构建 16 任务×17 种执行节奏的 RoboMME-Tempo 基准，揭露现有时间索引记忆策略严重依赖读钟捷径及长程定长缓存驱逐；提出时间解耦状态图（TDSG）以无时间戳双帧视觉裁判推进离散状态转移，将 π0.5 记忆基线从 31.86% 提至 64.39%。</div></li><li><div class='quick-head'><span class='score-badge'>8分</span> <span class='tag-pill'>VLA</span> <a class='quick-title' href='https://arxiv.org/abs/2612.50662' target='_blank'>StateKV：面向历史依赖 VLA 的可见性感知 KV 缓存管理</a> <code>2612.50662</code></div><div class='quick-en'>StateKV: Visibility-Aware KV Cache Management for Vision-Language-Action Policies</div><div class='quick-reason'>针对均匀帧采样记忆在目标重现后选错物体及长时静置大幅掉点问题，按图像网格单元维护遮挡前 KV 空间状态表并记录变更触发事件日志，在 512 活跃槽位下将 RoboMME 成功率从 45.5% 提至 56.9%（128 槽亦达 55.4%），其中物体永久性任务飙升 +59.0 pp。</div></li><li><div class='quick-head'><span class='score-badge'>8分</span> <span class='tag-pill'>Robot-Agent</span> <a class='quick-title' href='https://arxiv.org/abs/2612.50975' target='_blank'>Physical RSI Gym：物理递归自我改进统一评测框架</a> <code>2612.50975</code></div><div class='quick-en'>Physical RSI Gym: An Evaluation Framework for Physical Recursive-Self-Improvement</div><div class='quick-reason'>将 7 种物理 RSI 方法与 3 个基准解耦并纳入统一协议评估增益、持续性与稳定性；实证揭示 66.7% 的多轮更新轨迹出现性能倒退，跨任务遗忘发生率是过拟合的 2.6 倍，为自进化具身智能体提供关键实证诊断。</div></li><li><div class='quick-head'><span class='score-badge'>8分</span> <span class='tag-pill'>VLA</span> <span class='tag-pill'>Robot-Agent</span> <a class='quick-title' href='https://arxiv.org/abs/2612.51071' target='_blank'>TANDEM：MLLM 引导的超越示范触觉感知操作策略</a> <code>2612.51071</code></div><div class='quick-en'>TANDEM: An MLLM-Guided Policy for Tactile-Informed Manipulation Beyond Demonstrations</div><div class='quick-reason'>解决 MLLM 空间纠偏超出策略分布及缺少接触细节的问题：按置信度协调执行模型适应 MLLM 末端目标，并联合预测动作与未来接触变化实时精炼控制；5 项真机易碎/液体/工具任务 OOD 成功率达 58%（直接 MLLM 控制 32%、非 MLLM 基线 2%），ID 达 80%。</div></li><li><div class='quick-head'><span class='score-badge'>8分</span> <span class='tag-pill'>Robot-Agent</span> <a class='quick-title' href='https://arxiv.org/abs/2612.51082' target='_blank'>智能的重量：一个机器人到底需要多少 MoE 专家？（WoI-RUA）</a> <code>2612.51082</code></div><div class='quick-en'>The Weight of Intelligence: How Many Experts Does a Robot Need?</div><div class='quick-reason'>发现 763B 参数 MoE 模型（如 DeepSeek V4.1 Flash 1214）在操控机器人时仅激活少数固定专家：直接按运行记录免重训裁剪掉三分之二罕用专家，500 仿真回合成功率仅从 57.6% 微降至 56.0%，显存从 140 GB 骤降至 51 GB，1-bit 剪枝版可在单张 32 GB RTX 5090 以 60 tok/s 本地部署。</div></li><li><div class='quick-head'><span class='score-badge'>8分</span> <span class='tag-pill'>WAM</span> <a class='quick-title' href='https://arxiv.org/abs/2612.49319' target='_blank'>ASTER：面向视频世界仿真器的交互预训练</a> <code>2612.49319</code></div><div class='quick-en'>ASTER: Interaction Pretraining for Video World Simulator</div><div class='quick-reason'>针对机器人、人类与仿真数据集动作格式割裂问题，提出用“驱动实体的点级 3D 运动 + 相机几何”作为统一具身无关条件注入 8B 视频扩散 Transformer，联合 13 个数据集预训练使视频预测误差平均降 19.3%，可零样本迁移 DROID 且非机器人数据在 5/6 域优于纯机器人预训练。</div></li><li><div class='quick-head'><span class='score-badge'>8分</span> <span class='tag-pill'>WAM</span> <a class='quick-title' href='https://arxiv.org/abs/2612.50937' target='_blank'>驾驶世界模型中的动作效应反转现象诊断与修正</a> <code>2612.50937</code></div><div class='quick-en'>Reversed Action Effects in Driving World Models</div><div class='quick-reason'>揭示在专家驾驶日志上训练的世界模型会因单帧观测无法充分显露接近速度而将速度效应错误归因于刹车动作，学出 -14× 真值方向的“反转动作效应”（在 9 个数据集回归与 5 个数据集世界模型中均复现）；证明唯有用充分动作噪声结合显式运动信息方可纠正符号。</div></li><li><div class='quick-head'><span class='score-badge'>8分</span> <span class='tag-pill'>WAM</span> <a class='quick-title' href='https://arxiv.org/abs/2612.51122' target='_blank'>LaFree World Model：面向动作条件 JEPA 世界模型的无标签预训练</a> <code>2612.51122</code></div><div class='quick-en'>LaFree World Model: Label-Free Pretraining for Action-Conditioned JEPA World Models</div><div class='quick-reason'>通过离散潜逆动力学模型在无动作标签视频上端到端预训练紧凑编码器与潜动力学模型，随后仅用 1% 动作标注微调即在 4 项规划基准取得 75% 成功率（超越全量标注 LeWM 的 64–66%），辅以帧间可见变化目标消除背景写真过拟合，规划速度较 DINO-WM 快 70 倍以上。</div></li><li><div class='quick-head'><span class='score-badge'>7分</span> <span class='tag-pill'>WAM</span> <a class='quick-title' href='https://arxiv.org/abs/2612.49636' target='_blank'>FR-Score：视觉世界模型规划中预测误差交互的情境化决策价值</a> <code>2612.49636</code></div><div class='quick-en'>FR-Score: The Context-Dependent Decision Value of Prediction-Error Interactions in Visual World-Model Planning</div><div class='quick-reason'>提出 Decompose-Intervene-Diagnose 框架，隔离视觉世界模型规划器中菜单共享预测误差与候选相对预测误差的标量交互对物理动作排序的影响，并在 MetaWorld 与 JEPA 上给出可预测有害胜者反转的重排序诊断。</div></li><li><div class='quick-head'><span class='score-badge'>7分</span> <span class='tag-pill'>VLA</span> <a class='quick-title' href='https://arxiv.org/abs/2612.49644' target='_blank'>面向端侧 VLA 模型的混合精度预算自适应部署框架</a> <code>2612.49644</code></div><div class='quick-en'>A Budget-Adaptive Deployment Framework for On-Device Vision-Language-Action Models with Mixed Precision</div><div class='quick-reason'>面向多任务切换显存预算变化的移动机器人，协同设计按动作误差一阶灵敏度自动分配比特位宽的混合精度策略与恒定延迟运行时，在 LIBERO-Plus 3-bit 下平均仅掉 4 pp（优于传统规则超一倍），并在 Jetson AGX Orin 上实现近恒定推理延时。</div></li><li><div class='quick-head'><span class='score-badge'>7分</span> <span class='tag-pill'>VLA</span> <a class='quick-title' href='https://arxiv.org/abs/2612.49752' target='_blank'>DexGenTransfer：免训练交互适配的跨具身灵巧抓取生成</a> <code>2612.49752</code></div><div class='quick-en'>DexGenTransfer: Cross-Embodiment Dexterous Grasp Generation with Training-Free Interaction Adaptation</div><div class='quick-reason'>以 MANO 为规范手部中间表征，用 CVAE+扩散解码器从局部点云生成抓取，再经语义地标拟合与指尖接触优化免训练迁移至五种异构灵巧手，在仿真跨手型达 72.10% 成功率并在真机取得 76% 抓取成功率。</div></li><li><div class='quick-head'><span class='score-badge'>7分</span> <span class='tag-pill'>Robot-Agent</span> <a class='quick-title' href='https://arxiv.org/abs/2612.49811' target='_blank'>SCGNav：空间认知引导的 VLM 零训练目标导航框架</a> <code>2612.49811</code></div><div class='quick-en'>SCGNav: Spatial Cognition-Guided Object Goal Navigation with Vision-Language Models</div><div class='quick-reason'>全程复用冻结本地 Qwen3-VL-8B-Instruct，将语义先验、前沿几何约束（方位/可见性/路径）及实例锁定主动复核（Active Recheck）闭环结合，在无额外 ObjectNav 训练下于 HM3D-v2 达 78.50% SR / 40.10% SPL、MP3D 达 47.56% / 22.29%。</div></li><li><div class='quick-head'><span class='score-badge'>7分</span> <span class='tag-pill'>Robot-Agent</span> <a class='quick-title' href='https://arxiv.org/abs/2612.49850' target='_blank'>机器人在真机试次间隙能于仿真中自我教会什么？</a> <code>2612.49850</code></div><div class='quick-en'>What Can a Robot Teach Itself in Simulation Between Real-World Trials?</div><div class='quick-reason'>给语言模型智能体配备积木搭接控制器与已标定物理仿真器，使其在真机试次间隙自主设计悬挑易塌新结构、分析仿真坍塌并修订控制代码（引入早期配重与公差内相对微调），使高危陌生真机搭接从 0/6 提升至 7/12。</div></li><li><div class='quick-head'><span class='score-badge'>7分</span> <span class='tag-pill'>VLA</span> <span class='tag-pill'>Robot-RL</span> <a class='quick-title' href='https://arxiv.org/abs/2612.49881' target='_blank'>谁该被打断？测量真实 GPU 延迟的仿真视听操作诊断研究</a> <code>2612.49881</code></div><div class='quick-en'>Who Gets to Interrupt? A Measured-Latency Diagnostic Study of Simulated Audio-Visual Manipulation</div><div class='quick-reason'>提出按真实 GPU 推理耗时实时扣减控制指令有效时间的 50 Hz ManiSkill3 视听诊断平台 MidMotion，发现在多说话人干扰下模块化语音分离级联（85.19%）显著领先冻结原生视听策略 GRPO-V4（70.37%，+14.81 pp），但单说话人场景仍由原生策略占优。</div></li><li><div class='quick-head'><span class='score-badge'>7分</span> <span class='tag-pill'>Robot-Agent</span> <a class='quick-title' href='https://arxiv.org/abs/2612.49932' target='_blank'>InsertHarness：面向冻结 RUA 轴孔装配的主动接触探测与落位校验接口</a> <code>2612.49932</code></div><div class='quick-en'>InsertHarness: Active Contact Sensing and Seating Verification for Peg-in-Hole Assembly with a Frozen Robot-Use Agent</div><div class='quick-reason'>为冻结 VLM 智能体设计双向探针探测（保留回退漂移与加载变化）与卸载复触侧向抗阻校验工具，在带随机抓取/夹具偏移的 18 次插接配对测试中完成 14 次（固定导纳仅 1 次），并将真成功确认准确率从 3/14 提至 13/14。</div></li><li><div class='quick-head'><span class='score-badge'>7分</span> <span class='tag-pill'>Robot-RL</span> <a class='quick-title' href='https://arxiv.org/abs/2612.50194' target='_blank'>EchoLoco：无需重训地将运动学规划器适配至预训练人形全身控制器</a> <code>2612.50194</code></div><div class='quick-en'>EchoLoco: Adapting Kinematic Motion Planners to Pre-Trained Humanoid Whole-Body Controllers</div><div class='quick-reason'>针对不同人形全身追踪器（tracker）的真实位移漂移差异，从短仿真回合学习本体执行模型作为里程计并通过梯度优化指令修正策略缩放规划器输入，无需修改规划器或追踪器网络即可将平移漂移降低 54%–76%。</div></li><li><div class='quick-head'><span class='score-badge'>7分</span> <span class='tag-pill'>Robot-RL</span> <a class='quick-title' href='https://arxiv.org/abs/2612.50214' target='_blank'>超越任务路由：面向全地形人形机动的条件可行运动族</a> <code>2612.50214</code></div><div class='quick-en'>Beyond Task Routing: Conditional Feasible Motion Families for Humanoid Locomotion</div><div class='quick-reason'>学习条件可行运动族，利用深度与本体历史预测单步摆动/专家切换对后续连续落脚支撑的可持续性，在 Unitree G1 室外山地实测中完成泰山台阶上下、乱石台阶与坡道连续通行。</div></li><li><div class='quick-head'><span class='score-badge'>7分</span> <span class='tag-pill'>Robot-Agent</span> <a class='quick-title' href='https://arxiv.org/abs/2612.50234' target='_blank'>KalmanAgent：面向动态目标自主操作的免训练预测-更新智能体框架</a> <code>2612.50234</code></div><div class='quick-en'>KalmanAgent: Prediction and Update for Autonomous Dynamic Robotic Manipulation</div><div class='quick-reason'>将卡尔曼滤波的“预测-检验-更新”机制引入冻结通用智能体以应对长推理延迟下的运动目标抓取：独立检验历史预测与新观测偏差，并依不确定性自适应调整采样密度，在 16 种目标速度仿真及四足机械臂真机验证有效。</div></li><li><div class='quick-head'><span class='score-badge'>7分</span> <span class='tag-pill'>Robot-Agent</span> <a class='quick-title' href='https://arxiv.org/abs/2612.50262' target='_blank'>ZYT-MoBoT-0.5：通用机器人移动智能体系统</a> <code>2612.50262</code></div><div class='quick-en'>ZYT-MoBoT-0.5: A Generalist Robot Mobility System</div><div class='quick-reason'>构建含约 1 万个室内外交互场景的跨具身导航训练库，结合网络数据联合训练 MoBoT 0.5 Flash 与 Lite 视觉语言模型，将空间推理与实时运动控制及外部工具调用结合，实现高效低成本长程自主移动。</div></li><li><div class='quick-head'><span class='score-badge'>7分</span> <span class='tag-pill'>Robot-Agent</span> <a class='quick-title' href='https://arxiv.org/abs/2612.50307' target='_blank'>Robometrics：面向通用人形机器人的早期人类发展能力基准</a> <code>2612.50307</code></div><div class='quick-en'>Robometrics: Benchmarking Human Capabilities for Generalist Humanoid Robots</div><div class='quick-reason'>依据早期人类发育评估体系构建 150 项仿真人形任务，覆盖认知、接收与表达沟通、精细与粗大运动 5 大域共 50 项能力（含现场示教与人机协作），评测显示当前前沿智能体最高得分仅 54.0%。</div></li><li><div class='quick-head'><span class='score-badge'>7分</span> <span class='tag-pill'>Robot-RL</span> <a class='quick-title' href='https://arxiv.org/abs/2612.50477' target='_blank'>局部遮挡零件该触碰何处？选择最能提升抓取成功率的触探点</a> <code>2612.50477</code></div><div class='quick-en'>Where to Touch to Grasp a Partially Occluded Part: Touching Where the Grasp Success Probability Rises Most</div><div class='quick-reason'>针对货架遮挡仅靠单指轻触探明可抓区域的问题，提出选择“触碰后预期抓取成功率提升最大”而非盲目选择最高形状不确定性的触探准则，在 MuJoCo Unitree G1 三指手 240 种布局上单触后抓取成功率达 91.7%（对比不确定性策略 75.8%）。</div></li><li><div class='quick-head'><span class='score-badge'>7分</span> <span class='tag-pill'>VLA</span> <a class='quick-title' href='https://arxiv.org/abs/2612.50583' target='_blank'>SnakeVLA：面向蛇形机器人的首个视觉-语言-动作模型</a> <code>2612.50583</code></div><div class='quick-en'>SnakeVLA: A Vision-Language-Action Model for Snake Robots</div><div class='quick-reason'>克服蛇形机器人无固定底座、关节摆动剧烈导致头部相机视角晃动的问题，在全身轴系下表达目标以补偿相机摆动并用统一全身策略驱动；构建 7,198 场景 RubbleRoom 废墟搜救数据集，未见房屋找人成功率达 64.8% 并零样本迁移真机。</div></li><li><div class='quick-head'><span class='score-badge'>7分</span> <span class='tag-pill'>Robot-Agent</span> <a class='quick-title' href='https://arxiv.org/abs/2612.50648' target='_blank'>TaskJev：面向分层机器人智能体的流式执行状态监控器</a> <code>2612.50648</code></div><div class='quick-en'>TaskJev: Streaming Execution Monitoring for Hierarchical Robotic Agents</div><div class='quick-reason'>替代阻塞且昂贵的周期性 VLM 轮询，训练带滑动窗口与循环历史压缩的流式校验器持续判定 Wait / Success / Failure，在保证恒定低延迟的同时于 AgileX Piper 真机相对周期性 VLM 监控提升 58.3% 成功率并大幅减少 VLM 调用。</div></li><li><div class='quick-head'><span class='score-badge'>7分</span> <span class='tag-pill'>VLA</span> <a class='quick-title' href='https://arxiv.org/abs/2612.50682' target='_blank'>PoseAdapt：带测试时适应的位姿条件化 3D 操作策略</a> <code>2612.50682</code></div><div class='quick-en'>PoseAdapt: Pose-Conditioned Action Policy Learning with Test-Time Adaptation for Robotic Manipulation</div><div class='quick-reason'>显式估计以物体为中心的 6DoF 位姿作为 3D 视动策略几何条件，解决局域点云直接出动作全局不稳的问题，并在部署阶段通过测试时优化在线适应未见机器人-物体构型分布偏移。</div></li><li><div class='quick-head'><span class='score-badge'>7分</span> <span class='tag-pill'>Robot-Agent</span> <a class='quick-title' href='https://arxiv.org/abs/2612.50692' target='_blank'>旧思路、新作者：代码智能体调优的几何抓取程序匹敌学习模型</a> <code>2612.50692</code></div><div class='quick-en'>Old Ideas, New Authors: Agent-Tuned Grasp Programs Rival Learned Models</div><div class='quick-reason'>将几何启发式代码视为搜索空间、用编码智能体自动编写并优化超二次曲面拟合+对跖抓取排序程序 GraspProg（无神经网络、约 140 个可读参数），在 ACRONYM、FetchBench（58.0% vs. 53.4%）及真机 25 次放置上媲美甚至超越学得 SOTA GraspGen。</div></li><li><div class='quick-head'><span class='score-badge'>7分</span> <span class='tag-pill'>Robot-Agent</span> <a class='quick-title' href='https://arxiv.org/abs/2612.50728' target='_blank'>LFO-BTG：基于第一性原理技能库与类型化行为树解耦 VLM 规划与执行</a> <code>2612.50728</code></div><div class='quick-en'>LFO-BTG: A Symbolic Connection Approach for Decoupling Probabilistic VLM Planning and Execution via First-Principles Skills and Typed Behavior Trees</div><div class='quick-reason'>以单一模型无关 VLM 智能体替换 GaP 多阶段推理，直接组合基于 Yoshikawa 闭合理论（3 类抓取）与 Kuhn-Tucker 接触状态转移（12 类操作）的第一性原理技能生成可执行行为树，结合视频闭环自纠错实现零演示组装任务。</div></li><li><div class='quick-head'><span class='score-badge'>7分</span> <span class='tag-pill'>WAM</span> <span class='tag-pill'>Robot-RL</span> <a class='quick-title' href='https://arxiv.org/abs/2612.50734' target='_blank'>PolarFlow：基于吸引与排斥世界引导强化学习的单步驾驶策略</a> <code>2612.50734</code></div><div class='quick-en'>PolarFlow: World-Guided Reinforcement Learning via Attraction and Repulsion for One-Step Driving Policies</div><div class='quick-reason'>通过紧凑场景寄存器解耦世界表征与控制探索，利用 ExploreNet 在控制空间采样候选轨迹并经单步强化流蒸馏（组内正负优势吸引/排斥）联合更新世界模型与单步规划器，在 NAVSIM navtest 取得 93.76 PDMS 与 93.00 EPDMS。</div></li><li><div class='quick-head'><span class='score-badge'>7分</span> <span class='tag-pill'>Robot-RL</span> <a class='quick-title' href='https://arxiv.org/abs/2612.50881' target='_blank'>AutoStriking：基于机载感知的敏捷自主足式机器网球</a> <code>2612.50881</code></div><div class='quick-en'>AutoStriking: Agile and Autonomous Robot Tennis with Onboard Perception</div><div class='quick-reason'>提出不预设挥拍动作的足式全身网球学习框架：利用广义击球时间与净返回轨迹奖励同时优化挥拍与出球落点，并联合训练检测编码器做球轨预测与全身控制，仿真中两独立策略达成 80.0% 与 86.8% 界内回球率与连续 89 拍对打。</div></li><li><div class='quick-head'><span class='score-badge'>7分</span> <span class='tag-pill'>Robot-Agent</span> <a class='quick-title' href='https://arxiv.org/abs/2612.51095' target='_blank'>不完美几何下的泛化：基于 LLM 的机器人写代码智能体实证研究</a> <code>2612.51095</code></div><div class='quick-en'>Generalization Under Imperfect Geometry: An Empirical Study of LLM-Based Robot Coding Agents</div><div class='quick-reason'>系统测试 GPT 类写代码 RUA 在目标坐标缺失、相机平移系统偏差及低图像分辨率下的鲁棒性，发现高洁净率模型（如 Astra）同样抗偏移，其抗性源于小步渐进逼近以高频观测夹爪与目标相对位置做视觉纠偏。</div></li><li><div class='quick-head'><span class='score-badge'>7分</span> <span class='tag-pill'>Robot-Agent</span> <a class='quick-title' href='https://arxiv.org/abs/2612.49213' target='_blank'>AuthActBench：视觉不确定性下授权感知动作的具身智能体诊断基准</a> <code>2612.49213</code></div><div class='quick-en'>Can an Embodied Agent Act Now? AuthActBench: A Diagnostic Benchmark for Authorization-Aware Action under Visual Uncertainty</div><div class='quick-reason'>构造 2×2 配对世界测试 VLM 智能体在外观相同物体上是否遵循“仅在确认有权限移动时行动（fail-closed）”原则（涵盖 384 厨房场景与 6,120 房屋场景），发现默认提示下开源模型几乎不敏感于授权约束，API 模型组准确率最高仅 0.54。</div></li><li><div class='quick-head'><span class='score-badge'>7分</span> <span class='tag-pill'>WAM</span> <a class='quick-title' href='https://arxiv.org/abs/2612.49893' target='_blank'>单一目标是不够的：鲁棒世界模型互补学习目标基准评测</a> <code>2612.49893</code></div><div class='quick-en'>One Objective Is Not Enough: Benchmarking Complementary Learning Objectives for Robust World Models</div><div class='quick-reason'>诊断揭示预训练视频世界模型（V-JEPA 2）在相机旋转后更关注光照变化而非物体移动（AUC 仅 0.40）；构建 9,311 样本测试集并证明引入无需人工标注的“交互对比”双目标可将重访辨别 AUC 从 0.54 提至 0.77。</div></li><li><div class='quick-head'><span class='score-badge'>7分</span> <span class='tag-pill'>VLA</span> <a class='quick-title' href='https://arxiv.org/abs/2612.49912' target='_blank'>穿越野火浓烟驾驶：自动驾驶 VLA 闭环基准与失效诊断</a> <code>2612.49912</code></div><div class='quick-en'>Driving Through Wildfire Smoke: Closed-Loop Benchmarking and Failure Diagnosis of Vision-Language-Action Models for Autonomous Driving</div><div class='quick-reason'>在 Isaac Sim 与 Cosmos-Transfer 2.5 中构建 18 场景清朗/浓烟配对闭环基准（80 场景四摄数据集），揭露 ReCogDrive 在晴天全部 54 次运行中出现“无碰撞却提前卡停”；提出的隐藏状态车道纠偏探针（LPP）虽大幅降漂移却可能在某些模型下反而增加碰撞。</div></li><li><div class='quick-head'><span class='score-badge'>7分</span> <span class='tag-pill'>Robot-RL</span> <a class='quick-title' href='https://arxiv.org/abs/2612.49737' target='_blank'>IGIS：面向长程目标条件强化学习的中间目标信息评分器</a> <code>2612.49737</code></div><div class='quick-en'>Intermediate-Goal-Informed Scorer for Long-Horizon Goal-Conditioned RL</div><div class='quick-reason'>从离线轨迹的中间目标表征向远距离状态-目标表征蒸馏短程判别力，使扁平策略无需测试时生成子目标或分层执行即可精准区分远期目标下的细粒度原始动作价值，在长程移动与操作基准上超越强基线。</div></li><li><div class='quick-head'><span class='score-badge'>7分</span> <span class='tag-pill'>WAM</span> <span class='tag-pill'>Robot-Agent</span> <a class='quick-title' href='https://arxiv.org/abs/2612.51004' target='_blank'>预测何时有助于规划？语言智能体世界模型综述与元分析</a> <code>2612.51004</code></div><div class='quick-en'>When Does Prediction Help Planning? A Survey of World Models for Language Agents</div><div class='quick-reason'>系统梳理 126 项研究与 41 项研究中的 1,431 对实验比较，发现世界模型预测保真度与下游规划性能仅在 75%（跨指标 70%、差距 &lt;10% 时降至 57%）的比较中方向一致，揭示单纯按预测误差选型常误导下游决策。</div></li></ul>
+        </section>
+        
+    
+        <section class="panel sources-box">
+          <h3 class="section-label">NotebookLM / 批量精读链接 · 10 篇</h3>
+          <textarea id="sources-text" readonly rows="8">https://arxiv.org/html/2612.49210
+https://arxiv.org/html/2612.51192
+https://arxiv.org/html/2612.51037
+https://arxiv.org/html/2612.50474
+https://arxiv.org/html/2612.50536
+https://arxiv.org/html/2612.51021
+https://arxiv.org/html/2612.51119
+https://arxiv.org/html/2612.49170
+https://arxiv.org/html/2612.49828
+https://arxiv.org/html/2612.51061</textarea>
+          <div class="sources-actions">
+            <button id="copy-btn" class="copy-btn" onclick="copySources()">复制全部 HTML 原文链接</button>
+            <span id="copy-status"></span>
+          </div>
+        </section>
+        
+    
+  </div>
+  <script>
+    function copySources() {
+      const el = document.getElementById('sources-text');
+      const status = document.getElementById('copy-status');
+      if (!el) return;
+      const text = el.value;
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(() => {
+          status.textContent = '✅ 已复制到剪贴板';
+        }).catch(() => fallbackCopy(el, status));
+      } else {
+        fallbackCopy(el, status);
+      }
+    }
+    function fallbackCopy(el, status) {
+      el.select();
+      el.setSelectionRange(0, 99999);
+      try {
+        document.execCommand('copy');
+        status.textContent = '✅ 已复制到剪贴板';
+      } catch (e) {
+        status.textContent = '请手动全选复制上方链接';
+      }
+    }
+  </script>
+</body>
+</html>
